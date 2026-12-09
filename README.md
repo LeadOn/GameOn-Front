@@ -135,8 +135,8 @@ opened the modernisation found, in order of impact:
 | --- | --- |
 | Bundle | `AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes). |
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. `SafePipe` trusts the Challonge URL without an allowlist. |
-| Correctness | `deleteGame` returns an Observable that never emits for non-admins; unknown URLs render the home page instead of a 404. |
-| UX | Errors are reported with `alert()` (39) and `confirm()` (8) outside the redesigned pages; no shared error handling or toasts. |
+| Correctness | Unknown URLs render the home page instead of a 404. |
+| UX | Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts. |
 | Design | No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin. The v9 tokens and the new layout replace them step by step. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
 | Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
@@ -157,6 +157,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      theme choice, admin shortcuts, sign-out that also forgets the stored session.
    - ~~Match feed `/fifa`~~ (done): games grouped by day on shared scoreboard lines, filters folded
      on mobile with an inline date-range check, the crew's players beside it.
+   - ~~Match sheet `/fifa/details/:id`~~ (done): scoreboard, score declaration confirmed on the
+     page, line-ups, highlights with safe links, admin edit and delete, a "match not found" state.
 
 ## ⚙️ Configuration
 

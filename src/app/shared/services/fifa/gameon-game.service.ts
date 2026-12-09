@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { FifaGamePlayed } from '../../classes/fifa/FifaGamePlayed';
 import { environment } from '../../../../environments/environment';
 import Keycloak from 'keycloak-js';
@@ -105,7 +105,9 @@ export class GameOnGameService {
       );
     }
 
-    return new Observable();
+    return throwError(
+      () => new Error('Deleting a game requires the gameon_admin role.'),
+    );
   }
 
   declareScore(gameId: number, score1: number, score2: number) {

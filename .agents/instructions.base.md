@@ -59,9 +59,17 @@ footer, tab bar with a central "declare a match" button on mobile):
   `/fifa/fifagame?limit&platformId&startDate&endDate`; the API keeps games up to the end date at
   00:00, so the page sends the day after the chosen end date. Each part has its own loading,
   empty and error state.
+  `/fifa/details/:id` — the match sheet (`FifaGameDetailsComponent`, redesigned in v9): it follows
+  the route param (the layout's ticker links from one sheet to another), shows the scoreboard
+  (score stacked above the teams below `sm`, a smaller name for 3–4-player teams, "À jouer" and
+  `–:–` for a planned game, a link to the tournament), then "Déclarer le score" for a signed-in
+  player of a planned game (two LED inputs, confirmed on the page, no `confirm()`), the line-ups
+  linking to `/player/:id`, the highlights (any signed-in player may add one; only `http(s)` links
+  are rendered, with `rel="noopener noreferrer"`) and, for `gameon_admin`, edit and delete with an
+  inline confirmation. States: loading, error with "Réessayer", and "Match introuvable" for a
+  404 / 400 or a bad id.
   Also `/fifa/global-stats` (games played, best and worst player), `/fifa/create` (declare a match,
-  `default-roles-gameon` required), `/fifa/details/:id` (a match: score, players, highlights,
-  score declaration for planned games, delete for admins), `/fifa/tournaments` and
+  `default-roles-gameon` required), `/fifa/tournaments` and
   `/fifa/tournaments/:id` (a tournament: state pill, details, rules, sign-up with a FIFA team,
   players' table, my games to play, planned and played games, the Challonge bracket embedded in an
   `<iframe>` for phase 2). Each section of the tournament page remembers its collapsed state in
@@ -216,8 +224,8 @@ There is no design system yet. What exists is the accumulation of several passes
   or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
-The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`)
-and the profile page (`/player/me`) are done, the other pages are not. A list of games uses the
+The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
+the match sheet (`/fifa/details/:id`) and the profile page (`/player/me`) are done, the other pages are not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
@@ -318,9 +326,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
 - **`SafePipe` trusts the tournament's `phase2ChallongeUrl` as-is** for an `<iframe>`; restrict it to
   `https://challonge.com/`.
-- **`GameOnGameService.deleteGame` returns `new Observable()`** (never emits, never completes) when
-  the visitor is not an admin, so the caller's callbacks never run.
-- **Error handling is `alert()`** (39 calls) and `confirm()` (8), with 65 `console.*` calls, on the
+- **Error handling is `alert()`** (35 calls) and `confirm()` (7), with 66 `console.*` calls, on the
   pages not yet redesigned.
 - **No real 404**: `**` renders the home page.
 - **No tests**, so `npm test` exits with an error.
