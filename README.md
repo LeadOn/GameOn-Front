@@ -1,37 +1,215 @@
 <p align="center">
-    <img src="./images/gameon-logo.png" width="128" />
+  <img src="./images/gameon-logo.png" alt="GameOn!" width="128" />
 </p>
 
-<h1 align="center">GameOn! Front-end</h1>
+<h1 align="center">GameOn!</h1>
 
-<p align="center"><img src="./images/screenshot.png" height="400" alt="GameOn!'s Logo" /></p>
+<p align="center">
+  <strong>Les matchs, les tournois et l'histoire du crew.</strong><br />
+  FIFA / EA FC games declared between colleagues, in-house tournaments with their bracket,
+  player profiles and the release notes of the whole GameOn! platform.
+</p>
 
-<hr>
+<p align="center">
+  <a href="https://gameon.valentinvirot.fr">gameon.valentinvirot.fr</a> ·
+  <a href="https://junglediff.fr">JungleDiff</a> ·
+  <a href="https://val.junglediff.fr">PeekDiff</a> ·
+  <a href="https://github.com/LeadOn/GameOn-API">GameOn API</a> ·
+  <a href="https://gameon-api.valentinvirot.fr/swagger">Swagger</a>
+</p>
 
-# Description
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-8.0.2-1fa8e6" />
+  <img alt="Angular" src="https://img.shields.io/badge/Angular-22.2-DD0031?logo=angular&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white" />
+  <img alt="Keycloak" src="https://img.shields.io/badge/auth-Keycloak-4D4D4D?logo=keycloak&logoColor=white" />
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-service_worker-5A0FC8?logo=pwa&logoColor=white" />
+</p>
 
-This project is a front-end for the GameOn! Front-End, done using Angular 22 / TailwindCSS v4, and will be running live on [this site](https://gameon.valentinvirot.fr/).
+GameOn! is where the GameOn! platform started: a French site for a closed group of colleagues and
+friends, "the crew", to keep score of the FIFA matches played at the office and of the tournaments
+organised around them. It reads and writes through the [GameOn API](https://github.com/LeadOn/GameOn-API)
+and signs players in with Keycloak.
 
-Currently, this front-end uses multiple concepts, such as :
+League of Legends and Valorant used to live here too. Since version 8.0.0 they have their own sites,
+[JungleDiff](https://junglediff.fr) and [PeekDiff](https://val.junglediff.fr), which have grown a
+real design system. GameOn! has not, yet: the `features/modernizing` branch is where it catches up.
 
-- Dependency Injection
-- Multiple layout
-- Advanced routing
-- Login with Keycloak
-- State Management (NgRx, ...)
-- Administration portal (with different layout)
-- Lazy loading
-- ...
+## ⚽ What it does
 
-Data is directly coming from the [GameOn! API](https://gameon-api.valentinvirot.fr/swagger).
+| | |
+| --- | --- |
+| **Accueil** `/` | The season at a glance: the featured tournament, the signed-in player's FIFA season (win rate ring, recent form, goals), the last matches, the latest release note and a door to JungleDiff. |
+| **FIFA** `/fifa` | The match feed, filterable by number of games, platform and date range; a match page with the score, the players, the highlights and, for a planned game, the score declaration. |
+| **Déclarer un match** `/fifa/create` | Two teams, their players, the platform — any signed-in player can record a game. |
+| **Tournois** `/fifa/tournaments` | Every tournament with its state (brouillon, planifié, qualifications, en cours, clôturé); a tournament page with its rules, sign-up with a club, the standings, my games to play, the planned and played games and the Challonge bracket of phase 2. |
+| **Stats globales** `/fifa/global-stats` | Games played, the best and the worst player. |
+| **Profils** `/player/:id`, `/player/me` | A player's FIFA record; on your own page, your nickname, your picture and your theme. |
+| **Changelog** `/changelog` | The release notes of the GameOn! platform, newest first. |
+| **Admin** `/admin` | For `gameon_admin` holders: platforms, players, seasons, FIFA games, highlights, tournaments (phase 1 generation and scoring, logos) and changelog publishing. |
 
-## How to run it?
+The site is in French, dark by default with a light theme, and installable as a PWA.
 
-Just type `npm ci` to get all dependencies, and then use `ng serve` to run it locally.
-You can also use my Dockerfile to use it (it exposes the 80 port).
+## 🧭 Ecosystem
 
-## Can I use it for my own?
+```mermaid
+flowchart LR
+  subgraph Crew
+    B[Browser / PWA]
+  end
+  B -->|HTTPS| G["GameOn!<br/>Angular 22 SPA, nginx"]
+  G -->|"REST + bearer"| A["GameOn API<br/>.NET"]
+  G -->|"OIDC, check-sso"| K[Keycloak]
+  J["JungleDiff<br/>(League of Legends)"] --> A
+  P["PeekDiff<br/>(Valorant)"] --> A
+  J -. same realm .- K
+  P -. same realm .- K
+  A --> DB[(SQL Server)]
+  A --> R[Riot Games API]
+```
 
-If this repo is public, you can clone/fork my project and use it for your own website. Just credit me somewhere in your site, as a thanks for my work :)
+- **GameOn! is a static SPA.** nginx serves the build; the browser calls the API directly with the
+  Keycloak access token attached by `keycloak-angular`'s interceptor.
+- **One API, three fronts.** The GameOn API owns players, seasons, FIFA games, tournaments and the
+  changelog, plus the LoL and Valorant domains that JungleDiff and PeekDiff read.
+- **One account.** The three sites share the `gameon` Keycloak realm.
 
-You can contact me using my [Portfolio](https://www.valentinvirot.fr), if you have some question about it. Have fun!
+## 🚀 Technology Stack
+
+- **Framework:** Angular 22.2, NgModule-based (`standalone: false`), built with `@angular/build`
+  (esbuild); `fifa` and `admin` are lazy-loaded
+- **Language:** TypeScript ~6.0, `strict`
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`), `tailwindcss-animated`, tokens in
+  `src/styles.css`, classes sorted by `prettier-plugin-tailwindcss`
+- **State:** `@ngrx/store` for the signed-in player and their stats; everything else is component state
+- **Auth:** `keycloak-angular` 22 / `keycloak-js` 26, `check-sso` with `offline_access`
+- **Icons:** Font Awesome (solid)
+- **PWA:** `@angular/service-worker` (production builds), web manifest under `public/assets/favicon/`
+- **Tests:** Vitest via `@angular/build:unit-test` (no spec yet), UI checks with the Playwright MCP
+- **Container:** Node (build) + nginx (serve), port 80
+
+## 📂 Architecture
+
+```
+src/app/
+  app.module.ts          Keycloak, bearer interceptor, NgRx, French locale, service worker
+  core/                  auth guard, Keycloak token persistence, SafePipe, NgRx store
+  routes/
+    home/                landing page and its components (eager)
+    fifa/                feed, match, create, global stats, player, tournaments (lazy)
+    profile/  changelog/
+  admin/                 admin area with its own layout, services and DTOs (lazy)
+  shared/
+    layouts/             public shell (sidebar, mobile bar)
+    components/          reusable UI pieces, declared in SharedModule
+    services/            GameOn<Domain>Service, one per API controller
+    classes/             DTO classes mirroring the API payloads
+```
+
+The full set of rules for contributors and AI agents lives in
+[`.agents/instructions.base.md`](.agents/instructions.base.md).
+
+## 🔑 Authentication
+
+Keycloak runs in the browser: `check-sso` on load, a silent check through
+`public/assets/silent-check-sso.html`, `offline_access` so a returning player stays signed in, and
+automatic token refresh with a 30-minute inactivity timeout. Tokens are persisted in `localStorage`
+(`gameon-offline-tokens`) to survive a closed tab.
+
+The bearer token is only attached to requests whose URL matches the API origins declared in
+`app.module.ts` (`localhost:5184` and `gameon-api.valentinvirot.fr`); a new environment needs a new
+condition there. Routes ask for a realm role: `default-roles-gameon` for any player,
+`gameon_admin` for the admin area. The API checks the roles again on every call.
+
+## 🩺 Audit (December 2026)
+
+Version 8.0.2 builds cleanly and `npm audit --omit=dev` reports no vulnerability. The audit that
+opened the modernisation found, in order of impact:
+
+| Area | Finding |
+| --- | --- |
+| Bundle | `AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes). |
+| Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. `SafePipe` trusts the Challonge URL without an allowlist. |
+| Correctness | `deleteGame` returns an Observable that never emits for non-admins; unknown URLs render the home page instead of a 404. |
+| UX | Errors are reported with `alert()` (41) and `confirm()` (8); no shared error handling or toasts. |
+| Design | No design system: two token families (`bgDark`, `customGreen`… and `mp*`), three font families (one self-hosted and mis-declared, two from Google Fonts), decorative blurred orbs, an unused Flowbite plugin. |
+| Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
+| Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
+
+The details and the agreed way to fix each one are in the "Known Gaps" section of the instructions.
+
+## 🗺️ Roadmap: modernizing
+
+1. ~~Audit the codebase, rewrite the instructions and this README~~ (done on `features/modernizing`).
+2. A new design system, drawn from scratch, in the spirit of JungleDiff's Canopée and PeekDiff's.
+3. Apply it page by page, fixing the known gaps on the way (lazy admin, real 404, toasts instead of
+   `alert()`, a single font stack, tests).
+
+## ⚙️ Configuration
+
+| File | API | Keycloak client |
+| --- | --- | --- |
+| `src/environments/environment.ts` | `http://localhost:5184` | `gameon-front-dev` |
+| `src/environments/environment.prod.ts` | `https://gameon-api.valentinvirot.fr` | `gameon-front` |
+
+Both point at `https://auth.valentinvirot.fr`, realm `gameon`. The production file replaces the dev
+one at build time (`fileReplacements` in `angular.json`).
+
+## ✅ Checks
+
+There is no CI pipeline; run these before a deploy:
+
+```bash
+npm run build
+npm audit --omit=dev
+npm run sync:rules:check
+```
+
+Any change to the interface is also checked in a real browser with the Playwright MCP
+(`.mcp.json`) against `npm start`.
+
+## 🐳 Container
+
+```bash
+docker build -t gameon-front .
+docker run --rm -p 8080:80 gameon-front
+```
+
+The image builds with `npm ci --legacy-peer-deps && npm run build` and serves
+`dist/gameon-front/browser` with nginx: SPA fallback to `index.html`, no cache on `index.html` and
+the service worker files, and the right MIME type for the web manifest.
+
+## 🤖 AI Instructions Synchronization
+
+`.agents/instructions.base.md` is the **single source of truth**. `CLAUDE.md`, `.cursorrules`,
+`.windsurfrules`, `.github/copilot-instructions.md` and `.agents/AGENTS.md` are generated from it and
+are never edited by hand:
+
+```bash
+npm run sync:rules         # regenerate
+npm run sync:rules:check   # fail if a generated file has drifted
+```
+
+Any major change to the architecture, the stack or the features updates the source and this README
+together.
+
+## Development
+
+```bash
+# Install dependencies (Node version in .nvmrc)
+npm ci
+
+# Dev server on http://localhost:4200 (expects the API on http://localhost:5184)
+npm start
+
+# Production build into dist/gameon-front
+npm run build
+```
+
+---
+
+<p align="center">
+  Made by <a href="https://www.valentinvirot.fr">Valentin Virot</a>. Fork it and use it for your own crew,
+  just credit the original somewhere on your site.
+</p>

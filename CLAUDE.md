@@ -1,86 +1,288 @@
-# CLAUDE.md
+<!-- Generated from .agents/instructions.base.md by `npm run sync:rules`. Do not edit by hand. -->
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+You are assisting with GameOn!, the original front-end of the GameOn! ecosystem: a French site where a
+closed group of colleagues and friends ("the crew") track their FIFA / EA FC matches, run in-house
+tournaments and follow the history of the platform. It reads and writes everything through the
+GameOn API and signs players in with Keycloak. Production runs at `https://gameon.valentinvirot.fr`.
 
-## Project
+The League of Legends and Valorant parts that used to live here were moved out (version 8.0.0) to
+their own sites: **JungleDiff** (`https://junglediff.fr`, Nuxt 4, design system "Canopée") and
+**PeekDiff** (`https://val.junglediff.fr`). Both have since grown a real design system; GameOn! has
+not, and is being modernised on the `features/modernizing` branch. Do not reintroduce LoL or
+Valorant code here: link out to the sister sites instead.
 
-GameOn! is an Angular front-end for tracking cross-game (and IRL) player performance/stats. It talks to the GameOn! API (`gameOnApiUrl` in environment files, Swagger docs at `gameon-api.valentinvirot.fr/swagger`) and to Keycloak for auth. Production runs at `gameon.valentinvirot.fr`.
+# Technology Stack
 
-## Commands
+- Angular 22.2 (`@angular/build:application`, esbuild), **NgModule-based** (not standalone)
+- TypeScript ~6.0, `strict` on, `experimentalDecorators` on
+- Tailwind CSS v4 through `@tailwindcss/postcss`, with a legacy `tailwind.config.js` loaded by
+  `@config` in `src/styles.css` (it only registers the Flowbite plugin, which nothing uses)
+- `tailwindcss-animated` for the `animate-fade` / `animate-*` utilities
+- `@ngrx/store` (two slices, see "State")
+- `keycloak-angular` 22 + `keycloak-js` 26 (OIDC in the browser, `check-sso`, `offline_access`)
+- `@fortawesome/angular-fontawesome` (solid icons only)
+- `@angular/service-worker` (PWA, production builds only)
+- `@angular/cdk` (clipboard only)
+- Vitest through `@angular/build:unit-test` (jsdom) — **no spec file exists yet**
+- Node pinned by `.nvmrc` (v23.6.1, an odd, end-of-life release — see "Known Gaps")
 
-- `npm ci` — install dependencies (use this, not `npm install`, to match `package-lock.json`).
-- `npm start` / `ng serve` — run locally (dev server, port 4200 by default).
-- `npm run build` / `ng build` — production build, output to `dist/gameon-front`.
-- `npm run watch` — incremental dev build (`--configuration development`).
-- `npm test` / `ng test` — run Vitest unit tests (`@angular/build:unit-test` builder, jsdom environment; Karma was removed because its transitive `braces` dependency has an unfixable `npm audit` vulnerability). No `.spec.ts` files exist yet in `src/`; when adding tests, `tsconfig.spec.json` is already wired up.
-- Node version is pinned via `.nvmrc` (v23.6.1).
-- Docker: `Dockerfile` builds with `npm ci --legacy-peer-deps` (required — plain `npm ci` may fail on peer deps) then serves `dist/gameon-front/browser` via nginx (`nginx.conf`, port 80).
+# Language Policy
 
-## Testing UI changes
+- Source code, identifiers and code comments are written in **English**.
+- Everything a user reads stays **French**: labels, `alert()` texts, empty states, page titles.
+- The locale is French app-wide: `registerLocaleData(localeFr)` and `LOCALE_ID = 'fr'` in
+  `app.module.ts`, so `DatePipe`, `DecimalPipe` and friends format the French way.
 
-Any change to the UI (a component's `.html`/`.ts`/styles, layout, or anything visually or behaviorally user-facing) must be verified in a real browser using the Playwright MCP tools before being reported as done. Start the dev server (`npm start`), navigate to the affected page(s) with `mcp__playwright__browser_navigate`, and exercise the golden path plus relevant edge cases (interactions, responsive behavior, loading/error states) using the other `mcp__playwright__*` tools (`browser_click`, `browser_snapshot`, `browser_take_screenshot`, etc.). Passing type-checks or unit tests is not a substitute for this — it verifies correctness, not that the UI actually renders and behaves as intended.
+# Features
 
-## Architecture
+Public area (`CommonLayoutComponent`, sidebar on desktop, bottom bar on mobile):
 
-### NgModules, not standalone, despite Angular 22
+- `/` and `/home` — landing page, assembled in `routes/home/` from small components declared in
+  `app.module.ts` (the home is **not** lazy): `home-header` (greeting, current season chip),
+  `home-tournament-banner` (first featured tournament, over the generic `background.webp`; its
+  "Classement" button links to the same tournament page as "Voir le tournoi", since no ranking view
+  exists), `home-jungle-diff-banner` (promotes JungleDiff), `home-fifa-stats` (the signed-in
+  player's season: win/draw/loss ring, recent form, goals), `home-matches-list` (last games) and
+  `home-news-panel` (latest changelog). Data comes from `GET /common/home` plus the player's stats
+  in the store.
+- `/fifa` (lazy `FifaModule`) — the game feed with filters (count, platform, date range),
+  `/fifa/global-stats` (games played, best and worst player), `/fifa/create` (declare a match,
+  `default-roles-gameon` required), `/fifa/details/:id` (a match: score, players, highlights,
+  score declaration for planned games, delete for admins), `/fifa/tournaments` and
+  `/fifa/tournaments/:id` (a tournament: state pill, details, rules, sign-up with a FIFA team,
+  players' table, my games to play, planned and played games, the Challonge bracket embedded in an
+  `<iframe>` for phase 2). Each section of the tournament page remembers its collapsed state in
+  `localStorage` (`gameon-tournament-show-*`).
+- `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, declared in `FifaModule`
+  but routed from the root router, see "Known Gaps").
+- `/player/me` — the signed-in player's own page (`ProfilePageComponent`): nickname / full name,
+  profile picture upload, theme preference, an admin shortcut for `gameon_admin`.
+- `/changelog` — the release notes, newest first (`ChangelogCardComponent`).
+- `**` — any unknown path renders the home page inside the layout (no real 404).
 
-`angular.json` explicitly sets `standalone: false` as the default for generated components/directives/pipes. This is an intentional, NgModule-based codebase (`AppModule`, `SharedModule`, feature modules) — don't generate standalone components by default; follow the existing module-declaration pattern.
+Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gameon_admin`):
 
-### Module layout
+- dashboard (counts of platforms, players, seasons, FIFA games, tournaments, highlights),
+- `fifa/games` (search, edit a game's teams, scores and players), `fifa/highlights`,
+  `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
+- `general/seasons`, `general/platforms`, `general/players` (rename, set the Keycloak id, archive),
+- `changelog` (create, edit, publish release notes with new / updated / removed feature lists).
 
-- `src/app/routes/` — public-facing feature areas: `home`, `fifa`, `lol`, `profile`, `changelog`. `fifa` and `lol` are lazy-loaded (`loadChildren`) via their own `*-routing.module.ts` + `*.module.ts`, each with a `components/` subfolder for area-local components.
-- `src/app/routes/home/` — the landing page, assembled from small focused components in `components/`: `header`, `tournament-banner`, `fifa-stats`, `matches-list`, `news-panel`, `lol-leaderboard`, `lol-season-card`. All declared directly in `app.module.ts` (the home route is not lazy-loaded, unlike `fifa`/`lol`). Everything on it is backed by real data except the tournament banner's background image (a generic reused asset — `Tournament` has no photo field) and its "Classement" button (no dedicated ranking view exists yet, so it links to the same tournament page as "Voir le tournoi").
-- `src/app/admin/` — the admin portal, also lazy-loaded under `/admin`. Mirrors backend domains: `fifa/{games,highlights,tournaments}`, `general/{platforms,players,seasons}`, `changelog`. Has its own layout (`admin-layout.component`) and its own guard requirement (role `gameon_admin`).
-- `src/app/shared/` — cross-cutting: `layouts/` (`CommonLayoutComponent` for public pages vs `AdminLayoutComponent`), `components/`, `services/{common,fifa,leagueoflegends}/`, `classes/{common,fifa,lol}/` (plain TS DTO/model classes mirroring backend payloads), `modules/shared.module.ts` (declares/exports the shared components, pipes, and Angular form/router modules used app-wide).
-- `src/app/core/` — `guards/auth.guard.ts`, `pipes/safe.pipe.ts`, and the NgRx `store/{actions,reducers}`.
+# Directory Layout
 
-### Auth & API calls
+```
+src/
+  index.html            theme bootstrap script, Google Fonts, favicons, PWA manifest
+  styles.css            Tailwind entry, @theme tokens, light overrides, .mp-card / .skeleton-*
+  environments/         environment.ts (dev) / environment.prod.ts (swapped by fileReplacements)
+  app/
+    app.module.ts       root module: Keycloak, bearer interceptor, NgRx, locale, service worker
+    app-routing.module.ts
+    core/
+      guards/auth.guard.ts                 canActivateAuthRole (keycloak-angular createAuthGuard)
+      keycloak/                            offline-token persistence (localStorage)
+      pipes/safe.pipe.ts                   bypassSecurityTrustResourceUrl (Challonge iframe)
+      store/{actions,reducers}/            player + globalStats slices
+    routes/
+      home/ (+ components/)                landing page, eager
+      fifa/ (+ components/, create/, details/, global-stats/, player/, tournaments/)   lazy
+      profile/                             /player/me
+      changelog/
+    admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
+    shared/
+      layouts/common-layout.component.*    public shell (sidebar, mobile bar, decorative orbs)
+      components/                          arrow-btn, changelog-card, common-page-header,
+                                           feedback-modal, fifa-stat, info-message, loading-spinner(-tiny),
+                                           pill, player-card, player-team-list, success-alert, theme-toggle
+      services/common/                     changelog, common (home + global stats), highlight,
+                                           platform, player, theme
+      services/fifa/                       fifateam, game, season, tournament
+      classes/common/, classes/fifa/       plain DTO classes mirroring API payloads
+      modules/shared.module.ts             declares + exports shared components, pipes, forms, router
+public/
+  assets/favicon/       favicons + site.webmanifest
+  assets/fonts/         Chillax (self-hosted)
+  assets/img/           logo, background.webp, fifa/teams/ (≈870 club crests, 12 MB), svg/
+  assets/silent-check-sso.html
+  riot.txt              Riot developer verification file, kept on purpose
+images/                 README branding (logo, screenshot)
+```
 
-- Keycloak integration via `keycloak-angular` (`provideKeycloak` in `app.module.ts`). Role-gated routes use `canActivate: [canActivateAuthRole]` with `data: { role: '...' }` (see `app-routing.module.ts` and `admin-routing.module.ts`); `auth.guard.ts` checks `authData.grantedRoles.realmRoles` for that role string.
-- Bearer tokens are attached via `includeBearerTokenInterceptor`, gated by URL-pattern conditions (`devCondition` for `localhost:5184`, `prodCondition` for `gameon-api.valentinvirot.fr`) defined in `app.module.ts`. **If the API base URL changes or a new environment is added, these regex conditions must be updated too**, or the bearer token won't be attached.
-- Services are grouped by domain under `shared/services/{common,fifa,leagueoflegends}`, named `GameOn<Domain>Service` (e.g. `GameOnPlayerService`), `providedIn: 'root'`, and call `environment.gameOnApiUrl + '/path'` directly with `HttpClient` — there's no shared API-client abstraction or central HTTP error handling. Error handling in components is ad hoc (`subscribe(success, err => { alert(...); console.error(err) })`), not via interceptors or a notification service.
-- `RiotLoLService` is the one exception: it calls Riot's public `ddragon` CDN directly (not the GameOn API) to fetch LoL patch versions.
+# Architecture Rules
 
-### State management is partial, not the default
+## NgModules, not standalone
 
-NgRx (`StoreModule.forRoot`) is wired up in `app.module.ts` with four reducers: `player`, `globalStats` (`playerStatsReducer`), `lolVersion`, `lolQueues`. Most components do **not** go through the store — they inject services directly and `.subscribe()` in `ngOnInit`/handlers. Only use the store for state that's already modeled there (current player, global stats, LoL version, LoL queue catalog); don't assume every piece of state is store-backed. `lolVersion` is populated once at app bootstrap (`app.component.ts`'s `ngOnInit`, via `RiotLoLService`), while `lolQueues` is populated once when the lazy `LolModule` is first instantiated (its constructor calls `GameOnLoLService.getQueues()` and dispatches `setLoLQueues`) — `lolQueues` is LoL-specific and never needed outside `/lol/**`, so it's loaded lazily with that feature module instead of eagerly at the root.
+`angular.json` sets `standalone: false` for generated components, directives and pipes, and every
+component carries `standalone: false`. Declare new components in the module of their area
+(`AppModule` for the home, `FifaModule`, `AdminModule`, or `SharedModule` if reused) — do not
+generate standalone components until the codebase is migrated as a whole.
 
-### Environments
+Every component currently sets `changeDetection: ChangeDetectionStrategy.Eager` (Angular 22's name
+for the former `Default` strategy, now that `OnPush` is the default). Keep it on existing
+components; a new component may use `OnPush` only if all its state is signals or async-piped.
 
-`src/environments/environment.ts` (dev) and `environment.prod.ts` are swapped via `fileReplacements` in the `production` build configuration (`angular.json`). Each defines `gameOnApiUrl` and the Keycloak `{ url, realm, clientId }`.
+Templates already use the built-in control flow (`@if`, `@for`) — never `*ngIf` / `*ngFor`. A few
+templates still contain `$safeNavigationMigration(...)`, a marker left by Angular's safe-navigation
+migration; leave it unless you rewrite the expression.
 
-### Styling
+## Routing and lazy loading
 
-Tailwind CSS v4 + Flowbite plugin (`tailwind.config.js` scans `src/**/*.{html,ts}` and `node_modules/flowbite`). Prettier is configured with `prettier-plugin-tailwindcss` to sort utility classes — run Prettier rather than hand-ordering classes.
+- `fifa` and `admin` are lazy (`loadChildren`). Each lazy routing module wraps its children in a
+  layout component (`CommonLayoutComponent` for FIFA, `AdminLayoutComponent` for admin).
+- Role gating: `canActivate: [canActivateAuthRole]` with `data: { role: '<realm role>' }`.
+  `default-roles-gameon` means "any signed-in player", `gameon_admin` means admin. A route without
+  `data.role` is refused outright by the guard. A refused visitor is sent to `/` (not to sign-in).
 
-Page-level content is wrapped in `mx-auto w-full max-w-6xl px-4` (see `lol-home.component.html`, `lol-player-details.component.html`, `home.component.html`) so pages stay centered and capped in width on wide screens instead of stretching edge to edge — follow this pattern for any new top-level route component.
+## Auth and API calls
 
-Custom Angular component tags default to `display: inline` in this codebase (no `:host { display: block }` anywhere). A `space-y-*`/margin utility applied directly to a custom element tag as a flex/grid child silently has no visual effect. Wrap component tags in a plain `<div>` or `<section>` if they need to participate in `space-y-*` spacing.
+- Keycloak is configured in `app.module.ts` (`provideKeycloak`, `onLoad: 'check-sso'`,
+  `checkLoginIframe: false`, `scope: 'offline_access'`, auto-refresh with a 30 min inactivity
+  timeout). `KeycloakOfflinePersistenceService` (injected eagerly by `AppComponent`) stores the
+  access, refresh and id tokens in `localStorage` under `gameon-offline-tokens`, and
+  `readStoredKeycloakTokens()` hands them back to `initOptions` on the next boot so a closed tab
+  stays signed in.
+- Bearer tokens are attached by `includeBearerTokenInterceptor`, restricted by two URL conditions
+  in `app.module.ts`: `devCondition` (`http://localhost:5184`) and `prodCondition`
+  (`https://gameon-api.valentinvirot.fr`). **If the API base URL changes or an environment is
+  added, update these regexes too**, or requests silently go out unauthenticated.
+- Services live in `shared/services/{common,fifa}` (admin ones in `admin/shared/services`), are
+  named `GameOn<Domain>Service`, are `providedIn: 'root'` and call
+  `environment.gameOnApiUrl + '/path'` with `HttpClient` directly. There is no shared API client,
+  no error interceptor and no notification service: components subscribe with
+  `subscribe(ok, err => { alert(...); console.error(err) })`. Follow that pattern until a shared
+  client replaces it, but never leave an error unhandled.
+- Images served by the API are built in templates from `environment.gameOnApiUrl`
+  (`/player/{id}/pp` for profile pictures, tournament logos); components expose it as `apiUrl`.
+- API reference: `https://gameon-api.valentinvirot.fr/swagger`, source in the `GameOn-API`
+  repository. The API still carries the LoL and Valorant domains for JungleDiff / PeekDiff; this
+  front only uses `/common`, `/player`, `/platform`, `/changelog`, `/highlight`, `/fifa/*` and
+  `/admin/dashboard`.
 
-### Locale
+## State
 
-`app.module.ts` registers French locale data (`registerLocaleData(localeFr)` from `@angular/common/locales/fr`) and provides `{ provide: LOCALE_ID, useValue: 'fr' }`, so `DatePipe` and other locale-aware pipes format dates in French app-wide.
+NgRx is wired with two reducers in `app.module.ts`: `player` (the signed-in `Player`) and
+`globalStats` (`playerStatsReducer`, the player's first `PlatformStatsDto`). `AppComponent`
+fills both at bootstrap when the visitor is signed in. Everything else is component state loaded in
+`ngOnInit`; do not add a store slice for page data.
 
-### LoL tier/rank logic
+## DTOs
 
-`src/app/shared/classes/lol/lol-tier.util.ts` is the single source of truth for League of Legends tier logic: rank ordering/scoring for sorting (`tierRankScore`), win rate (`tierWinRate`), display label (`tierLabel`, e.g. "Platinum I"), rank emblem image URL (`tierEmblemUrl`, falls back to the GameOn logo when unranked), and tier glow color (`tierGlowShadow`/`tierGlowBackground`, used as a `drop-shadow`/background glow keyed by tier). Used by `lol-home.component.ts`, `lol-player-details.component.ts`, and the home page's `lol-leaderboard`/`lol-season-card` — put any new tier-related logic here rather than reimplementing it locally.
+Classes under `shared/classes/` (and `admin/shared/classes/`) are plain TS classes with default
+values, mirroring the API's JSON field for field (camelCase). `HttpClient.get<T>()` only casts: a
+wrong field name silently reads `undefined`. When the API changes, check the payload against the
+`GameOn-API` source before editing a class.
 
-### LoL queue catalog
+# Design (current state, to be replaced)
 
-`GameOnLoLService.getQueues()` fetches the full GameOn queue catalog (`GET /lol/queue` — `{ id, map, description, notes }` per queue) and is cached in the NgRx `lolQueues` store slice (populated once by `LolModule`'s constructor, see above). `src/app/shared/classes/lol/lol-queue.util.ts`'s `queueLabel(queues, queueId, fallback)` is the single source of truth for turning a `LoLGame.queueId` into a display string — it falls back to an empty string (or an explicit `fallback` argument) when the id isn't in the catalog or the game predates `queueId` being populated by the backend. Used by `lol-game-card.component.ts` and `lol-game-details.component.ts`; put any new queue-label logic here. `LoLGame` no longer has a `queueType` field — it's been decommissioned in favor of `queueId`, don't reintroduce string-based queue matching.
+There is no design system yet. What exists is the accumulation of several passes:
 
-Separately, `GameOnLoLService.getQueuesForPlayer(playerId)` (`GET /lol/queue/player/{id}`) returns only the queues a given player has actually played, used to populate the multi-select queue filter on the player profile page (`lol-player-details.component.ts`) without offering queues they've never touched. This is a per-player fetch, not stored in NgRx (it's scoped to whichever profile is open, unlike the global catalog). Selecting queues in that filter feeds `GameOnLoLService.getLastGamesPlayedByPlayer`'s `queueIds` param, sent as `queues=<id1>,<id2>` on `GET /lol/match/player/{id}` (the param is omitted entirely when no queue is selected, meaning "all queues").
+- `src/styles.css` declares tokens in `@theme`: legacy names (`primary`, `primaryDark`, `bgLight`,
+  `bgDark`, `secondary`, `customRed`, `customGreen`, `customYellow`, `frenchBlue`, `frenchRed`)
+  and a newer `mp*` family (`mpText`, `mpGreen`, `mpBorder`, `mpSurfaceFrom`, …) used by the
+  `.mp-card` / `.mp-panel` component classes. Light mode overrides a subset in `:root:not(.dark)`.
+- **Dark is the default theme.** `index.html` reads `gameon-theme` from `localStorage` before first
+  paint; `ThemeService` toggles the `.dark` class on `<html>`. Custom variants `dark:` and `light:`
+  both exist (`@custom-variant` in `styles.css`).
+- Fonts: Chillax (self-hosted, set as the default family), plus Space Grotesk and Instrument Sans
+  from Google Fonts (`--font-heading`, `--font-body`).
+- The public layout draws blurred coloured orbs behind the page (`common-layout.component.css`),
+  hidden in light mode.
+- Page content is wrapped in `mx-auto w-full max-w-6xl px-4`.
+- Custom component tags are `display: inline` (no `:host { display: block }` anywhere): a margin
+  or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
+- Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
-### LoL match participant challenge stats (Riot-computed)
+A redesign from scratch is in preparation. Until it lands, do not invent new tokens or new ad hoc
+colours in templates; reuse the `mp*` tokens and `.mp-card` / `.mp-panel`.
 
-`LoLGameParticipant` (`src/app/shared/classes/lol/LoLGameParticipant.ts`) carries three raw Riot-inferred fields alongside the base kill/death/item data: `teamPosition`/`individualPosition` (role strings — `teamPosition` is Riot's reliable inferred role, `individualPosition` a less reliable heuristic; both empty string on roleless modes like ARAM) and `visionScore` (Riot's own computed score, not a raw ward count). It also carries `challenges?: LoLGameParticipantChallenges` — Riot's ~120-field derived stats block (KDA, kill participation, damage/gold per minute, objective/vision breakdowns, ...). All of this is only populated once a match has been (re)synced via `POST /lol/match/{matchId}/update` (or the backend's Python backfill script); games not yet re-synced have `challenges == null` and empty/zeroed role fields, so every consumer must null-guard rather than assume presence.
+# Code Quality Constraints
 
-`src/app/shared/classes/lol/LoLGameParticipantChallenges.ts` mirrors the backend's `LoLGameParticipantChallenge` domain entity **field-for-field** (camelCase, same order) — it was generated by fetching a real `GET /lol/Match/{matchId}` payload and cross-checking field names against the entity in `GameOn-API`, not guessed from Riot's public docs. If the backend entity gains/renames fields, regenerate the same way rather than hand-editing — a wrong field name silently receives `undefined` at runtime since `HttpClient.get<T>()` does a plain cast, no runtime key mapping.
+- Keep `strict` TypeScript clean; do not add new `any` (65 remain, mostly in services' `post<any>`
+  and admin forms).
+- Prefer `inject()` for new dependencies (both `inject()` and constructor injection coexist today).
+- New subscriptions that can outlive their component (route params, intervals, store selects
+  subscribed manually) must be torn down (`takeUntilDestroyed()` or the `async` pipe). Nothing in
+  the codebase does this yet.
+- Never call `bypassSecurityTrust*` on a value that is not checked against an allowlist.
+- Keep user-facing strings French and code English.
 
-`src/app/shared/classes/lol/lol-role.util.ts` is the single source of truth for turning `teamPosition` into a display label (`roleLabel`, French) or an icon URL (`roleIconUrl`, served from Community Dragon's CDN — `raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/.../position-<role>.svg`); both return an empty string / `undefined` for roleless modes. Used by `lol-game-details-player.component.ts` (small badge over the champion portrait) and `lol-game-raw-stats-table.component.ts` (table header).
+# Build, Checks & Tests
 
-`src/app/shared/classes/lol/lol-challenge-fields.util.ts` exports `CHALLENGE_FIELD_KEYS` (every `LoLGameParticipantChallenges` key except the internal `loLGameParticipantId` FK, in entity order) and `challengeFieldLabel(key)` (French label lookup, `CHALLENGE_FIELD_LABELS` — falls back to a camelCase-humanizer only if a field is missing from that table). Put any new challenge field's translation there rather than inlining it elsewhere.
+There is no CI. Before calling a change done:
 
-Two places surface these challenges, both under `src/app/routes/lol/`:
-- `components/lol-game-details-player/` — the per-row scoreboard entry. Shows the role badge next to the champion icon, and inside the existing expandable "Statistiques avancées" panel, a curated 9-stat "Riot challenges" grid (KDA, KP, damage/gold per min, vision/min, solo kills, ward takedowns, skillshots) plus a secondary "Voir plus de statistiques" toggle revealing ~30 more stats grouped into categories (Faits marquants, Combat, Objectifs, Tourelles & plaques, Farm & laning, Jungle, Vision, Survie & soutien). All challenge-derived getters are named `challenge*` and null-guard with `?? 0`/ternaries since `player.challenges` can be `undefined`.
-- `components/lol-game-raw-stats-table/` — a full raw dump: one row per `CHALLENGE_FIELD_KEYS` entry (French label via `challengeFieldLabel`), one column per player (champion icon + role badge + name, colored by `teamId` 100/200 = blue/red), collapsed by default. Mounted at the very bottom of `games/details/lol-game-details.component.html`, fed by that component's existing `allPlayers`/`gamePatch`. Values are formatted raw (French thousands/decimal separators, `—` for missing) rather than reinterpreted — it's the escape hatch for stats the curated views don't surface.
+```bash
+npm ci                     # install (the Dockerfile adds --legacy-peer-deps)
+npm run build              # production build, must succeed; budget warnings are tracked below
+npm audit --omit=dev       # 0 vulnerabilities at the time of writing
+npm run sync:rules:check   # generated instruction files still match their source
+```
+
+`npm test` currently fails with "No tests found" because no `*.spec.ts` exists; add specs next to
+the code they test (`tsconfig.spec.json` is ready).
+
+**UI changes must be verified in a real browser** with the Playwright MCP tools (`.mcp.json`
+registers `@playwright/mcp`): start `npm start` (port 4200), navigate to the affected pages, exercise
+the golden path and the edge cases (empty, loading, error, signed out, mobile width, both themes).
+Type-checking and building prove nothing about what renders. Playwright artefacts land in
+`.playwright-mcp/`, which is git-ignored.
+
+Docker: `Dockerfile` builds on `node:alpine` with `npm ci --legacy-peer-deps && npm run build` and
+serves `dist/gameon-front/browser` with nginx (`nginx.conf`, port 80, SPA fallback, no-cache on the
+service worker files and `index.html`, a MIME type for `site.webmanifest`).
+
+# Known Gaps
+
+Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one change at a time.
+
+- **`AdminModule` is imported eagerly** in `AppModule.imports`, so the whole admin area ships in the
+  initial bundle (the lazy `admin-module` chunk is 94 bytes; initial bundle 942 kB raw, 216 kB
+  transferred). Remove it from `AppModule` — the `loadChildren` route is enough.
+- **`/player/:id` pulls `FifaPlayerDetailsComponent` into the root router**, which imports it from
+  the lazy `FifaModule`; it works but defeats the split.
+- **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
+  running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
+  for this reason. There is also no Content-Security-Policy in `nginx.conf`.
+- **`SafePipe` trusts the tournament's `phase2ChallongeUrl` as-is** for an `<iframe>`; restrict it to
+  `https://challonge.com/`.
+- **`GameOnGameService.deleteGame` returns `new Observable()`** (never emits, never completes) when
+  the visitor is not an admin, so the caller's callbacks never run.
+- **Error handling is `alert()`** (41 calls) and `confirm()` (8), with 62 `console.*` calls.
+- **No real 404**: `**` renders the home page.
+- **No tests**, so `npm test` exits with an error.
+- **Node 23.6.1** in `.nvmrc` and an unpinned `node:alpine` in the Dockerfile; move both to the
+  current LTS. The nginx image runs as root and has no `HEALTHCHECK`.
+- **Fonts**: `Chillax` is declared with the `.ttf` file under `format("woff2")` while a real
+  `Chillax-Regular.woff2` sits next to it; three families load for one UI; Google Fonts is a
+  third-party request.
+- **Dead weight**: the Flowbite plugin (never used), `faBitcoinSign` / `faDumbbell` in the layout,
+  `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`, and the `lol.svg` link kept for the
+  JungleDiff shortcut. `images/screenshot.png` still shows the removed LoL sections.
+- **Style budget**: `common-layout.component.css` is 3.56 kB against a 2 kB warning budget, and the
+  build reports two unparsable empty selectors in the global stylesheet.
+- **No link to PeekDiff** anywhere, although JungleDiff is promoted on the home and in the menu.
+
+# Environment
+
+| File | `gameOnApiUrl` | Keycloak |
+| --- | --- | --- |
+| `environment.ts` (dev) | `http://localhost:5184` | `https://auth.valentinvirot.fr`, realm `gameon`, client `gameon-front-dev` |
+| `environment.prod.ts` | `https://gameon-api.valentinvirot.fr` | same server and realm, client `gameon-front` |
+
+Both clients must allow `<origin>/assets/silent-check-sso.html` as a redirect URI.
+
+# Git
+
+- Branches: `features/<topic>` off `develop`, merged into `develop`, then `develop` into `main`
+  through a pull request on `LeadOn/GameOn-Front`.
+- Bump `package.json`'s `version` with each release and publish a matching changelog entry from the
+  admin area.
+
+# IMPORTANT META-RULE: Synchronization
+
+At every major modification (adding a feature, technical change, design change), you MUST:
+
+1. Edit `.agents/instructions.base.md` — the single source of truth — then run `npm run sync:rules`
+   to regenerate `CLAUDE.md`, `.cursorrules`, `.windsurfrules`, `.github/copilot-instructions.md`
+   and `.agents/AGENTS.md`. Never edit those five by hand; they are generated and will be
+   overwritten.
+2. Update `README.md` so it reflects the architecture, the current state and the ongoing work.
