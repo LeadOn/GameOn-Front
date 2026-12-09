@@ -671,3 +671,5 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode,angular,node,git,windows,linux,macos
+# Impeccable design-hook cache (the config next to it is shared)
+.impeccable/hook.cache.json
