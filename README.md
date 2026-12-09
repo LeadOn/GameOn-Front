@@ -48,7 +48,7 @@ real design system. GameOn! has not, yet: the `features/modernizing` branch is w
 | **Déclarer un match** `/fifa/create` | Two teams, their players, the platform — any signed-in player can record a game. |
 | **Tournois** `/fifa/tournaments` | Every tournament with its state (brouillon, planifié, qualifications, en cours, clôturé); a tournament page with its rules, sign-up with a club, the standings, my games to play, the planned and played games and the Challonge bracket of phase 2. |
 | **Stats globales** `/fifa/global-stats` | Games played, the best and the worst player. |
-| **Profils** `/player/:id`, `/player/me` | A player's FIFA record; on your own page, your nickname, your picture and your theme. |
+| **Profils** `/player/:id`, `/player/me` | A player's FIFA record; on your own page, your nickname, full name and picture, your theme, the admin shortcuts and sign-out. |
 | **Changelog** `/changelog` | The release notes of the GameOn! platform, newest first. |
 | **Admin** `/admin` | For `gameon_admin` holders: platforms, players, seasons, FIFA games, highlights, tournaments (phase 1 generation and scoring, logos) and changelog publishing. |
 
@@ -136,7 +136,7 @@ opened the modernisation found, in order of impact:
 | Bundle | `AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes). |
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. `SafePipe` trusts the Challonge URL without an allowlist. |
 | Correctness | `deleteGame` returns an Observable that never emits for non-admins; unknown URLs render the home page instead of a 404. |
-| UX | Errors are reported with `alert()` (41) and `confirm()` (8); no shared error handling or toasts. |
+| UX | Errors are reported with `alert()` (39) and `confirm()` (8) outside the redesigned pages; no shared error handling or toasts. |
 | Design | No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin. The v9 tokens and the new layout replace them step by step. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
 | Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
@@ -151,6 +151,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
    PeekDiff, mobile tab bar with a central "declare a match" button. Tailwind only.
 4. Apply it page by page, fixing the known gaps on the way (lazy admin, real 404, toasts instead of
    `alert()`, a single font stack, tests).
+   - ~~Profile page `/player/me`~~ (done): identity form with picture preview and inline errors,
+     theme choice, admin shortcuts, sign-out that also forgets the stored session.
 
 ## ⚙️ Configuration
 

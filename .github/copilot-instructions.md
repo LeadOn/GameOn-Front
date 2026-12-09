@@ -56,8 +56,10 @@ footer, tab bar with a central "declare a match" button on mobile):
   `localStorage` (`gameon-tournament-show-*`).
 - `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, declared in `FifaModule`
   but routed from the root router, see "Known Gaps").
-- `/player/me` — the signed-in player's own page (`ProfilePageComponent`): nickname / full name,
-  profile picture upload, theme preference, an admin shortcut for `gameon_admin`.
+- `/player/me` — the signed-in player's own page (`ProfilePageComponent`, redesigned in v9):
+  identity form (nickname, full name, picture with a local preview, saved picture first then
+  names), theme choice (`ThemeService`), admin shortcuts for `gameon_admin` (admin area, copy the
+  current access token) and sign-out (clears the stored offline tokens first).
 - `/changelog` — the release notes, newest first (`ChangelogCardComponent`).
 - `**` — any unknown path renders the home page inside the layout (no real 404).
 
@@ -154,8 +156,10 @@ migration; leave it unless you rewrite the expression.
   named `GameOn<Domain>Service`, are `providedIn: 'root'` and call
   `environment.gameOnApiUrl + '/path'` with `HttpClient` directly. There is no shared API client,
   no error interceptor and no notification service: components subscribe with
-  `subscribe(ok, err => { alert(...); console.error(err) })`. Follow that pattern until a shared
-  client replaces it, but never leave an error unhandled.
+  `subscribe(ok, err => { alert(...); console.error(err) })`. Pages redesigned in v9 report errors
+  inline instead (a French message in a `role="status"` / `role="alert"` element next to the
+  action, plus `console.error`); keep `alert()` only on pages not yet redesigned. Never leave an
+  error unhandled.
 - Images served by the API are built in templates from `environment.gameOnApiUrl`
   (`/player/{id}/pp` for profile pictures, tournament logos); components expose it as `apiUrl`.
 - API reference: `https://gameon-api.valentinvirot.fr/swagger`, source in the `GameOn-API`
@@ -199,10 +203,20 @@ There is no design system yet. What exists is the accumulation of several passes
   or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
-The redesign is applied **step by step**: the public layout is done, the pages are not. New or
+The redesign is applied **step by step**: the public layout and the profile page (`/player/me`)
+are done, the other pages are not. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
 tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colours.
+
+Redesigned pages reuse the profile page's vocabulary (`routes/profile/profile.component.html`):
+panel `bg-boardPanel border-boardLine rounded-md border` with a heading row
+(`border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider`); field label in mono
+capitals `text-boardInk2`, input `bg-board border-boardLine h-11 rounded border` turning
+`team1` on focus and `team2` when `aria-invalid`; primary action `bg-team1 text-onTeam1`,
+secondary outlined `border-boardLine`, destructive outlined `border-team2 text-team2`; loading
+skeletons in `bg-boardDot animate-pulse`; a missing profile picture shows the nickname's first
+three letters in `font-led text-team1`. Every control is at least 44 px high (`min-h-11`).
 
 v9 tokens (`@theme` in `styles.css`, light values in `:root:not(.dark)`): `board` (page),
 `boardPanel`, `boardLine` (1 px hairlines), `boardDot` (an unlit LED), `boardInk`, `boardInk2`,
@@ -288,7 +302,8 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
   `https://challonge.com/`.
 - **`GameOnGameService.deleteGame` returns `new Observable()`** (never emits, never completes) when
   the visitor is not an admin, so the caller's callbacks never run.
-- **Error handling is `alert()`** (41 calls) and `confirm()` (8), with 62 `console.*` calls.
+- **Error handling is `alert()`** (39 calls) and `confirm()` (8), with 64 `console.*` calls, on the
+  pages not yet redesigned.
 - **No real 404**: `**` renders the home page.
 - **No tests**, so `npm test` exits with an error.
 - **Node 23.6.1** in `.nvmrc` and an unpinned `node:alpine` in the Dockerfile; move both to the
@@ -299,7 +314,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`, and the `lol.svg` link kept for the
   JungleDiff shortcut.
 - **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
-- **Old logo in places**: the admin layout, the player card and the player page still show
+- **Old logo in places**: the admin layout, the player card and the player's FIFA page still show
   `gameon-logo.webp`; the home still promotes JungleDiff only (PeekDiff is linked from the footer).
 
 # Environment
