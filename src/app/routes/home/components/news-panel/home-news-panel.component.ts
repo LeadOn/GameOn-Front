@@ -1,45 +1,33 @@
 import {
-  Component,
-  Input,
-  OnChanges,
-  SimpleChanges,
   ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
 } from '@angular/core';
-import { Changelog } from '../../../../shared/classes/common/Changelog';
 import {
-  faCircleExclamation,
   faArrowRight,
+  faMinus,
+  faPlus,
+  faRotate,
 } from '@fortawesome/free-solid-svg-icons';
+import { Changelog } from '../../../../shared/classes/common/Changelog';
+import { Load } from '../../home-games';
 
+/** The latest published release note. */
 @Component({
   selector: 'app-home-news-panel',
   templateUrl: './home-news-panel.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-export class HomeNewsPanelComponent implements OnChanges {
-  @Input()
-  loading: boolean = true;
+export class HomeNewsPanelComponent {
+  @Input() changelog?: Changelog;
+  @Input() state: Load = 'loading';
+  @Output() retry = new EventEmitter<void>();
 
-  @Input()
-  changelog?: Changelog;
-
-  @Input()
-  error = false;
-
-  errorIcon = faCircleExclamation;
-  arrowIcon = faArrowRight;
-
-  ngOnChanges(changes: SimpleChanges): void {
-    this.loading =
-      changes['loading'] != null
-        ? changes['loading'].currentValue
-        : this.loading;
-
-    this.changelog =
-      changes['changelog'] != null ? changes['changelog'].currentValue : null;
-
-    this.error =
-      changes['error'] != null ? changes['error'].currentValue : this.error;
-  }
+  readonly arrowIcon = faArrowRight;
+  readonly newIcon = faPlus;
+  readonly updatedIcon = faRotate;
+  readonly removedIcon = faMinus;
 }

@@ -1,0 +1,76 @@
+<section
+  aria-labelledby="accueil-classement"
+  class="bg-boardPanel border-boardLine flex h-full flex-col rounded-md border p-5"
+>
+  <div class="flex items-baseline justify-between gap-4">
+    <h2
+      id="accueil-classement"
+      class="text-boardInk min-w-0 truncate font-mono text-sm font-bold uppercase tracking-wider"
+    >
+      Classement <span class="text-boardInk2">· {{ tournament.name }}</span>
+    </h2>
+    <a
+      [routerLink]="['/fifa/tournaments', tournament.id]"
+      class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+      [attr.aria-label]="'Voir le tournoi ' + tournament.name"
+    >
+      Tout <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
+    </a>
+  </div>
+
+  @if (rows.length === 0) {
+    <p class="text-boardInk2 mt-3 text-sm">
+      Personne n'est encore inscrit. Le classement s'allumera au premier match.
+    </p>
+  } @else {
+    <table class="mt-2 w-full text-left">
+      <thead>
+        <tr
+          class="text-boardInk3 border-boardLine border-b font-mono text-[11px] uppercase tracking-wider"
+        >
+          <th scope="col" class="w-6 py-2 font-normal">#</th>
+          <th scope="col" class="py-2 font-normal">Joueur</th>
+          <th scope="col" class="py-2 text-right font-normal">Diff</th>
+          <th scope="col" class="py-2 pl-3 text-right font-normal">Pts</th>
+        </tr>
+      </thead>
+      <tbody class="divide-boardLine divide-y">
+        @for (row of rows; track row.entry.player.id) {
+          @let me = row.entry.player.id === playerId;
+          <tr [class.text-team1]="me" [class.text-boardInk]="!me">
+            <td class="text-boardInk2 py-2.5 font-mono text-sm">
+              {{ row.rank }}
+            </td>
+            <td class="max-w-0 py-2.5 pr-3">
+              <a
+                [routerLink]="['/player', row.entry.player.id]"
+                class="focus-visible:outline-team1 block truncate font-semibold hover:underline focus-visible:outline-2"
+                >{{ row.entry.player.nickname }}</a
+              >
+              @if (me) {
+                <span class="sr-only">(vous)</span>
+              }
+              <span class="mt-1.5 flex gap-0.5" aria-hidden="true">
+                @for (lit of row.dots; track $index) {
+                  <span
+                    class="size-1 rounded-full"
+                    [class.bg-boardDot]="!lit"
+                    [class.bg-team1]="lit && me"
+                    [class.bg-boardInk2]="lit && !me"
+                  ></span>
+                }
+              </span>
+            </td>
+            <td class="text-boardInk2 py-2.5 text-right font-mono text-sm">
+              {{ row.entry.stats.goalDifference > 0 ? "+" : ""
+              }}{{ row.entry.stats.goalDifference }}
+            </td>
+            <td class="font-led py-2.5 pl-3 text-right text-xl font-black">
+              {{ row.entry.score }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

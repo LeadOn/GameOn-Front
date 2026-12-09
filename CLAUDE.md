@@ -38,14 +38,20 @@ Valorant code here: link out to the sister sites instead.
 Public area (`CommonLayoutComponent`: score ticker, sticky header with the main nav on desktop,
 footer, tab bar with a central "declare a match" button on mobile):
 
-- `/` and `/home` — landing page, assembled in `routes/home/` from small components declared in
-  `app.module.ts` (the home is **not** lazy): `home-header` (greeting, current season chip),
-  `home-tournament-banner` (first featured tournament, over the generic `background.webp`; its
-  "Classement" button links to the same tournament page as "Voir le tournoi", since no ranking view
-  exists), `home-jungle-diff-banner` (promotes JungleDiff), `home-fifa-stats` (the signed-in
-  player's season: win/draw/loss ring, recent form, goals), `home-matches-list` (last games) and
-  `home-news-panel` (latest changelog). Data comes from `GET /common/home` plus the player's stats
-  in the store.
+- `/` and `/home` — landing page (redesigned in v9 after `docs/design/accueil-*.png`), assembled
+  in `routes/home/` from small input-only components declared in `app.module.ts` (the home is
+  **not** lazy). `HomeComponent` loads everything and hands each panel its data and a
+  `Load` state (`loading` / `ready` / `error`, with a "Réessayer" per panel); shared helpers
+  (team label, crest path, result, date) live in `home-games.ts`. Panels: `home-header` (greeting,
+  date, current season), `home-last-match` (the crew's latest played game, LED score, link to the
+  match sheet), `home-to-play` (signed-in player's planned games, "Déclarer le score" → match
+  page; signed out, a sign-in prompt takes its place), `home-standings` (first featured
+  tournament, points drawn as dots, shown only when one is featured), `home-season` (signed-in
+  player's current-season V / N / D in LED digits, goals, win rate, last 20 results as dots),
+  `home-results` (the crew's next six results) and `home-news-panel` (latest changelog). Data:
+  `GET /common/home`, `/fifa/fifagame/last/7`, and when signed in `/fifa/fifagame/planned/{id}`,
+  `/player/{id}/stats` (current season by default; also refreshes the `globalStats` store slice)
+  and `/fifa/fifagame/last/20/player/{id}`. The home no longer mentions League of Legends.
 - `/fifa` (lazy `FifaModule`) — the game feed with filters (count, platform, date range),
   `/fifa/global-stats` (games played, best and worst player), `/fifa/create` (declare a match,
   `default-roles-gameon` required), `/fifa/details/:id` (a match: score, players, highlights,
@@ -107,7 +113,7 @@ public/
   assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
   assets/fonts/         Chillax (self-hosted)
   assets/img/           old logo (gameon-logo.webp, admin / player card / player page only),
-                        background.webp, fifa/teams/ (≈870 club crests, 12 MB), svg/
+                        fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
   assets/silent-check-sso.html
   favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
   riot.txt              Riot developer verification file, kept on purpose
@@ -203,8 +209,8 @@ There is no design system yet. What exists is the accumulation of several passes
   or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
-The redesign is applied **step by step**: the public layout and the profile page (`/player/me`)
-are done, the other pages are not. New or
+The redesign is applied **step by step**: the public layout, the home and the profile page
+(`/player/me`) are done, the other pages are not. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
 tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colours.
@@ -217,6 +223,10 @@ capitals `text-boardInk2`, input `bg-board border-boardLine h-11 rounded border`
 secondary outlined `border-boardLine`, destructive outlined `border-team2 text-team2`; loading
 skeletons in `bg-boardDot animate-pulse`; a missing profile picture shows the nickname's first
 three letters in `font-led text-team1`. Every control is at least 44 px high (`min-h-11`).
+Scores follow the home (`routes/home/components/`): `font-led font-black`, team 1 name in
+`text-team1` on the left and team 2 in `text-team2` on the right, the losing side's digit dimmed
+to `text-boardInk3`, an unplayed game shown as `–:–`; results as dots: filled `boardInk` = win,
+`boardInk3` ring = draw, filled `team2` = loss, always with a text alternative.
 
 v9 tokens (`@theme` in `styles.css`, light values in `:root:not(.dark)`): `board` (page),
 `boardPanel`, `boardLine` (1 px hairlines), `boardDot` (an unlit LED), `boardInk`, `boardInk2`,
@@ -311,11 +321,11 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Fonts**: `Chillax` is declared with the `.ttf` file under `format("woff2")` while a real
   `Chillax-Regular.woff2` sits next to it; three families load for one UI; Google Fonts is a
   third-party request.
-- **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`, and the `lol.svg` link kept for the
-  JungleDiff shortcut.
+- **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`,
+  `paypal.svg`.
 - **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
 - **Old logo in places**: the admin layout, the player card and the player's FIFA page still show
-  `gameon-logo.webp`; the home still promotes JungleDiff only (PeekDiff is linked from the footer).
+  `gameon-logo.webp`.
 
 # Environment
 

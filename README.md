@@ -43,7 +43,7 @@ real design system. GameOn! has not, yet: the `features/modernizing` branch is w
 
 | | |
 | --- | --- |
-| **Accueil** `/` | The season at a glance: the featured tournament, the signed-in player's FIFA season (win rate ring, recent form, goals), the last matches, the latest release note and a door to JungleDiff. |
+| **Accueil** `/` | The crew's scoreboard: the last match in big LED digits, your games to play, the featured tournament's standings, your season (wins, draws, losses, goals, last 20 results as dots), the latest results and the latest release note. |
 | **FIFA** `/fifa` | The match feed, filterable by number of games, platform and date range; a match page with the score, the players, the highlights and, for a planned game, the score declaration. |
 | **Déclarer un match** `/fifa/create` | Two teams, their players, the platform — any signed-in player can record a game. |
 | **Tournois** `/fifa/tournaments` | Every tournament with its state (brouillon, planifié, qualifications, en cours, clôturé); a tournament page with its rules, sign-up with a club, the standings, my games to play, the planned and played games and the Challonge bracket of phase 2. |
@@ -151,6 +151,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
    PeekDiff, mobile tab bar with a central "declare a match" button. Tailwind only.
 4. Apply it page by page, fixing the known gaps on the way (lazy admin, real 404, toasts instead of
    `alert()`, a single font stack, tests).
+   - ~~Home `/`~~ (done): built after the approved mockups, every panel with its own loading,
+     empty and error state; the League of Legends banner and its assets are gone.
    - ~~Profile page `/player/me`~~ (done): identity form with picture preview and inline errors,
      theme choice, admin shortcuts, sign-out that also forgets the stored session.
 

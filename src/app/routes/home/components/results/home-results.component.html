@@ -1,0 +1,133 @@
+<section
+  aria-labelledby="accueil-resultats"
+  class="bg-boardPanel border-boardLine rounded-md border"
+>
+  <div
+    class="border-boardLine flex items-center justify-between gap-4 border-b px-5 py-2"
+  >
+    <h2
+      id="accueil-resultats"
+      class="text-boardInk py-2 font-mono text-sm font-bold uppercase tracking-wider"
+    >
+      Résultats
+    </h2>
+    <a
+      routerLink="/fifa"
+      class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+    >
+      Tous les matchs
+      <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
+    </a>
+  </div>
+
+  @switch (state) {
+    @case ("loading") {
+      <ul class="divide-boardLine divide-y" aria-busy="true">
+        @for (row of skeletonRows; track row) {
+          <li class="flex items-center justify-center gap-4 px-5 py-4">
+            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+            <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
+            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+          </li>
+        }
+      </ul>
+    }
+    @case ("error") {
+      <div class="px-5 py-6" role="alert">
+        <p class="text-boardInk2 text-sm">
+          Impossible de charger les résultats.
+        </p>
+        <button
+          type="button"
+          (click)="retry.emit()"
+          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          Réessayer
+        </button>
+      </div>
+    }
+    @default {
+      @if (games.length === 0) {
+        <p class="text-boardInk2 px-5 py-6 text-sm">
+          Pas d'autre résultat pour l'instant.
+        </p>
+      } @else {
+        <ul class="divide-boardLine divide-y">
+          @for (game of games; track game.id) {
+            <li>
+              <a
+                [routerLink]="['/fifa/details', game.id]"
+                class="hover:bg-board focus-visible:outline-team1 grid min-h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 px-4 py-3 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:gap-x-3 sm:px-5 md:grid-cols-[9.5rem_minmax(0,1fr)_auto_minmax(0,1fr)_4.5rem] md:gap-x-4"
+                [attr.aria-label]="
+                  teamLabel(game.team1) +
+                  ' ' +
+                  game.team1.score +
+                  ' à ' +
+                  game.team2.score +
+                  ' ' +
+                  teamLabel(game.team2) +
+                  ', ' +
+                  gameDate(game.playedOn)
+                "
+              >
+                <span
+                  class="text-boardInk2 hidden font-mono text-xs uppercase leading-snug tracking-wider md:block"
+                >
+                  {{ gameDate(game.playedOn, false) }}
+                  <span class="text-boardInk3 block truncate">{{
+                    gameContext(game)
+                  }}</span>
+                </span>
+
+                <span class="flex min-w-0 items-center justify-end gap-2">
+                  <span
+                    class="text-team1 truncate font-mono text-xs font-bold uppercase tracking-wider sm:text-sm"
+                    >{{ teamLabel(game.team1) }}</span
+                  >
+                  <img
+                    [src]="crestSrc(game.team1)"
+                    alt=""
+                    class="hidden size-6 shrink-0 object-contain sm:block"
+                  />
+                </span>
+
+                <span
+                  class="font-led w-14 text-center text-2xl font-black leading-none sm:w-20 sm:text-3xl"
+                  aria-hidden="true"
+                >
+                  <span
+                    [class.text-boardInk]="!isLoser(game, game.team1)"
+                    [class.text-boardInk3]="isLoser(game, game.team1)"
+                    >{{ game.team1.score }}</span
+                  ><span class="text-boardInk3">:</span
+                  ><span
+                    [class.text-boardInk]="!isLoser(game, game.team2)"
+                    [class.text-boardInk3]="isLoser(game, game.team2)"
+                    >{{ game.team2.score }}</span
+                  >
+                </span>
+
+                <span class="flex min-w-0 items-center gap-2">
+                  <img
+                    [src]="crestSrc(game.team2)"
+                    alt=""
+                    class="hidden size-6 shrink-0 object-contain sm:block"
+                  />
+                  <span
+                    class="text-team2 truncate font-mono text-xs font-bold uppercase tracking-wider sm:text-sm"
+                    >{{ teamLabel(game.team2) }}</span
+                  >
+                </span>
+
+                <span
+                  class="text-boardInk3 hidden truncate text-right font-mono text-xs uppercase tracking-wider md:block"
+                  >{{ game.platform }}</span
+                >
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>
