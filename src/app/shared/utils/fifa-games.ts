@@ -1,6 +1,6 @@
 import { formatDate } from '@angular/common';
-import { FifaGamePlayed } from '../../shared/classes/fifa/FifaGamePlayed';
-import { FifaTeamDto } from '../../shared/classes/fifa/FifaTeamDto';
+import { FifaGamePlayed } from '../classes/fifa/FifaGamePlayed';
+import { FifaTeamDto } from '../classes/fifa/FifaTeamDto';
 
 /** Per-request state: each panel shows its own skeleton or error. */
 export type Load = 'loading' | 'ready' | 'error';

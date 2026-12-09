@@ -6,7 +6,12 @@ import {
   Output,
 } from '@angular/core';
 import { FifaGamePlayed } from '../../../../shared/classes/fifa/FifaGamePlayed';
-import { crestSrc, gameContext, Load, teamLabel } from '../../home-games';
+import {
+  crestSrc,
+  gameContext,
+  Load,
+  teamLabel,
+} from '../../../../shared/utils/fifa-games';
 
 /** The signed-in player's planned games, each with its score to declare. */
 @Component({

@@ -1,210 +1,353 @@
-<section id="top-card" class="px-4 pt-4">
-  <app-common-page-header
-    [icon]="footballIcon"
-    [title]="'Matchs joués'"
-  ></app-common-page-header>
-</section>
-
-<div class="mx-4 mt-4 rounded-full text-sm drop-shadow-lg">
-  <button
-    (click)="createMatch()"
-    class="animate-fade border-customGreen bg-bgLight/40 dark:bg-bgDark/40 text-customGreen hover:bg-customGreen focus:ring-customGreen w-full rounded-lg border px-5 py-2.5 text-center text-sm transition delay-50 ease-in-out hover:text-white focus:ring-4 focus:outline-none"
+<div class="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 lg:space-y-6 lg:py-8">
+  <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    <div>
+      <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+        Matchs
+      </h1>
+      <p class="text-boardInk2 mt-1 font-mono text-xs uppercase tracking-wider">
+        {{ summary() }}
+      </p>
+    </div>
+    <a
+      routerLink="/fifa/global-stats"
+      class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 items-center gap-3 rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-    Ajouter un match
-  </button>
+      Stats globales
+      <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
+    </a>
+  </header>
 
-  <button
-    routerLink="/fifa/global-stats"
-    class="animate-fade bg-bgLight/40 dark:bg-bgDark/40 dark:blue-600 mt-4 w-full rounded-lg border border-blue-600 px-5 py-2.5 text-center text-sm text-blue-600 transition delay-50 ease-in-out hover:bg-blue-600 hover:text-white focus:ring-4 focus:ring-blue-600 focus:outline-none dark:hover:text-blue-600"
+  <!-- Filters: folded on small screens, always open on desktop -->
+  <section
+    aria-labelledby="matchs-filtres"
+    class="bg-boardPanel border-boardLine rounded-md border"
+  >
+    <h2 id="matchs-filtres" class="lg:sr-only">
+      <button
+        type="button"
+        (click)="toggleFilters()"
+        [attr.aria-expanded]="filtersOpen()"
+        aria-controls="matchs-filtres-form"
+        class="text-boardInk focus-visible:outline-team1 flex min-h-12 w-full cursor-pointer items-center gap-3 px-5 font-mono text-sm font-bold uppercase tracking-wider focus-visible:outline-2 focus-visible:-outline-offset-2"
+      >
+        <fa-icon
+          [icon]="filtersIcon"
+          class="text-boardInk3"
+          aria-hidden="true"
+        ></fa-icon>
+        Filtres
+        @if (isFiltered) {
+          <span class="bg-team1 size-2 rounded-full" aria-hidden="true"></span>
+          <span class="sr-only">(actifs)</span>
+        }
+        <fa-icon
+          [icon]="chevronIcon"
+          class="text-boardInk3 ml-auto transition-transform"
+          [class.rotate-180]="filtersOpen()"
+          aria-hidden="true"
+        ></fa-icon>
+      </button>
+    </h2>
+
+    <form
+      id="matchs-filtres-form"
+      (ngSubmit)="applyFilters()"
+      class="border-boardLine gap-4 border-t p-5 sm:grid-cols-2 lg:grid lg:grid-cols-[repeat(4,minmax(0,1fr))_auto] lg:items-end lg:border-t-0"
+      [class.grid]="filtersOpen()"
+      [class.hidden]="!filtersOpen()"
+      novalidate
     >
-    Voir les statistiques globales
-  </button>
-</div>
-
-<div class="md:flex md:flex-row md:justify-around">
-  <div class="flex w-full flex-col md:w-1/3">
-    <section id="game-filters" class="mt-4 px-4">
-      <div
-        class="animate-fade text-primary dark:text-primaryDark flex cursor-pointer justify-between"
-        (click)="showFiltersClick()"
+      <div>
+        <label
+          for="matchs-nombre"
+          class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+          >Nombre</label
         >
-        <span class="text-lg font-semibold">Filtres</span>
-        <span class="text-lg font-semibold">
-          @if (showFilters()) {
-            <fa-icon [icon]="downChevronIcon"></fa-icon>
+        <select
+          id="matchs-nombre"
+          name="count"
+          [(ngModel)]="form.count"
+          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+        >
+          @for (n of countOptions; track n) {
+            <option [ngValue]="n">{{ n }} matchs</option>
           }
-          @if (!showFilters()) {
-            <fa-icon [icon]="rightChevronIcon"></fa-icon>
-          }
-        </span>
+        </select>
       </div>
 
-      @if (showFilters()) {
-        <div
-          class="animate-fade text-primary dark:text-primaryDark bg-bgLight/40 dark:bg-bgDark/40 mt-4 mb-4 flex cursor-pointer flex-col rounded-lg p-4 backdrop-blur-sm backdrop-contrast-100 backdrop-saturate-100 backdrop-filter"
+      <div>
+        <label
+          for="matchs-plateforme"
+          class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+          >Plateforme</label
+        >
+        <select
+          id="matchs-plateforme"
+          name="platformId"
+          [(ngModel)]="form.platformId"
+          [attr.aria-describedby]="
+            platformsError ? 'matchs-plateforme-erreur' : null
+          "
+          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+        >
+          <option [ngValue]="0">Toutes</option>
+          @for (platform of platforms; track platform.id) {
+            <option [ngValue]="platform.id">{{ platform.name }}</option>
+          }
+        </select>
+        @if (platformsError) {
+          <p id="matchs-plateforme-erreur" class="text-team2 mt-2 text-sm">
+            Plateformes indisponibles.
+            <button
+              type="button"
+              (click)="loadPlatforms()"
+              class="hover:text-boardInk cursor-pointer underline underline-offset-4"
+            >
+              Réessayer
+            </button>
+          </p>
+        }
+      </div>
+
+      <div>
+        <label
+          for="matchs-du"
+          class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+          >Du</label
+        >
+        <input
+          id="matchs-du"
+          name="from"
+          type="date"
+          [(ngModel)]="form.from"
+          [attr.max]="form.to || null"
+          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors [color-scheme:light] focus:outline-1 dark:[color-scheme:dark]"
+        />
+      </div>
+
+      <div>
+        <label
+          for="matchs-au"
+          class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+          >Au</label
+        >
+        <input
+          id="matchs-au"
+          name="to"
+          type="date"
+          [(ngModel)]="form.to"
+          [attr.min]="form.from || null"
+          [attr.aria-invalid]="rangeError ? true : null"
+          [attr.aria-describedby]="rangeError ? 'matchs-dates-erreur' : null"
+          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors [color-scheme:light] focus:outline-1 dark:[color-scheme:dark]"
+        />
+      </div>
+
+      <div class="flex gap-2 sm:col-span-2 lg:col-span-1">
+        <button
+          type="submit"
+          class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 lg:flex-none"
+        >
+          Filtrer
+        </button>
+        @if (isFiltered) {
+          <button
+            type="button"
+            (click)="resetFilters()"
+            class="border-boardLine text-boardInk2 hover:text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-          <div>
-            <span class="text-sm">Nombre de matchs</span>
-            <select
-              [(ngModel)]="numberOfGames"
-              class="focus:border-secondary focus:ring-secondary bg-bgLight/50 dark:bg-bgDark/50 w-full rounded-lg border-0"
-              >
-              <option value="5">5</option>
-              <option value="10">10</option>
-              <option value="20">20</option>
-              <option value="30">30</option>
-              <option value="40">40</option>
-              <option value="50">50</option>
-            </select>
+            Effacer
+          </button>
+        }
+      </div>
+
+      @if (rangeError) {
+        <p
+          id="matchs-dates-erreur"
+          class="text-team2 text-sm sm:col-span-2 lg:col-span-5"
+          role="alert"
+        >
+          {{ rangeError }}
+        </p>
+      }
+    </form>
+  </section>
+
+  <div
+    class="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-6"
+  >
+    <!-- The feed -->
+    <section
+      aria-labelledby="matchs-fil"
+      class="bg-boardPanel border-boardLine rounded-md border"
+      [attr.aria-busy]="gamesState === 'loading'"
+    >
+      <div
+        class="border-boardLine flex items-baseline justify-between gap-4 border-b px-5 py-4"
+      >
+        <h2
+          id="matchs-fil"
+          class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+        >
+          Fil des matchs
+        </h2>
+        @if (gamesState === "ready") {
+          <p class="text-boardInk2 font-mono text-xs uppercase tracking-wider">
+            {{ gameCount }} {{ gameCount > 1 ? "matchs" : "match" }}
+          </p>
+        }
+      </div>
+
+      @switch (gamesState) {
+        @case ("loading") {
+          <ul class="divide-boardLine divide-y">
+            @for (row of skeletonRows; track row) {
+              <li class="flex items-center justify-center gap-4 px-5 py-4">
+                <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+                <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
+                <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+              </li>
+            }
+          </ul>
+        }
+        @case ("error") {
+          <div class="px-5 py-8" role="alert">
+            <p class="text-boardInk2">Impossible de charger les matchs.</p>
+            <button
+              type="button"
+              (click)="loadGames()"
+              class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Réessayer
+            </button>
           </div>
-          <div class="mt-2">
-            <div class="flex w-full flex-row justify-between">
-              <span class="text-sm">Platforme</span>
-              @if (platformLoadingError == true) {
-                <fa-icon
-                  [icon]="errorIcon"
-                  class="mr-1 animate-pulse text-sm text-red-500"
-                  title="Impossible de récupérer la liste des plateformes."
-                ></fa-icon>
+        }
+        @default {
+          @if (days.length === 0) {
+            <div class="px-5 py-10 text-center">
+              <p
+                class="font-led text-boardInk3 text-5xl font-black"
+                aria-hidden="true"
+              >
+                –:–
+              </p>
+              <p class="text-boardInk2 mt-4">
+                @if (isFiltered) {
+                  Aucun match pour ces filtres.
+                } @else {
+                  Aucun match joué pour l'instant.
+                }
+              </p>
+              @if (isFiltered) {
+                <button
+                  type="button"
+                  (click)="resetFilters()"
+                  class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Effacer les filtres
+                </button>
               }
             </div>
-            <select
-              [(ngModel)]="platformId"
-              class="focus:border-secondary focus:ring-secondary bg-bgLight/50 dark:bg-bgDark/50 w-full rounded-lg border-0"
+          } @else {
+            @for (day of days; track day.key) {
+              <h3
+                class="bg-board/60 border-boardLine text-boardInk2 flex items-baseline justify-between border-b px-5 py-2 font-mono text-xs uppercase tracking-wider"
+                [class.border-t]="!$first"
               >
-              <option value="0">--- Plateforme ---</option>
-              @for (platform of platforms; track platform) {
-                <option
-                  value="{{ platform.id }}"
+                <span class="text-boardInk">{{ day.label }}</span>
+                <span
+                  >{{ day.games.length }}
+                  {{ day.games.length > 1 ? "matchs" : "match" }}</span
+                >
+              </h3>
+              <ul class="divide-boardLine divide-y">
+                @for (game of day.games; track game.id) {
+                  <li>
+                    <app-game-row [game]="game" when="time"></app-game-row>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        }
+      }
+    </section>
+
+    <!-- The crew -->
+    <aside
+      aria-labelledby="matchs-joueurs"
+      class="bg-boardPanel border-boardLine rounded-md border"
+    >
+      <h2
+        id="matchs-joueurs"
+        class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+      >
+        Joueurs
+        @if (playersState === "ready") {
+          <span class="text-boardInk2">· {{ players.length }}</span>
+        }
+      </h2>
+
+      @switch (playersState) {
+        @case ("loading") {
+          <div class="space-y-3 p-5" aria-busy="true" aria-label="Chargement">
+            @for (row of [1, 2, 3, 4]; track row) {
+              <div class="flex items-center gap-3">
+                <div class="bg-boardDot size-9 animate-pulse rounded"></div>
+                <div class="bg-boardDot h-4 w-28 animate-pulse rounded"></div>
+              </div>
+            }
+          </div>
+        }
+        @case ("error") {
+          <div class="p-5" role="alert">
+            <p class="text-boardInk2 text-sm">
+              Impossible de charger les joueurs.
+            </p>
+            <button
+              type="button"
+              (click)="loadPlayers()"
+              class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Réessayer
+            </button>
+          </div>
+        }
+        @default {
+          <ul class="grid grid-cols-2 gap-1 p-2 sm:grid-cols-3 lg:grid-cols-1">
+            @for (player of players; track player.id) {
+              <li>
+                <a
+                  [routerLink]="['/player', player.id]"
+                  class="hover:bg-board focus-visible:outline-team1 flex min-h-12 items-center gap-3 rounded px-3 py-1.5 transition-colors focus-visible:outline-2"
+                >
+                  <span
+                    class="border-boardLine bg-board grid size-9 shrink-0 place-items-center overflow-hidden rounded border"
                   >
-                  {{ platform.name }}
-                </option>
-              }
-            </select>
-          </div>
-          <div class="mt-2">
-            <span class="block text-sm">Entre le :</span>
-            <input
-              [(ngModel)]="startDate"
-              type="date"
-              class="focus:border-secondary focus:ring-secondary bg-bgLight/50 dark:bg-bgDark/50 w-full rounded-lg border-0"
-              />
-          </div>
-          <div class="mt-2">
-            <span class="block text-sm">et le :</span>
-            <input
-              [(ngModel)]="endDate"
-              type="date"
-              class="focus:border-secondary focus:ring-secondary bg-bgLight/50 dark:bg-bgDark/50 w-full rounded-lg border-0"
-              />
-          </div>
-          <button
-            (click)="searchGame()"
-            class="border-secondary mt-4 w-full rounded-lg border py-2"
-            >
-            Filtrer
-          </button>
-        </div>
-      }
-    </section>
-
-    <section id="game-players" class="mt-4 px-4">
-      <div
-        class="animate-fade text-primary dark:text-primaryDark flex cursor-pointer justify-between"
-        (click)="showPlayersClick()"
-        >
-        <span class="text-lg font-semibold">Joueurs</span>
-        <span class="text-lg font-semibold">
-          @if (playersLoading == true) {
-            <app-loading-spinner-tiny
-            ></app-loading-spinner-tiny>
-          }
-          @if (playersLoading == false && showPlayers()) {
-            <fa-icon
-              [icon]="downChevronIcon"
-            ></fa-icon>
-          }
-          @if (playersLoading == false && !showPlayers()) {
-            <fa-icon
-              [icon]="rightChevronIcon"
-            ></fa-icon>
-          }
-        </span>
-      </div>
-
-      @if (playersLoadingError == true && showPlayers()) {
-        <div class="mt-4">
-          <app-info-message
-            [type]="'error'"
-          [title]="
-            'Une erreur est survenue lors de la récupération des joueurs.'
-          "
-            [applyMargin]="false"
-          ></app-info-message>
-        </div>
-      }
-
-      @if (
-        showPlayers() &&
-        playersLoading == true &&
-        playersLoadingError == false
-        ) {
-        <div
-          >
-          <app-player-card [loading]="true"></app-player-card
-            ><app-player-card [loading]="true"></app-player-card
-            ><app-player-card [loading]="true"></app-player-card>
-          </div>
-        }
-
-        @if (
-          showPlayers() &&
-          playersLoading == false &&
-          playersLoadingError == false
-          ) {
-          <div
-            class="mt-4"
-            >
-            @for (player of players; track player) {
-              <app-player-card
-                ng-if="players.length > 0"
-                [player]="player"
-              ></app-player-card>
+                    @if (hasPicture(player)) {
+                      <img
+                        [src]="apiUrl + '/player/' + player.id + '/pp'"
+                        alt=""
+                        loading="lazy"
+                        class="h-full w-full object-cover"
+                      />
+                    } @else {
+                      <span
+                        class="font-led text-team1 text-sm font-black"
+                        aria-hidden="true"
+                        >{{ initials(player.nickname) }}</span
+                      >
+                    }
+                  </span>
+                  <span class="text-boardInk min-w-0 truncate font-semibold">{{
+                    player.nickname
+                  }}</span>
+                </a>
+              </li>
             }
-          </div>
+          </ul>
         }
-      </section>
-    </div>
-
-    <section id="fifa-game-played" class="px-4 pt-4 md:w-2/3">
-      @if (gamesLoading == true) {
-        <div class="flex flex-col space-y-2">
-          <app-fifa-game-history-card></app-fifa-game-history-card>
-          <app-fifa-game-history-card></app-fifa-game-history-card>
-          <app-fifa-game-history-card></app-fifa-game-history-card>
-        </div>
       }
-
-      @if (gamesLoadingError == true) {
-        <div class="mt-4">
-          <app-info-message
-            [type]="'error'"
-            [title]="'Une erreur est survenue lors de la récupération des matchs.'"
-            [applyMargin]="false"
-          ></app-info-message>
-        </div>
-      }
-
-      @if (gamesLoading == false) {
-        <div>
-          <div class="mt-4 flex w-full flex-col space-y-4">
-            @for (game of games; track game) {
-              <app-fifa-game-history-card
-                [game]="game"
-              ></app-fifa-game-history-card>
-            }
-          </div>
-        </div>
-      }
-    </section>
+    </aside>
   </div>
+</div>

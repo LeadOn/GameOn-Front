@@ -14,7 +14,7 @@ import {
   isLoser,
   Load,
   teamLabel,
-} from '../../home-games';
+} from '../../../../shared/utils/fifa-games';
 
 /** The crew's latest played game, scoreboard-sized. */
 @Component({

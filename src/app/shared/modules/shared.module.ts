@@ -18,6 +18,7 @@ import { FeedbackModalComponent } from '../components/feedback-modal/feedback-mo
 import { SafePipe } from '../../core/pipes/safe.pipe';
 import { FifaGameHistoryCardComponent } from '../../routes/fifa/components/fifa-game-history-card/fifa-game-history-card.component';
 import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
+import { GameRowComponent } from '../components/game-row/game-row.component';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.co
     /* FIFA related components */
     FifaGameHistoryCardComponent,
     FifaStatComponent,
+    GameRowComponent,
 
     /* Components */
     ArrowBtnComponent,
@@ -63,6 +65,7 @@ import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.co
     /* FIFA related components */
     FifaGameHistoryCardComponent,
     FifaStatComponent,
+    GameRowComponent,
 
     /* Other components */
     ArrowBtnComponent,

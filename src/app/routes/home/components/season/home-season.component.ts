@@ -6,7 +6,7 @@ import {
   Output,
 } from '@angular/core';
 import { PlatformStatsDto } from '../../../../shared/classes/common/PlatformStatsDto';
-import { GameResult, Load } from '../../home-games';
+import { GameResult, Load } from '../../../../shared/utils/fifa-games';
 
 const RESULT_WORDS: Record<GameResult, string> = {
   V: 'victoire',

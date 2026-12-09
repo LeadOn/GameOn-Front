@@ -12,7 +12,7 @@ import {
   faRotate,
 } from '@fortawesome/free-solid-svg-icons';
 import { Changelog } from '../../../../shared/classes/common/Changelog';
-import { Load } from '../../home-games';
+import { Load } from '../../../../shared/utils/fifa-games';
 
 /** The latest published release note. */
 @Component({

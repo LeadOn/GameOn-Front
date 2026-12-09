@@ -54,18 +54,26 @@ footer, tab bar with a central "declare a match" button on mobile):
   in `routes/home/` from small input-only components declared in `app.module.ts` (the home is
   **not** lazy). `HomeComponent` loads everything and hands each panel its data and a
   `Load` state (`loading` / `ready` / `error`, with a "Réessayer" per panel); shared helpers
-  (team label, crest path, result, date) live in `home-games.ts`. Panels: `home-header` (greeting,
+  (team label, crest path, result, date) live in `shared/utils/fifa-games.ts`. Panels: `home-header` (greeting,
   date, current season), `home-last-match` (the crew's latest played game, LED score, link to the
   match sheet), `home-to-play` (signed-in player's planned games, "Déclarer le score" → match
   page; signed out, a sign-in prompt takes its place), `home-standings` (first featured
   tournament, points drawn as dots, shown only when one is featured), `home-season` (signed-in
   player's current-season V / N / D in LED digits, goals, win rate, last 20 results as dots),
-  `home-results` (the crew's next six results) and `home-news-panel` (latest changelog). Data:
+  `home-results` (the crew's next six results, one `app-game-row` each) and `home-news-panel` (latest changelog). Data:
   `GET /common/home`, `/fifa/fifagame/last/7`, and when signed in `/fifa/fifagame/planned/{id}`,
   `/player/{id}/stats` (current season by default; also refreshes the `globalStats` store slice)
   and `/fifa/fifagame/last/20/player/{id}`. The home no longer mentions League of Legends.
-- `/fifa` (lazy `FifaModule`) — the game feed with filters (count, platform, date range),
-  `/fifa/global-stats` (games played, best and worst player), `/fifa/create` (declare a match,
+- `/fifa` (lazy `FifaModule`) — the match feed (`FifaHomeComponent`, redesigned in v9): games
+  grouped by day, one `app-game-row` each (shared scoreboard line: time, context, teams, crests,
+  LED score, platform, link to the match sheet); filters (count 10–50, platform, from / to dates,
+  inline error when the range is reversed, "Effacer"), folded on mobile (state in `localStorage`
+  `gameon-fifa-show-filters`) and always open on desktop; the crew's players in a side panel
+  linking to `/player/:id`. With no platform or date it calls `/fifa/fifagame/last/{n}`, otherwise
+  `/fifa/fifagame?limit&platformId&startDate&endDate`; the API keeps games up to the end date at
+  00:00, so the page sends the day after the chosen end date. Each part has its own loading,
+  empty and error state.
+  Also `/fifa/global-stats` (games played, best and worst player), `/fifa/create` (declare a match,
   `default-roles-gameon` required), `/fifa/details/:id` (a match: score, players, highlights,
   score declaration for planned games, delete for admins), `/fifa/tournaments` and
   `/fifa/tournaments/:id` (a tournament: state pill, details, rules, sign-up with a FIFA team,
@@ -112,12 +120,13 @@ src/
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
     shared/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
-      components/                          arrow-btn, changelog-card, common-page-header,
+      components/                          arrow-btn, changelog-card, common-page-header, game-row,
                                            feedback-modal, fifa-stat, info-message, loading-spinner(-tiny),
                                            pill, player-card, player-team-list, success-alert, theme-toggle
       services/common/                     changelog, common (home + global stats), highlight,
                                            platform, player, theme
       services/fifa/                       fifateam, game, season, tournament
+      utils/fifa-games.ts                  game helpers: team label, crest, result, context, date
       classes/common/, classes/fifa/       plain DTO classes mirroring API payloads
       modules/shared.module.ts             declares + exports shared components, pipes, forms, router
 public/
@@ -221,8 +230,9 @@ There is no design system yet. What exists is the accumulation of several passes
   or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
-The redesign is applied **step by step**: the public layout, the home and the profile page
-(`/player/me`) are done, the other pages are not. New or
+The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`)
+and the profile page (`/player/me`) are done, the other pages are not. A list of games uses the
+shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
 tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colours.
@@ -324,7 +334,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
   `https://challonge.com/`.
 - **`GameOnGameService.deleteGame` returns `new Observable()`** (never emits, never completes) when
   the visitor is not an admin, so the caller's callbacks never run.
-- **Error handling is `alert()`** (39 calls) and `confirm()` (8), with 64 `console.*` calls, on the
+- **Error handling is `alert()`** (39 calls) and `confirm()` (8), with 65 `console.*` calls, on the
   pages not yet redesigned.
 - **No real 404**: `**` renders the home page.
 - **No tests**, so `npm test` exits with an error.

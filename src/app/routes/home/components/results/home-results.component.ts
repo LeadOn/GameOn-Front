@@ -7,14 +7,7 @@ import {
 } from '@angular/core';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { FifaGamePlayed } from '../../../../shared/classes/fifa/FifaGamePlayed';
-import {
-  crestSrc,
-  gameContext,
-  gameDate,
-  isLoser,
-  Load,
-  teamLabel,
-} from '../../home-games';
+import { Load } from '../../../../shared/utils/fifa-games';
 
 /** The crew's latest results, one scoreboard line each. */
 @Component({
@@ -30,10 +23,4 @@ export class HomeResultsComponent {
 
   readonly arrowIcon = faArrowRight;
   readonly skeletonRows = [1, 2, 3, 4, 5];
-
-  readonly teamLabel = teamLabel;
-  readonly crestSrc = crestSrc;
-  readonly gameContext = gameContext;
-  readonly gameDate = gameDate;
-  readonly isLoser = isLoser;
 }

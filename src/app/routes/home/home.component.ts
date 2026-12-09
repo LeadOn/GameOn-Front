@@ -17,7 +17,7 @@ import { GameOnCommonService } from '../../shared/services/common/gameon-common.
 import { GameOnPlayerService } from '../../shared/services/common/gameon-player.service';
 import { setPlayerStats } from '../../core/store/actions/player.actions';
 import { GameOnGameService } from '../../shared/services/fifa/gameon-game.service';
-import { GameResult, Load, resultFor } from './home-games';
+import { GameResult, Load, resultFor } from '../../shared/utils/fifa-games';
 
 /** Played games fetched for the hero (first) and the results list. */
 const LAST_GAMES = 7;
