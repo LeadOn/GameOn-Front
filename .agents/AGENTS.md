@@ -47,7 +47,8 @@ Valorant code here: link out to the sister sites instead.
 
 ## Features
 
-Public area (`CommonLayoutComponent`, sidebar on desktop, bottom bar on mobile):
+Public area (`CommonLayoutComponent`: score ticker, sticky header with the main nav on desktop,
+footer, tab bar with a central "declare a match" button on mobile):
 
 - `/` and `/home` — landing page, assembled in `routes/home/` from small components declared in
   `app.module.ts` (the home is **not** lazy): `home-header` (greeting, current season chip),
@@ -102,7 +103,7 @@ src/
       changelog/
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
     shared/
-      layouts/common-layout.component.*    public shell (sidebar, mobile bar, decorative orbs)
+      layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
       components/                          arrow-btn, changelog-card, common-page-header,
                                            feedback-modal, fifa-stat, info-message, loading-spinner(-tiny),
                                            pill, player-card, player-team-list, success-alert, theme-toggle
@@ -112,12 +113,16 @@ src/
       classes/common/, classes/fifa/       plain DTO classes mirroring API payloads
       modules/shared.module.ts             declares + exports shared components, pipes, forms, router
 public/
-  assets/favicon/       favicons + site.webmanifest
+  assets/favicon/       favicons (SVG + PNG), maskable PWA icon, site.webmanifest
+  assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
   assets/fonts/         Chillax (self-hosted)
-  assets/img/           logo, background.webp, fifa/teams/ (≈870 club crests, 12 MB), svg/
+  assets/img/           old logo (gameon-logo.webp, admin / player card / player page only),
+                        background.webp, fifa/teams/ (≈870 club crests, 12 MB), svg/
   assets/silent-check-sso.html
+  favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
   riot.txt              Riot developer verification file, kept on purpose
-images/                 README branding (logo, screenshot)
+tools/brand/            generate_logo.py: draws every logo SVG and icon from one dot grid
+docs/design/            approved v9 mockups (home desktop and mobile, system sheet, logo sheet)
 ```
 
 ## Architecture Rules
@@ -196,16 +201,53 @@ There is no design system yet. What exists is the accumulation of several passes
   paint; `ThemeService` toggles the `.dark` class on `<html>`. Custom variants `dark:` and `light:`
   both exist (`@custom-variant` in `styles.css`).
 - Fonts: Chillax (self-hosted, set as the default family), plus Space Grotesk and Instrument Sans
-  from Google Fonts (`--font-heading`, `--font-body`).
-- The public layout draws blurred coloured orbs behind the page (`common-layout.component.css`),
-  hidden in light mode.
-- Page content is wrapped in `mx-auto w-full max-w-6xl px-4`.
+  from Google Fonts (`--font-heading`, `--font-body`). The v9 tokens add Archivo (`font-ui`),
+  JetBrains Mono (`font-mono`) and Doto (`font-led`, the dot-matrix face for scores).
+- Page content is wrapped in `mx-auto w-full max-w-6xl px-4`. The layout itself has no horizontal
+  padding around `<router-outlet>`; its own bars use `max-w-[1360px] px-4 lg:px-8`.
+- `html` and `body` use `overflow-x: clip`, never `hidden`: `hidden` turns `<body>` into a scroll
+  container and the layout's sticky header stops sticking.
 - Custom component tags are `display: inline` (no `:host { display: block }` anywhere): a margin
   or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
-A redesign from scratch is in preparation. Until it lands, do not invent new tokens or new ad hoc
-colours in templates; reuse the `mp*` tokens and `.mp-card` / `.mp-panel`.
+The redesign is applied **step by step**: the public layout is done, the pages are not. New or
+redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
+component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
+tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colours.
+
+v9 tokens (`@theme` in `styles.css`, light values in `:root:not(.dark)`): `board` (page),
+`boardPanel`, `boardLine` (1 px hairlines), `boardDot` (an unlit LED), `boardInk`, `boardInk2`,
+`boardInk3` (text, ≥ 5.4:1 on both themes), `team1` (blue, left team / primary action), `team2`
+(pink, right team / defeat), `onTeam1` (text on a `team1` fill). Labels and navigation are
+`font-mono uppercase tracking-wider`, radius stays at `rounded` / `rounded-md`, no shadows or
+gradients.
+
+### Brand (v9, approved)
+
+The redesign's direction is the **stadium LED scoreboard** ("Tableau d'affichage"): dark panels,
+everything drawn in dots, team 1 blue `#6A93FF` on the left, team 2 pink `#FF6B9A` on the right.
+The logo already follows it:
+
+- The mark is an 11-dot-wide **LED shield**, the old logo's tricolour écusson redrawn: blue band,
+  white `!` in the centre column (its dot is the shield's tip), pink band, and three plus-shaped
+  stars above it. The **compact** variant drops the stars (site header, favicon: the stars are
+  unreadable under 32 px). The wordmark `GAMEON!` is set in 5 × 7 dot glyphs on the same pitch.
+- Sources: `public/assets/img/brand/gameon-{logo,logo-compact,mark,shield,wordmark}-{dark,light}.svg`.
+  Unlit dots are drawn (`#202026` dark, `#E2E2E6` light) — they are part of the logo.
+- Icons in `public/assets/favicon/` were rendered from those shapes: `favicon.svg` (preferred by
+  browsers) and the 16 / 32 PNGs show the compact shield on a dark rounded tile; app icons show the
+  full mark on the dark panel `#0A0A0B` (`maskable-512x512.png` keeps it inside the 80 % safe zone).
+  Never edit a brand SVG or icon by hand: change `tools/brand/generate_logo.py` (grid, palettes,
+  glyphs) and run `python3 tools/brand/generate_logo.py --png` from the repo root (the PNG step
+  needs macOS, Google Chrome and `sips`; without `--png` it only rewrites the SVGs).
+- The approved mockups are archived in `docs/design/` (`accueil-desktop.png`,
+  `accueil-mobile.png`, `systeme.png`, `logo.png`). They are the reference for every page still to
+  redesign; the data shown in them is fictional, and the three-letter player codes (LDO, ZEK…)
+  would need a new player field the API does not have yet.
+- The public layout shows `gameon-logo-compact-{dark,light}.svg` (one per theme, toggled with
+  `dark:block` / `dark:hidden`). The admin layout, the player card and the player page still show
+  the old `gameon-logo.webp`.
 
 ## Code Quality Constraints
 
@@ -266,12 +308,11 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Fonts**: `Chillax` is declared with the `.ttf` file under `format("woff2")` while a real
   `Chillax-Regular.woff2` sits next to it; three families load for one UI; Google Fonts is a
   third-party request.
-- **Dead weight**: the Flowbite plugin (never used), `faBitcoinSign` / `faDumbbell` in the layout,
-  `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`, and the `lol.svg` link kept for the
-  JungleDiff shortcut. `images/screenshot.png` still shows the removed LoL sections.
-- **Style budget**: `common-layout.component.css` is 3.56 kB against a 2 kB warning budget, and the
-  build reports two unparsable empty selectors in the global stylesheet.
-- **No link to PeekDiff** anywhere, although JungleDiff is promoted on the home and in the menu.
+- **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`, and the `lol.svg` link kept for the
+  JungleDiff shortcut.
+- **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
+- **Old logo in places**: the admin layout, the player card and the player page still show
+  `gameon-logo.webp`; the home still promotes JungleDiff only (PeekDiff is linked from the footer).
 
 ## Environment
 
@@ -288,3 +329,7 @@ Both clients must allow `<origin>/assets/silent-check-sso.html` as a redirect UR
   through a pull request on `LeadOn/GameOn-Front`.
 - Bump `package.json`'s `version` with each release and publish a matching changelog entry from the
   admin area.
+- **Redesign workflow (`features/modernizing`)**: one area per step (the layout, then one page at a
+  time). A step is done when it is verified in the browser, the instructions are updated and
+  regenerated (`npm run sync:rules`), the README follows if needed, and it is **committed** on its
+  own. Never bundle two areas in one commit.

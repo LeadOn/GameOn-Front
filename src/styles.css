@@ -65,6 +65,26 @@
 
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: "Instrument Sans", sans-serif;
+
+  /*
+   * "Tableau d'affichage" (v9 redesign): the stadium LED scoreboard. Dark
+   * board, flat panels, hairlines, team 1 blue on the left, team 2 pink on
+   * the right. Used by the layout first; pages move to it one by one.
+   */
+  --color-board: #0a0a0b;
+  --color-boardPanel: #111114;
+  --color-boardLine: #232329;
+  --color-boardDot: #202026;
+  --color-boardInk: #f2f2f2;
+  --color-boardInk2: #a1a1aa;
+  --color-boardInk3: #8b8b94;
+  --color-team1: #6a93ff;
+  --color-team2: #ff6b9a;
+  --color-onTeam1: #0a0a0b;
+
+  --font-led: "Doto", ui-monospace, monospace;
+  --font-ui: "Archivo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /*
@@ -101,6 +121,17 @@
   --color-mpBlueInk: #4d6ce5;
   --color-mpYellowInk: #b9860f;
 
+  --color-board: #f4f4f5;
+  --color-boardPanel: #ffffff;
+  --color-boardLine: #e4e4e7;
+  --color-boardDot: #e2e2e6;
+  --color-boardInk: #0a0a0b;
+  --color-boardInk2: #52525b;
+  --color-boardInk3: #63636c;
+  --color-team1: #2f5bea;
+  --color-team2: #c8245e;
+  --color-onTeam1: #ffffff;
+
   --color-mpSurfaceFrom: #ffffff;
   --color-mpSurfaceTo: #f8f9fd;
   --color-mpBorder: rgba(23, 30, 54, 0.08);
@@ -108,24 +139,11 @@
   --shadow-mpCard: 0 18px 44px rgba(28, 36, 62, 0.16);
 }
 
-/*
- * common-layout's decorative blurred-orb background (.background .bubble-layer,
- * see common-layout.component.css) is tuned for the dark page — the saturated
- * green/purple blobs bleed through the (intentionally translucent) light
- * cards and read as muddy tie-dye rather than the clean white-card look the
- * light charte calls for, so it's hidden outright rather than just dimmed.
- * Lives here (global styles.css) rather than in the component's scoped
- * stylesheet because Angular's emulated encapsulation would attach a scoping
- * attribute to `:not(.dark)`, silently breaking the ancestor match against
- * <html>.
- */
-:root:not(.dark) .background .bubble-layer {
-  display: none;
-}
-
+/* clip, not hidden: hidden would make <body> a scroll container and break
+   the layout's sticky header. */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html {

@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="./images/gameon-logo.png" alt="GameOn!" width="128" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/assets/img/brand/gameon-logo-dark.svg" />
+    <img src="./public/assets/img/brand/gameon-logo-light.svg" alt="GameOn!" width="420" />
+  </picture>
 </p>
 
 <h1 align="center">GameOn!</h1>
@@ -86,6 +89,7 @@ flowchart LR
 - **Auth:** `keycloak-angular` 22 / `keycloak-js` 26, `check-sso` with `offline_access`
 - **Icons:** Font Awesome (solid)
 - **PWA:** `@angular/service-worker` (production builds), web manifest under `public/assets/favicon/`
+- **Brand:** the LED shield logo (v9) in `public/assets/img/brand/`, see [Branding](#branding)
 - **Tests:** Vitest via `@angular/build:unit-test` (no spec yet), UI checks with the Playwright MCP
 - **Container:** Node (build) + nginx (serve), port 80
 
@@ -101,7 +105,7 @@ src/app/
     profile/  changelog/
   admin/                 admin area with its own layout, services and DTOs (lazy)
   shared/
-    layouts/             public shell (sidebar, mobile bar)
+    layouts/             public shell (score ticker, header, footer, mobile tab bar)
     components/          reusable UI pieces, declared in SharedModule
     services/            GameOn<Domain>Service, one per API controller
     classes/             DTO classes mirroring the API payloads
@@ -133,7 +137,7 @@ opened the modernisation found, in order of impact:
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. `SafePipe` trusts the Challonge URL without an allowlist. |
 | Correctness | `deleteGame` returns an Observable that never emits for non-admins; unknown URLs render the home page instead of a 404. |
 | UX | Errors are reported with `alert()` (41) and `confirm()` (8); no shared error handling or toasts. |
-| Design | No design system: two token families (`bgDark`, `customGreen`… and `mp*`), three font families (one self-hosted and mis-declared, two from Google Fonts), decorative blurred orbs, an unused Flowbite plugin. |
+| Design | No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin. The v9 tokens and the new layout replace them step by step. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
 | Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
 
@@ -142,8 +146,10 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
 ## 🗺️ Roadmap: modernizing
 
 1. ~~Audit the codebase, rewrite the instructions and this README~~ (done on `features/modernizing`).
-2. A new design system, drawn from scratch, in the spirit of JungleDiff's Canopée and PeekDiff's.
-3. Apply it page by page, fixing the known gaps on the way (lazy admin, real 404, toasts instead of
+2. ~~A new design system~~: "Tableau d'affichage", the stadium LED scoreboard, and its logo (done).
+3. ~~The public layout~~ (done): score ticker, sticky header, footer linking JungleDiff and
+   PeekDiff, mobile tab bar with a central "declare a match" button. Tailwind only.
+4. Apply it page by page, fixing the known gaps on the way (lazy admin, real 404, toasts instead of
    `alert()`, a single font stack, tests).
 
 ## ⚙️ Configuration
@@ -179,6 +185,44 @@ docker run --rm -p 8080:80 gameon-front
 The image builds with `npm ci --legacy-peer-deps && npm run build` and serves
 `dist/gameon-front/browser` with nginx: SPA fallback to `index.html`, no cache on `index.html` and
 the service worker files, and the right MIME type for the web manifest.
+
+## 🎨 Branding
+
+The v9 logo is a **LED shield**: the old logo's tricolour écusson and its three stars, redrawn on
+the stadium scoreboard that inspires the redesign. The blue and pink halves are the two teams of a
+match, the white `!` sits on the centre line and its dot is the shield's tip.
+
+| Asset | Where |
+| --- | --- |
+| Logo, mark, compact shield, wordmark (SVG, dark and light) | `public/assets/img/brand/` |
+| Favicons, app icons (any + maskable), Safari mask, Windows tile | `public/assets/favicon/`, `public/favicon.ico` |
+| Generator (draws all of the above from one dot grid) | `tools/brand/generate_logo.py` |
+| Approved mockups of the redesign | `docs/design/` |
+
+Colours: panel `#0A0A0B`, unlit dot `#202026`, lit dot `#F2F2F2`, team 1 `#6A93FF`, team 2 `#FF6B9A`
+(light variant: `#0A0A0B` ink, `#2F5BEA` and `#E0336E`).
+
+Never edit those files by hand. Change the generator, then run it from the repository root:
+
+```bash
+python3 tools/brand/generate_logo.py --png
+```
+
+`--png` renders the PNG icons and `favicon.ico` (macOS, with Google Chrome and `sips`); without it
+the script only rewrites the SVGs.
+
+<p align="center">
+  <img src="./docs/design/logo.png" alt="Logo sheet: the LED shield, its app icons and favicons" width="720" />
+</p>
+
+The redesign, "Tableau d'affichage" (the stadium LED scoreboard), is applied one step at a time.
+Its reference mockups:
+
+| Home, desktop | Home, mobile |
+| --- | --- |
+| <img src="./docs/design/accueil-desktop.png" alt="Home page mockup, desktop" width="520" /> | <img src="./docs/design/accueil-mobile.png" alt="Home page mockup, mobile" width="200" /> |
+
+The design system sheet (tokens, type, components) is `docs/design/systeme.png`.
 
 ## 🤖 AI Instructions Synchronization
 
