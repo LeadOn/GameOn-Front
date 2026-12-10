@@ -1,12 +1,21 @@
-<!-- The admin shell: same board as the public site, a ruled side navigation. -->
-<div class="flex min-h-dvh flex-col bg-board font-ui text-boardInk">
+<!--
+  The admin shell, "la régie": the same board as the public site, told apart
+  by team2 details (ruled header, "Admin" plate, production light, active
+  section bar, selection colour), numbered sections, a breadcrumb and a
+  status bar.
+-->
+<div
+  class="flex min-h-dvh flex-col bg-board font-ui text-boardInk selection:bg-team2 selection:text-board"
+>
   <a
     href="#contenu"
     class="sr-only z-60 rounded bg-team1 px-4 py-2 font-mono text-xs font-bold text-onTeam1 uppercase focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
     >Aller au contenu</a
   >
 
-  <header class="sticky top-0 z-50 border-b border-boardLine bg-board">
+  <header
+    class="sticky top-0 z-50 border-t-2 border-b border-t-team2 border-b-boardLine bg-board"
+  >
     <div class="flex h-16 items-center gap-4 px-4 lg:px-8">
       <a
         routerLink="/admin"
@@ -24,7 +33,7 @@
           class="h-7 w-auto dark:hidden"
         />
         <span
-          class="font-mono text-xs font-bold tracking-wider text-team2 uppercase"
+          class="rounded-sm border border-team2 px-1.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-team2 uppercase"
           >Admin</span
         >
       </a>
@@ -32,6 +41,21 @@
       <div
         class="ml-auto flex items-center gap-1 font-mono text-xs tracking-wider uppercase sm:gap-3"
       >
+        <!-- Which API the admin writes to: lit in team2 on production. -->
+        <span
+          class="hidden items-center gap-2 px-2 sm:inline-flex"
+          [class.text-team2]="isProduction"
+          [class.text-boardInk2]="!isProduction"
+          [title]="'Les modifications sont envoyées à ' + apiHost"
+        >
+          <span
+            class="size-2 rounded-full"
+            [class.bg-team2]="isProduction"
+            [class.bg-boardDot]="!isProduction"
+            aria-hidden="true"
+          ></span>
+          {{ isProduction ? "Prod" : "Local" }}
+        </span>
         <a
           routerLink="/"
           class="inline-flex min-h-11 items-center rounded px-2 text-boardInk2 underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
@@ -58,27 +82,29 @@
   </header>
 
   <div class="flex flex-1 flex-col lg:flex-row">
-    <!-- Side navigation; a scrolling row of links below lg. -->
+    <!-- Side navigation, numbered like a control panel; a scrolling row of
+         links below lg. The active section is marked by a team2 bar. -->
     <nav
       aria-label="Navigation de l'administration"
       class="border-b border-boardLine font-mono text-[13px] tracking-wider uppercase lg:w-56 lg:shrink-0 lg:border-r lg:border-b-0"
     >
       <div
-        class="flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 py-2 lg:sticky lg:top-16 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-4 lg:py-6 [&::-webkit-scrollbar]:hidden"
+        class="flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 lg:sticky lg:top-[67px] lg:flex-col lg:gap-0 lg:overflow-visible lg:py-6 [&::-webkit-scrollbar]:hidden"
       >
-        @for (group of navGroups; track group.label) {
+        @for (group of navGroups; track group.label; let index = $index) {
           <p
             class="hidden px-3 pt-5 pb-2 text-[11px] text-boardInk3 first:pt-0 lg:block"
           >
-            {{ group.label }}
+            <span class="text-team2">0{{ index + 1 }}</span>
+            · {{ group.label }}
           </p>
           @for (item of group.items; track item.route) {
             <a
               [routerLink]="item.route"
-              routerLinkActive="!bg-boardInk !text-board"
+              routerLinkActive="!border-team2 !text-boardInk"
               [routerLinkActiveOptions]="{ exact: !!item.exact }"
               ariaCurrentWhenActive="page"
-              class="flex min-h-11 shrink-0 items-center rounded px-3 whitespace-nowrap text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+              class="flex min-h-12 shrink-0 items-center border-b-2 border-transparent px-3 whitespace-nowrap text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1 lg:min-h-11 lg:border-b-0 lg:border-l-2"
               >{{ item.label }}</a
             >
           }
@@ -86,8 +112,56 @@
       </div>
     </nav>
 
-    <main id="contenu" class="min-w-0 flex-1 px-4 py-6 lg:px-8 lg:py-8">
-      <router-outlet></router-outlet>
-    </main>
+    <div class="flex min-w-0 flex-1 flex-col">
+      <main id="contenu" class="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+        @if (crumbs().length) {
+          <nav aria-label="Fil d'Ariane" class="pb-2">
+            <ol
+              class="flex flex-wrap items-center gap-x-2 font-mono text-[11px] tracking-wider text-boardInk3 uppercase"
+            >
+              <li class="text-team2">Admin</li>
+              @for (crumb of crumbs(); track crumb.label; let last = $last) {
+                <li aria-hidden="true">/</li>
+                <li>
+                  @if (crumb.route) {
+                    <a
+                      [routerLink]="crumb.route"
+                      class="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+                      >{{ crumb.label }}</a
+                    >
+                  } @else {
+                    <span
+                      [class.text-boardInk2]="last"
+                      [attr.aria-current]="last ? 'page' : null"
+                      >{{ crumb.label }}</span
+                    >
+                  }
+                </li>
+              }
+            </ol>
+          </nav>
+        }
+        <router-outlet></router-outlet>
+      </main>
+
+      <!-- Status bar: who is signed in and which API receives the writes. -->
+      <footer
+        class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-boardLine px-4 py-3 font-mono text-[11px] tracking-wider text-boardInk3 uppercase lg:px-8"
+      >
+        <span class="inline-flex items-center gap-2">
+          <span
+            class="size-1.5 rounded-full"
+            [class.bg-team2]="isProduction"
+            [class.bg-boardInk3]="!isProduction"
+            aria-hidden="true"
+          ></span>
+          {{ isProduction ? "API de production" : "API locale" }}
+        </span>
+        <span class="normal-case">{{ apiHost }}</span>
+        <span
+          >Connecté : <span class="normal-case">{{ userName }}</span></span
+        >
+      </footer>
+    </div>
   </div>
 </div>

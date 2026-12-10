@@ -9,7 +9,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { forkJoin } from 'rxjs';
 import { Platform } from '../../../../shared/classes/common/Platform';
 import { FifaGamePlayed } from '../../../../shared/classes/fifa/FifaGamePlayed';
@@ -50,7 +49,6 @@ export class AdminFifaGameEditComponent implements OnInit {
   private readonly adminService = inject(GameOnAdminService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly backIcon = faArrowLeft;
   readonly sides: Side[] = [1, 2];
   readonly teamLabel = teamLabel;
   readonly gameDate = gameDate;

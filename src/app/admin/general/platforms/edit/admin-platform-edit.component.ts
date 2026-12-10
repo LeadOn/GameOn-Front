@@ -9,7 +9,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { Platform } from '../../../../shared/classes/common/Platform';
 import { GameOnPlatformService } from '../../../../shared/services/common/gameon-platform.service';
 import { GameOnAdminService } from '../../../shared/services/gameon-admin.service';
@@ -29,7 +28,6 @@ export class AdminPlatformEditComponent implements OnInit {
   private readonly adminService = inject(GameOnAdminService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly backIcon = faArrowLeft;
 
   platformId = 0;
   state: PageState = 'loading';

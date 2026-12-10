@@ -190,6 +190,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      `styles.css` keeps a small base block for form controls (no native chrome, select chevron).
    - ~~Real 404~~ (done): any unknown address, under `/fifa` and `/admin` too, shows a
      "Page introuvable" page with the address asked for and links back.
+   - ~~Admin identity~~ (done): the admin area reads as "la régie": a pink rule and "Admin" plate
+     in the header, a "Prod" light, numbered sections with a pink bar on the active one, a
+     breadcrumb above each page and a status bar naming the API the admin writes to.
    - Next: the remaining known gaps (player page in the root router, tests, Node LTS, CSP).
 
 ## ⚙️ Configuration

@@ -7,7 +7,6 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import {
   TournamentState,
   tournamentStateLabel,
@@ -27,7 +26,6 @@ export class AdminCreateTournamentComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly backIcon = faArrowLeft;
   readonly states = [TournamentState.Draft, TournamentState.Planned];
   readonly stateLabel = tournamentStateLabel;
 

@@ -10,7 +10,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
 import { Tournament } from '../../../../shared/classes/fifa/Tournament';
@@ -57,7 +56,6 @@ export class AdminEditTournamentComponent implements OnInit, OnDestroy {
   private readonly adminService = inject(GameOnAdminService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly backIcon = faArrowLeft;
   readonly states = [
     TournamentState.Draft,
     TournamentState.Planned,

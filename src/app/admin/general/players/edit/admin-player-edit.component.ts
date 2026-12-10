@@ -9,7 +9,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { environment } from '../../../../../environments/environment';
 import { Player } from '../../../../shared/classes/common/Player';
 import { GameOnPlayerService } from '../../../../shared/services/common/gameon-player.service';
@@ -31,7 +30,6 @@ export class AdminPlayerEditComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly apiUrl = environment.gameOnApiUrl;
-  readonly backIcon = faArrowLeft;
 
   playerId = 0;
   state: PageState = 'loading';

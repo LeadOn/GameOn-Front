@@ -136,11 +136,20 @@ footer, tab bar with a central "declare a match" button on mobile):
   on a real route keeps that page's own "… introuvable" state.
 
 Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gameon_admin`). The
-shell is redesigned in v9 on the same board as the public site: a sticky header (compact LED logo,
-"Admin" in `team2`, "Voir le site", theme toggle, the admin's username, "Déconnexion", which clears
-the stored offline tokens first), a ruled side navigation in mono capitals grouped "Pilotage",
-"FIFA", "Général" (a scrolling row of links below `lg`), and the page in `<main id="contenu">`
-(`px-4 py-6 lg:px-8 lg:py-8`; admin pages add no wrapper of their own).
+shell is redesigned in v9 on the same board as the public site, told apart as "la régie" (the
+control booth behind the scoreboard) by details in `team2`, the admin's accent: a 2 px `team2` rule
+on top of the sticky header; the compact LED logo with an "Admin" plate outlined in `team2`; a
+"Prod" light (lit `team2` dot, from `environment.production`; "Local" otherwise) since the admin
+writes to the live API; "Voir le site", theme toggle, the admin's username and "Déconnexion"
+(which clears the stored offline tokens first). The side navigation is in mono capitals, its groups
+numbered like a control panel ("01 · Pilotage", "02 · FIFA", "03 · Général", the number in
+`team2`); the active section is marked by a 2 px `team2` bar (left on `lg`, below in the
+scrolling row of links under `lg`), never by a fill. Above each page a breadcrumb ("Admin / FIFA /
+Matchs / Modification", built by the layout from `navGroups` and the URL) replaces the pages' own
+back links, and a status bar at the bottom names the API ("API de production" / "API locale", its
+host) and the signed-in admin. Text selection is `team2`. The page sits in `<main id="contenu">`
+(`px-4 py-6 lg:px-8 lg:py-8`; admin pages add no wrapper and no back link of their own). Focus rings
+and primary buttons stay `team1`, as on the public site.
 
 - dashboard (`AdminHomeComponent`, redesigned in v9): the counts of games, tournaments,
   highlights, players, seasons and platforms in LED digits, each opening its section, and the last
