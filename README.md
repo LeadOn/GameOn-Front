@@ -163,6 +163,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      platform switches, favourite teams, last 20 games with the form; no more `alert()`.
    - ~~Global stats `/fifa/global-stats`~~ (done): games ever played in LED digits, the current
      season's best and worst player with their record, and an honest empty state.
+   - ~~Tournaments list `/fifa/tournaments`~~ (done): to come or running, then closed, with logo,
+     dates, winner and state.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

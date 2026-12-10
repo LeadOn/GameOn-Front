@@ -76,8 +76,12 @@ footer, tab bar with a central "declare a match" button on mobile):
   that ranks them as a 20-dot bar. The API ranks by win rate and loss rate of the current season
   with no minimum of games, so the page says so; when nobody has played this season it shows
   "Pas encore de classement" (the API then returns the same player twice, at 0 %).
+  `/fifa/tournaments` (`TournamentsHomeComponent`, redesigned in v9): the tournaments to come or
+  running (drafts included), then the closed ones, newest first, each a ruled row with its logo
+  (`/fifa/tournament/{id}/logo`), dates, winner (nickname looked up in `/player`, optional) and
+  state; labels and colours of the states live in `shared/utils/tournaments.ts`.
   Also `/fifa/create` (declare a match,
-  `default-roles-gameon` required), `/fifa/tournaments` and
+  `default-roles-gameon` required) and
   `/fifa/tournaments/:id` (a tournament: state pill, details, rules, sign-up with a FIFA team,
   players' table, my games to play, planned and played games, the Challonge bracket embedded in an
   `<iframe>` for phase 2). Each section of the tournament page remembers its collapsed state in
@@ -136,6 +140,7 @@ src/
                                            platform, player, theme
       services/fifa/                       fifateam, game, season, tournament
       utils/fifa-games.ts                  game helpers: team label, crest, result, context, date
+      utils/tournaments.ts                 tournament states: enum, French label, colour class
       classes/common/, classes/fifa/       plain DTO classes mirroring API payloads
       modules/shared.module.ts             declares + exports shared components, pipes, forms, router
 public/
@@ -241,7 +246,8 @@ There is no design system yet. What exists is the accumulation of several passes
 
 The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
-(`/player/:id`) and the global stats (`/fifa/global-stats`) are done, the other pages are not. A list of games uses the
+(`/player/:id`), the global stats (`/fifa/global-stats`) and the tournaments list
+(`/fifa/tournaments`) are done, the other pages are not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
