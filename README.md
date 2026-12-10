@@ -89,7 +89,7 @@ flowchart LR
 - **PWA:** `@angular/service-worker` (production builds), web manifest under `public/assets/favicon/`
 - **Brand:** the LED shield logo (v9) in `public/assets/img/brand/`, see [Branding](#branding)
 - **Tests:** Vitest via `@angular/build:unit-test` (no spec yet), UI checks with the Playwright MCP
-- **Container:** Node (build) + nginx (serve), port 80
+- **Container:** Node 26.15.0 (build) + nginx 1.30 (serve), port 80
 
 ## 📂 Architecture
 
@@ -138,7 +138,7 @@ opened the modernisation found, in order of impact:
 | UX | ~~Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts.~~ Fixed in v9: every page reports errors inline and confirms on the page; none of `alert()`, `confirm()` or a modal is left. |
 | Design | ~~No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin.~~ Fixed in v9: every page uses the v9 tokens only; the legacy tokens and classes, the Chillax, Space Grotesk and Instrument Sans fonts and the Flowbite plugin (with `tailwind.config.js`) are gone. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
-| Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
+| Ops | ~~`.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`,~~ Fixed in v9: Node 26.15.0 LTS in both, nginx pinned to the stable 1.30 line. Still open: the nginx image runs as root and has no health check. |
 
 The details and the agreed way to fix each one are in the "Known Gaps" section of the instructions.
 

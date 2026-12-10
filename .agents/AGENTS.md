@@ -36,7 +36,8 @@ Valorant code here: link out to the sister sites instead.
 - `@angular/service-worker` (PWA, production builds only)
 - `@angular/cdk` (clipboard only)
 - Vitest through `@angular/build:unit-test` (jsdom) — **no spec file exists yet**
-- Node pinned by `.nvmrc` (v23.6.1, an odd, end-of-life release — see "Known Gaps")
+- Node 26.15.0 (LTS "Lithium"), pinned by `.nvmrc` and by the Dockerfile's `node:26.15.0-alpine`;
+  keep the two in step
 
 ## Language Policy
 
@@ -430,7 +431,7 @@ the golden path and the edge cases (empty, loading, error, signed out, mobile wi
 Type-checking and building prove nothing about what renders. Playwright artefacts land in
 `.playwright-mcp/`, which is git-ignored.
 
-Docker: `Dockerfile` builds on `node:alpine` with `npm ci --legacy-peer-deps && npm run build` and
+Docker: `Dockerfile` builds on `node:26.15.0-alpine` with `npm ci --legacy-peer-deps && npm run build` and
 serves `dist/gameon-front/browser` with nginx (`nginx.conf`, port 80, SPA fallback, no-cache on the
 service worker files and `index.html`, a MIME type for `site.webmanifest`).
 
@@ -442,8 +443,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
 - **No tests**, so `npm test` exits with an error.
-- **Node 23.6.1** in `.nvmrc` and an unpinned `node:alpine` in the Dockerfile; move both to the
-  current LTS. The nginx image runs as root and has no `HEALTHCHECK`.
+- **nginx image** (`nginx:1.30-alpine`, the stable line) runs as root and has no `HEALTHCHECK`.
 - **Fonts**: Archivo, JetBrains Mono and Doto come from Google Fonts, a third-party request;
   self-host them along with the Content-Security-Policy work.
 
