@@ -1,7 +1,4 @@
-<section
-  aria-labelledby="accueil-a-jouer"
-  class="bg-boardPanel border-boardLine flex h-full flex-col rounded-md border p-5"
->
+<section aria-labelledby="accueil-a-jouer" class="flex h-full flex-col">
   <h2
     id="accueil-a-jouer"
     class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
@@ -15,7 +12,7 @@
   @switch (state) {
     @case ("loading") {
       <div class="mt-4 space-y-3" aria-busy="true" aria-label="Chargement">
-        <div class="bg-boardDot h-28 animate-pulse rounded-md"></div>
+        <div class="bg-boardDot h-28 animate-pulse rounded"></div>
       </div>
     }
     @case ("error") {
@@ -39,9 +36,9 @@
           s'afficheront ici.
         </p>
       } @else {
-        <ul class="mt-4 space-y-3">
+        <ul class="divide-boardLine mt-1 divide-y">
           @for (game of games; track game.id) {
-            <li class="border-boardLine rounded-md border p-4">
+            <li class="py-4">
               <p
                 class="text-boardInk2 font-mono text-xs uppercase tracking-wider"
               >

@@ -1,13 +1,10 @@
-<section
-  aria-labelledby="accueil-resultats"
-  class="bg-boardPanel border-boardLine rounded-md border"
->
+<section aria-labelledby="accueil-resultats">
   <div
-    class="border-boardLine flex items-center justify-between gap-4 border-b px-5 py-2"
+    class="border-boardLine flex items-center justify-between gap-4 border-b"
   >
     <h2
       id="accueil-resultats"
-      class="text-boardInk py-2 font-mono text-sm font-bold uppercase tracking-wider"
+      class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
     >
       Résultats
     </h2>
@@ -24,7 +21,7 @@
     @case ("loading") {
       <ul class="divide-boardLine divide-y" aria-busy="true">
         @for (row of skeletonRows; track row) {
-          <li class="flex items-center justify-center gap-4 px-5 py-4">
+          <li class="flex items-center justify-center gap-4 py-4">
             <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
             <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
             <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
@@ -33,7 +30,7 @@
       </ul>
     }
     @case ("error") {
-      <div class="px-5 py-6" role="alert">
+      <div class="py-6" role="alert">
         <p class="text-boardInk2 text-sm">
           Impossible de charger les résultats.
         </p>
@@ -48,7 +45,7 @@
     }
     @default {
       @if (games.length === 0) {
-        <p class="text-boardInk2 px-5 py-6 text-sm">
+        <p class="text-boardInk2 py-6 text-sm">
           Pas d'autre résultat pour l'instant.
         </p>
       } @else {

@@ -233,9 +233,20 @@ redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities 
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
 tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colours.
 
-Redesigned pages reuse the profile page's vocabulary (`routes/profile/profile.component.html`):
-panel `bg-boardPanel border-boardLine rounded-md border` with a heading row
-(`border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider`); field label in mono
+**A page is one board, not a stack of cards.** Sections are never boxed: no
+`bg-boardPanel border rounded-md` panel, no card inside a card, no decorative "live" dot, no
+frosted (`backdrop-blur`) bar. Sections sit on the page background and are split by 1 px
+`boardLine` rules: a full-width row takes `border-y` / `border-b`, side-by-side modules sit in a
+grid with `divide-boardLine divide-y lg:divide-x lg:divide-y-0` and `py-6 lg:pr-6` / `lg:pl-6`
+(see `routes/home/home.component.html`). A section heading is a row ruled below
+(`border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider`), its content starts at
+the page's left edge (no inner `px-5`). Items of a list are split by `divide-y`, never boxed one
+by one; a clickable row overhangs by its hover padding (`-mx-2 px-2 hover:bg-boardPanel`) so its
+text stays aligned. Secondary navigation ("Tous les matchs", "Feuille de match") is an
+underlined mono link, not an outlined button; outlines are for real buttons. `boardPanel` is
+only a hover fill; `boardDot` fills skeletons and the avatar tile.
+
+Redesigned pages reuse the profile page's form vocabulary (`routes/profile/profile.component.html`): field label in mono
 capitals `text-boardInk2`, input `bg-board border-boardLine h-11 rounded border` turning
 `team1` on focus and `team2` when `aria-invalid`; primary action `bg-team1 text-onTeam1`,
 secondary outlined `border-boardLine`, destructive outlined `border-team2 text-team2`; loading
@@ -345,10 +356,10 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 
 # Environment
 
-| File | `gameOnApiUrl` | Keycloak |
-| --- | --- | --- |
-| `environment.ts` (dev) | `http://localhost:5184` | `https://auth.valentinvirot.fr`, realm `gameon`, client `gameon-front-dev` |
-| `environment.prod.ts` | `https://gameon-api.valentinvirot.fr` | same server and realm, client `gameon-front` |
+| File                   | `gameOnApiUrl`                        | Keycloak                                                                   |
+| ---------------------- | ------------------------------------- | -------------------------------------------------------------------------- |
+| `environment.ts` (dev) | `http://localhost:5184`               | `https://auth.valentinvirot.fr`, realm `gameon`, client `gameon-front-dev` |
+| `environment.prod.ts`  | `https://gameon-api.valentinvirot.fr` | same server and realm, client `gameon-front`                               |
 
 Both clients must allow `<origin>/assets/silent-check-sso.html` as a redirect URI.
 
