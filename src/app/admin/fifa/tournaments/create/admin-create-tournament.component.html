@@ -1,116 +1,121 @@
-<section id="admin-create-tournament" class="px-4 pt-4">
-  <div class="mb-4">
-    <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-      Nouveau tournoi
-    </h1>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Renseigne les informations du tournoi à créer.
-    </p>
+<header class="pb-6">
+  <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
+    Créer un tournoi
+  </h1>
+  <p class="mt-2 max-w-prose text-boardInk2">
+    Le nom, les dates et l'état suffisent : les points, les règles, le logo et
+    le tableau Challonge se règlent ensuite sur la fiche du tournoi.
+  </p>
+</header>
+
+<form
+  [formGroup]="form"
+  (ngSubmit)="create()"
+  novalidate
+  class="max-w-2xl space-y-5 border-t border-boardLine pt-6"
+>
+  <div>
+    <label
+      for="tournoi-nom"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+      >Nom</label
+    >
+    <input
+      id="tournoi-nom"
+      type="text"
+      formControlName="name"
+      maxlength="100"
+      autocomplete="off"
+      [attr.aria-invalid]="invalid('name')"
+      class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
+    />
   </div>
 
-  <div class="flex flex-col items-center">
-    <form
-      [formGroup]="createTournamentForm"
-      class="flex w-full max-w-xl flex-col space-y-4"
+  <div class="grid gap-5 sm:grid-cols-3">
+    <div>
+      <label
+        for="tournoi-debut"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+        >Début</label
       >
-      <div class="bg-bgLight dark:bg-bgDark rounded-2xl p-6 shadow-sm">
-        <div class="group relative z-0 mb-6 w-full">
-          <input
-            type="text"
-            id="name"
-            class="peer text-primary focus:border-secondary dark:text-primaryDark block w-full appearance-none border-0 border-b-2 border-gray-300 bg-transparent px-0 py-2.5 text-sm focus:ring-0 focus:outline-none"
-            formControlName="name"
-            />
-          <label
-            for="name"
-            class="peer-focus:text-secondary absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-400 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium"
-            >
-            Nom
-            <span class="text-customRed">*</span>
-          </label>
-        </div>
-
-        <div class="group relative z-0 mb-6 w-full">
-          <textarea
-            type="text"
-            id="description"
-            class="peer focus:border-secondary text-primary dark:text-primaryDark block w-full appearance-none border-0 border-b-2 border-gray-300 bg-transparent px-0 py-2.5 text-sm focus:ring-0 focus:outline-none"
-            formControlName="description"
-            maxlength="5000"
-            required
-          ></textarea>
-          <label
-            for="description"
-            class="peer-focus:text-secondary absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-400 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium"
-            >
-            Description
-            <span class="text-customRed">*</span>
-          </label>
-        </div>
-
-        <div class="group relative z-0 mb-6 w-full">
-          <label
-            for="state"
-            class="mb-2 block text-sm font-medium text-gray-400"
-            >
-            État
-          </label>
-
-          <select
-            id="state"
-            formControlName="state"
-            class="border-secondary block w-full rounded-lg border bg-gray-800/40 p-2.5 text-sm text-white focus:border-blue-500 focus:ring-blue-500"
-            >
-            @for (state of states; track state) {
-              <option
-                value="{{ state.value }}"
-                selected
-                >
-                {{ state.label }}
-              </option>
-            }
-          </select>
-        </div>
-
-        <div class="group relative z-0 mb-6 w-full">
-          <input
-            type="date"
-            id="plannedFrom"
-            class="peer focus:border-secondary text-primary dark:text-primaryDark block w-full appearance-none border-0 border-b-2 border-gray-300 bg-transparent px-0 py-2.5 text-sm focus:ring-0 focus:outline-none"
-            formControlName="plannedFrom"
-            />
-          <label
-            for="plannedFrom"
-            class="peer-focus:text-secondary absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-300 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium"
-            >
-            Planifié du
-            <span class="text-customRed">*</span>
-          </label>
-        </div>
-
-        <div class="group relative z-0 mb-6 w-full">
-          <input
-            type="date"
-            id="plannedTo"
-            class="peer focus:border-secondary text-primary dark:text-primaryDark block w-full appearance-none border-0 border-b-2 border-gray-300 bg-transparent px-0 py-2.5 text-sm focus:ring-0 focus:outline-none"
-            formControlName="plannedTo"
-            />
-          <label
-            for="plannedTo"
-            class="peer-focus:text-secondary absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-300 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium"
-            >
-            Au
-            <span class="text-customRed">*</span>
-          </label>
-        </div>
-
-        <button
-          (click)="createTournament()"
-          class="bg-frenchRed w-full cursor-pointer rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:opacity-90"
-          >
-          Créer le tournoi
-        </button>
-      </div>
-    </form>
+      <input
+        id="tournoi-debut"
+        type="date"
+        formControlName="plannedFrom"
+        [attr.aria-invalid]="invalid('plannedFrom') || rangeInvalid"
+        class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
+      />
+    </div>
+    <div>
+      <label
+        for="tournoi-fin"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+        >Fin</label
+      >
+      <input
+        id="tournoi-fin"
+        type="date"
+        formControlName="plannedTo"
+        [attr.aria-invalid]="invalid('plannedTo') || rangeInvalid"
+        class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
+      />
+    </div>
+    <div>
+      <label
+        for="tournoi-etat"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+        >État</label
+      >
+      <select
+        id="tournoi-etat"
+        formControlName="state"
+        class="h-11 w-full rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
+      >
+        @for (state of states; track state) {
+          <option [ngValue]="state">{{ stateLabel(state) }}</option>
+        }
+      </select>
+    </div>
   </div>
-</section>
+  <p class="-mt-2 text-sm text-boardInk2">
+    Un brouillon comme un tournoi planifié accepte les inscriptions.
+  </p>
+
+  <div>
+    <label
+      for="tournoi-presentation"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+      >Présentation
+      <span class="tracking-normal normal-case">(facultative)</span></label
+    >
+    <textarea
+      id="tournoi-presentation"
+      formControlName="description"
+      rows="4"
+      maxlength="5000"
+      class="w-full rounded border border-boardLine bg-board px-3 py-2.5 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
+    ></textarea>
+  </div>
+
+  <div class="flex flex-col gap-4 pt-1 sm:flex-row sm:items-start">
+    <button
+      type="submit"
+      [disabled]="saving"
+      class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
+    >
+      {{ saving ? "Création…" : "Créer le tournoi" }}
+    </button>
+    <div aria-live="polite" class="text-sm sm:pt-2.5">
+      @if (submitted && problems.length > 0) {
+        <ul class="space-y-1 text-team2" role="alert">
+          @for (problem of problems; track problem) {
+            <li>{{ problem }}</li>
+          }
+        </ul>
+      }
+      @if (saveError) {
+        <p class="text-team2" role="alert">{{ saveError }}</p>
+      }
+    </div>
+  </div>
+</form>

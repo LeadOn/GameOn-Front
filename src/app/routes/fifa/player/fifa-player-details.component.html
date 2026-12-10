@@ -1,174 +1,511 @@
-@if (loading == true) {
-  <div class="mt-4 px-4">
-    <app-loading-spinner></app-loading-spinner>
-  </div>
-}
+<!-- One board: the parts are split by 1 px rules, never boxed. -->
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
+  <a
+    routerLink="/fifa"
+    class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+  >
+    <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
+    Fil des matchs
+  </a>
 
-@if (loading == false && player != null) {
-  <section
-    id="header-pills"
-    class="overflow-x-scroll p-4 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-transparent dark:[&::-webkit-scrollbar-thumb]:bg-transparent [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent dark:[&::-webkit-scrollbar-track]:bg-transparent"
-    >
-    <div class="flex w-full flex-row flex-nowrap space-x-2 whitespace-nowrap">
-      @if (player.archived == true) {
-        <app-pill
-          [title]="'Archivé'"
-          [bgStyle]="'gray'"
-          [borderStyle]="'gray'"
-        ></app-pill>
-      }
-    </div>
-    @if (player.tournamentsWon != null && player.tournamentsWon.length > 0) {
-      <div
-        class="flex w-full flex-row flex-nowrap space-x-2 whitespace-nowrap"
-        >
-        @for (tournament of player.tournamentsWon; track tournament) {
-          <app-pill
-            [title]="tournament.name"
-            [icon]="starIcon"
-            [iconColor]="'text-customYellow'"
-            [bgStyle]="'primary'"
-            [borderStyle]="'gold'"
-            [showExternalIcon]="true"
-            [routerLink]="['/fifa/tournaments', tournament.id]"
-          ></app-pill>
-        }
-      </div>
-    }
-  </section>
-}
-
-@if (loading == false && player != null) {
-  <section
-    id="player-detail-card"
-    class="animate-fade px-4"
-    >
-    <div
-      class="bg-bgLight/40 dark:bg-bgDark/40 flex items-center justify-evenly rounded-lg p-4 align-middle drop-shadow-lg"
-      >
-      @if (player.profilePictureUrl != null && player.profilePictureUrl != '') {
-        <img
-          class="aspect-square rounded-full object-cover drop-shadow-lg"
-          src="{{ apiUrl }}/player/{{ player.id }}/pp"
-          width="64"
-          />
-      }
-      @if (player.profilePictureUrl == null || player.profilePictureUrl == '') {
-        <img
-          class="rounded-full drop-shadow-lg"
-          src="assets/img/gameon-logo.webp"
-          width="64"
-          />
-      }
-      <div class="flex flex-col">
-        <span class="text-primary dark:text-primaryDark text-xl font-semibold">{{
-          player.fullName
-        }}</span>
-        <span class="text-xs text-gray-600 dark:text-gray-300">{{
-          player.nickname
-        }}</span>
-      </div>
-    </div>
-  </section>
-}
-
-<div class="animate-fade mt-4 px-4">
-  @if (player != null && player.id != 0) {
-    <div class="w-full">
-      <div
-        class="bg-bgLight/40 dark:bg-bgDark/40 flex flex-col items-center rounded-lg p-4 drop-shadow-lg"
-        >
-        <div class="animate-fade w-full text-center">
-          <select
-            (change)="onChangeSeason($event.target)"
-            [ngModel]="selectedSeason"
-            id="seasons"
-            class="border-secondary text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark mt-2 block w-full rounded-lg border p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500"
-            >
-            @for (season of seasons; track season) {
-              <option value="{{ season.id }}">
-                {{ season.name }}
-              </option>
-            }
-          </select>
-          @if (fifaPlayerStats != undefined && fifaPlayerStats != null) {
-            <div
-              class="border-secondary mt-2 rounded-lg border p-4"
-              >
-              <select
-                [(ngModel)]="selectedStats"
-                (change)="calculateStats()"
-                id="stats"
-                class="border-secondary text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark mb-4 block w-full rounded-lg border p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500"
-                >
-                @for (platform of fifaPlayerStats.statsPerPlatform; track platform) {
-                  <option
-                    value="{{ platform.platform.id }}"
-                    >
-                    {{ platform.platform.name }}
-                  </option>
-                }
-              </select>
-              <div class="w-full">
-                <app-fifa-stat [stat]="calculatedStats"></app-fifa-stat>
-              </div>
-            </div>
-          }
-          @if (
-            fifaPlayerStats != undefined &&
-            fifaPlayerStats != null &&
-            fifaPlayerStats.mostPlayedTeams.length > 0
-            ) {
-            <app-player-team-list
-              [teamList]="fifaPlayerStats.mostPlayedTeams"
-              [title]="'Plus jouées'"
-            ></app-player-team-list>
-          }
-          @if (
-            fifaPlayerStats != undefined &&
-            fifaPlayerStats != null &&
-            fifaPlayerStats.mostWinsTeams.length > 0
-            ) {
-            <app-player-team-list
-              [teamList]="fifaPlayerStats.mostWinsTeams"
-              [title]="'Meilleures équipes'"
-            ></app-player-team-list>
-          }
-          @if (
-            fifaPlayerStats != undefined &&
-            fifaPlayerStats != null &&
-            fifaPlayerStats.mostPlayedTeams.length > 0
-            ) {
-            <app-player-team-list
-              [teamList]="fifaPlayerStats.mostLossesTeams"
-              [title]="'Pires équipes'"
-            ></app-player-team-list>
-          }
+  @switch (state) {
+    @case ("loading") {
+      <div aria-busy="true" aria-label="Chargement du joueur">
+        <div class="flex items-center gap-5 pb-6">
+          <div
+            class="size-20 animate-pulse rounded bg-boardDot lg:size-24"
+          ></div>
+          <div class="space-y-3">
+            <div class="h-7 w-40 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-56 animate-pulse rounded bg-boardDot"></div>
+          </div>
+        </div>
+        <div class="grid gap-6 border-t border-boardLine py-6 lg:grid-cols-2">
+          <div class="h-40 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-40 animate-pulse rounded bg-boardDot"></div>
         </div>
       </div>
-    </div>
+    }
+
+    @case ("missing") {
+      <section class="border-y border-boardLine py-12 text-center">
+        <p
+          class="font-led text-6xl font-black text-boardInk3"
+          aria-hidden="true"
+        >
+          ???
+        </p>
+        <h1 class="mt-4 text-xl font-bold text-boardInk">Joueur introuvable</h1>
+        <p class="mt-2 text-boardInk2">
+          Ce joueur n'existe pas ou n'est plus dans le crew.
+        </p>
+        <a
+          routerLink="/fifa"
+          class="mt-5 inline-flex min-h-11 items-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Voir les matchs
+        </a>
+      </section>
+    }
+
+    @case ("error") {
+      <section class="border-y border-boardLine py-10 text-center" role="alert">
+        <h1 class="text-xl font-bold text-boardInk">Fiche joueur</h1>
+        <p class="mt-2 text-boardInk2">Impossible de charger ce joueur.</p>
+        <button
+          type="button"
+          (click)="loadPage()"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Réessayer
+        </button>
+      </section>
+    }
+
+    @default {
+      @if (player; as player) {
+        <!-- Who -->
+        <header class="flex min-w-0 items-center gap-5 pb-6">
+          <div
+            class="grid size-20 shrink-0 place-items-center overflow-hidden rounded bg-boardDot lg:size-24"
+          >
+            @if (hasPicture(player)) {
+              <img
+                [src]="apiUrl + '/player/' + player.id + '/pp'"
+                alt=""
+                class="h-full w-full object-cover"
+              />
+            } @else {
+              <span
+                class="font-led text-3xl font-black text-team1 lg:text-4xl"
+                aria-hidden="true"
+                >{{ initials(player.nickname) }}</span
+              >
+            }
+          </div>
+          <div class="min-w-0">
+            <h1
+              class="truncate text-2xl font-bold tracking-tight text-boardInk lg:text-3xl"
+            >
+              {{ player.nickname }}
+            </h1>
+            @if (player.fullName) {
+              <p class="mt-1 truncate text-boardInk2">{{ player.fullName }}</p>
+            }
+            <p
+              class="mt-2 font-mono text-xs tracking-wider text-boardInk3 uppercase"
+            >
+              Dans le crew depuis {{ player.createdOn | date: "MMMM y" }}
+              @if (player.archived) {
+                <span aria-hidden="true">·</span>
+                <span class="text-boardInk2">Archivé</span>
+              }
+            </p>
+          </div>
+        </header>
+
+        <!-- Trophies -->
+        @if (player.tournamentsWon?.length) {
+          <section
+            aria-labelledby="joueur-palmares"
+            class="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-boardLine py-3"
+          >
+            <h2
+              id="joueur-palmares"
+              class="flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-boardInk uppercase"
+            >
+              <fa-icon
+                [icon]="trophyIcon"
+                class="text-team1"
+                aria-hidden="true"
+              ></fa-icon>
+              Palmarès · {{ player.tournamentsWon!.length }}
+            </h2>
+            <ul class="flex flex-wrap gap-x-5">
+              @for (tournament of player.tournamentsWon; track tournament.id) {
+                <li>
+                  <a
+                    [routerLink]="['/fifa/tournaments', tournament.id]"
+                    class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+                    >{{ tournament.name }}</a
+                  >
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        <!-- Season record -->
+        <section
+          aria-labelledby="joueur-bilan"
+          class="border-y border-boardLine py-6"
+          [attr.aria-busy]="statsState === 'loading'"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-boardLine pb-3"
+          >
+            <h2
+              id="joueur-bilan"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+            >
+              Bilan
+              @if (seasonName) {
+                <span class="text-boardInk2">· {{ seasonName }}</span>
+              }
+            </h2>
+            <div class="flex items-center gap-3">
+              <label
+                for="joueur-saison"
+                class="font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                >Saison</label
+              >
+              <select
+                id="joueur-saison"
+                [ngModel]="seasonId"
+                (ngModelChange)="selectSeason($event)"
+                class="h-11 rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
+              >
+                @for (season of seasons; track season.id) {
+                  <option [value]="season.id">{{ season.name }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          @if (statsState === "loading") {
+            <div class="flex gap-6 pt-6" aria-label="Chargement du bilan">
+              <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+              <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+              <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+            </div>
+          } @else if (statsState === "error") {
+            <div class="pt-6" role="alert">
+              <p class="text-sm text-boardInk2">
+                Impossible de charger le bilan de cette saison.
+              </p>
+              <button
+                type="button"
+                (click)="loadStats()"
+                class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+              >
+                Réessayer
+              </button>
+            </div>
+          } @else if (record; as record) {
+            @let empty = played(record) === 0;
+
+            <!-- Platforms: only when there is more than one -->
+            @if (platforms.length > 2) {
+              <div
+                role="radiogroup"
+                aria-label="Plateforme"
+                class="flex flex-wrap gap-x-1 pt-4 font-mono text-xs tracking-wider uppercase"
+              >
+                @for (p of platforms; track p.platform.id) {
+                  <button
+                    type="button"
+                    role="radio"
+                    [attr.aria-checked]="p.platform.id === record.platform.id"
+                    (click)="selectPlatform(p.platform.id)"
+                    class="inline-flex min-h-11 cursor-pointer items-center rounded px-3 text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1 aria-checked:bg-boardInk aria-checked:text-board"
+                  >
+                    {{ p.platform.name }}
+                  </button>
+                }
+              </div>
+            }
+
+            @if (empty) {
+              <p class="pt-6 text-boardInk2">
+                {{ emptyLabel(record) }}
+              </p>
+            } @else {
+              <div
+                class="grid divide-y divide-boardLine pt-2 lg:grid-cols-[auto_minmax(0,1fr)] lg:divide-x lg:divide-y-0"
+              >
+                <!-- V / N / D in LED digits -->
+                <dl class="grid grid-cols-3 gap-6 py-4 lg:pr-10">
+                  <div class="flex flex-col-reverse">
+                    <dt
+                      class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                    >
+                      Victoires
+                    </dt>
+                    <dd
+                      class="font-led text-5xl leading-none font-black text-boardInk lg:text-6xl"
+                    >
+                      {{ pad(record.wins) }}
+                    </dd>
+                  </div>
+                  <div class="flex flex-col-reverse">
+                    <dt
+                      class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                    >
+                      Nuls
+                    </dt>
+                    <dd
+                      class="font-led text-5xl leading-none font-black text-boardInk3 lg:text-6xl"
+                    >
+                      {{ pad(record.draws) }}
+                    </dd>
+                  </div>
+                  <div class="flex flex-col-reverse">
+                    <dt
+                      class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                    >
+                      Défaites
+                    </dt>
+                    <dd
+                      class="font-led text-5xl leading-none font-black text-team2 lg:text-6xl"
+                    >
+                      {{ pad(record.losses) }}
+                    </dd>
+                  </div>
+                </dl>
+
+                <!-- Rates as dot bars, then goals -->
+                <div class="py-4 lg:pl-10">
+                  <dl class="space-y-2.5">
+                    @for (
+                      rate of [
+                        {
+                          label: "Victoires",
+                          value: record.winRate,
+                          tone: "ink",
+                        },
+                        { label: "Nuls", value: record.drawRate, tone: "dim" },
+                        {
+                          label: "Défaites",
+                          value: record.looseRate,
+                          tone: "loss",
+                        },
+                      ];
+                      track rate.label
+                    ) {
+                      <div
+                        class="grid grid-cols-[5.5rem_auto_3.5rem] items-center justify-start gap-3"
+                      >
+                        <dt
+                          class="font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                        >
+                          {{ rate.label }}
+                        </dt>
+                        <dd class="contents">
+                          <span class="flex gap-1" aria-hidden="true">
+                            @for (lit of rateDots(rate.value); track $index) {
+                              <span
+                                class="size-1.5 shrink-0 rounded-full sm:size-2"
+                                [class.bg-boardDot]="!lit"
+                                [class.bg-boardInk]="lit && rate.tone === 'ink'"
+                                [class.bg-boardInk3]="
+                                  lit && rate.tone === 'dim'
+                                "
+                                [class.bg-team2]="lit && rate.tone === 'loss'"
+                              ></span>
+                            }
+                          </span>
+                          <span
+                            class="text-right font-mono text-sm text-boardInk"
+                            >{{ rate.value | number: "1.0-0" }} %</span
+                          >
+                        </dd>
+                      </div>
+                    }
+                  </dl>
+
+                  <dl
+                    class="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-boardLine pt-3 font-mono text-xs tracking-wider uppercase"
+                  >
+                    <div class="flex gap-2">
+                      <dt class="text-boardInk2">Buts</dt>
+                      <dd class="font-bold text-boardInk">
+                        {{ record.goalsGiven }}:{{ record.goalsTaken }}
+                      </dd>
+                    </div>
+                    <div class="flex gap-2">
+                      <dt class="text-boardInk2">Diff.</dt>
+                      <dd
+                        class="font-bold"
+                        [class.text-boardInk]="record.goalDifference >= 0"
+                        [class.text-team2]="record.goalDifference < 0"
+                      >
+                        {{ record.goalDifference > 0 ? "+" : ""
+                        }}{{ record.goalDifference }}
+                      </dd>
+                    </div>
+                    <div class="flex gap-2">
+                      <dt class="text-boardInk2">Par match</dt>
+                      <dd class="font-bold text-boardInk">
+                        {{ record.averageGoalGiven | number: "1.0-1" }}:{{
+                          record.averageGoalTaken | number: "1.0-1"
+                        }}
+                      </dd>
+                    </div>
+                    <div class="flex gap-2">
+                      <dt class="text-boardInk2">Matchs</dt>
+                      <dd class="font-bold text-boardInk">
+                        {{ played(record) }}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            }
+          }
+        </section>
+
+        <!-- Favourite teams, for the chosen season -->
+        @if (statsState === "ready" && stats?.mostPlayedTeams?.length) {
+          <section aria-labelledby="joueur-equipes" class="pt-6">
+            <h2
+              id="joueur-equipes"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+            >
+              Équipes
+              @if (seasonName) {
+                <span class="text-boardInk2">· {{ seasonName }}</span>
+              }
+            </h2>
+            <div
+              class="grid divide-y divide-boardLine border-b border-boardLine md:grid-cols-3 md:divide-x md:divide-y-0"
+            >
+              @for (list of teamLists; track list.title) {
+                <div class="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
+                  <h3
+                    class="border-b border-boardLine pb-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                  >
+                    {{ list.title }}
+                  </h3>
+                  @if (list.teams.length === 0) {
+                    <p class="py-3 text-sm text-boardInk3">Aucune.</p>
+                  } @else {
+                    <ol class="divide-y divide-boardLine">
+                      @for (entry of list.teams.slice(0, 5); track $index) {
+                        <li class="flex min-h-12 items-center gap-3 py-2">
+                          <img
+                            [src]="teamCrest(entry)"
+                            alt=""
+                            class="size-6 shrink-0 object-contain"
+                          />
+                          <span
+                            class="min-w-0 flex-1 truncate font-semibold text-boardInk"
+                            >{{ entry.fifaTeam?.name ?? "?" }}</span
+                          >
+                          <span
+                            class="shrink-0 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                          >
+                            <b
+                              class="font-led text-lg font-black text-boardInk"
+                              >{{ entry.numberOfGames }}</b
+                            >
+                            {{
+                              entry.numberOfGames > 1
+                                ? list.unit[1]
+                                : list.unit[0]
+                            }}
+                          </span>
+                        </li>
+                      }
+                    </ol>
+                  }
+                </div>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Last games, across seasons -->
+        <section
+          aria-labelledby="joueur-matchs"
+          class="pt-6"
+          [attr.aria-busy]="gamesState === 'loading'"
+        >
+          <div
+            class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-boardLine pb-3"
+          >
+            <h2
+              id="joueur-matchs"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+            >
+              Derniers matchs
+              @if (gamesState === "ready" && games.length > 0) {
+                <span class="text-boardInk2">· {{ games.length }}</span>
+              }
+            </h2>
+            @if (gamesState === "ready" && games.length > 0) {
+              <div class="flex items-center gap-4">
+                <div
+                  class="flex flex-wrap gap-1.5"
+                  role="img"
+                  [attr.aria-label]="formLabel()"
+                >
+                  @for (result of form; track $index) {
+                    <span
+                      class="size-3 rounded-full"
+                      [class.bg-boardInk]="result === 'V'"
+                      [class.bg-team2]="result === 'D'"
+                      [class.border-2]="result === 'N'"
+                      [class.border-boardInk3]="result === 'N'"
+                    ></span>
+                  }
+                </div>
+                <span
+                  class="hidden font-mono text-[11px] tracking-wider text-boardInk3 uppercase sm:inline"
+                  aria-hidden="true"
+                  >ancien → récent</span
+                >
+              </div>
+            }
+          </div>
+
+          @switch (gamesState) {
+            @case ("loading") {
+              <ul class="divide-y divide-boardLine">
+                @for (row of skeletonRows; track row) {
+                  <li class="flex items-center justify-center gap-4 py-4">
+                    <div
+                      class="h-4 w-24 animate-pulse rounded bg-boardDot"
+                    ></div>
+                    <div
+                      class="h-8 w-20 animate-pulse rounded bg-boardDot"
+                    ></div>
+                    <div
+                      class="h-4 w-24 animate-pulse rounded bg-boardDot"
+                    ></div>
+                  </li>
+                }
+              </ul>
+            }
+            @case ("error") {
+              <div class="py-6" role="alert">
+                <p class="text-sm text-boardInk2">
+                  Impossible de charger les derniers matchs.
+                </p>
+                <button
+                  type="button"
+                  (click)="loadGames()"
+                  class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+                >
+                  Réessayer
+                </button>
+              </div>
+            }
+            @default {
+              @if (games.length === 0) {
+                <p class="py-6 text-sm text-boardInk2">
+                  {{ player.nickname }} n'a pas encore joué de match.
+                </p>
+              } @else {
+                <ul class="divide-y divide-boardLine">
+                  @for (game of games; track game.id) {
+                    <li><app-game-row [game]="game"></app-game-row></li>
+                  }
+                </ul>
+              }
+            }
+          }
+        </section>
+      }
+    }
   }
 </div>
-
-@if (loading == false && games != null && games.length > 0) {
-  <div
-    class="animate-fade mt-4 flex justify-between px-4"
-    >
-    <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-      >Matchs joués</span
-      >
-    </div>
-  }
-
-  @if (loading == false && games != null && games.length > 0) {
-    <section
-      id="my-matchs-planned"
-      class="mt-4 flex flex-col space-y-4 px-4"
-      >
-      @for (game of games; track game) {
-        <app-fifa-game-history-card
-          [game]="game"
-        ></app-fifa-game-history-card>
-      }
-    </section>
-  }

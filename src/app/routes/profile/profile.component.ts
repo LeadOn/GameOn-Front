@@ -1,166 +1,237 @@
 import {
-  Component,
-  EventEmitter,
-  inject,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
   ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  OnDestroy,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Clipboard } from '@angular/cdk/clipboard';
 import { Store } from '@ngrx/store';
-import { Observable } from 'rxjs';
+import { finalize, Observable, of, switchMap } from 'rxjs';
 import {
   faArrowRight,
   faArrowRightFromBracket,
-  faCalendar,
+  faCamera,
   faCog,
-  faDumbbell,
-  faExternalLink,
   faKey,
-  faLockOpen,
-  faSoccerBall,
+  faMoon,
+  faSun,
 } from '@fortawesome/free-solid-svg-icons';
-import { environment } from '../../../environments/environment';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { GameOnPlayerService } from '../../shared/services/common/gameon-player.service';
-import { Player } from '../../shared/classes/common/Player';
-import { FifaPlayerStatsDto } from '../../shared/classes/fifa/FifaPlayerStatsDto';
 import Keycloak from 'keycloak-js';
+import { environment } from '../../../environments/environment';
+import { GameOnPlayerService } from '../../shared/services/common/gameon-player.service';
+import {
+  Theme,
+  ThemeService,
+} from '../../shared/services/common/theme.service';
+import { Player } from '../../shared/classes/common/Player';
 import { setPlayer } from '../../core/store/actions/player.actions';
+import { clearStoredKeycloakTokens } from '../../core/keycloak/keycloak-offline-tokens';
 
+/** Picture formats the API accepts, also used by the file picker. */
+const PICTURE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+
+/** The signed-in player's own page: identity, picture, theme, session. */
 @Component({
   selector: 'app-profile-page',
   templateUrl: './profile.component.html',
-  styleUrls: ['./profile.component.css'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-export class ProfilePageComponent implements OnInit, OnChanges {
+export class ProfilePageComponent implements OnDestroy {
   private readonly keycloak = inject(Keycloak);
+  private readonly store = inject(Store<{ player: Player }>);
+  private readonly playerService = inject(GameOnPlayerService);
+  private readonly clipboard = inject(Clipboard);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly themeService = inject(ThemeService);
 
-  player$: Observable<Player>;
-  stats?: FifaPlayerStatsDto;
-  loading = true;
-  currentTab = 'profile';
-  showSuccess = false;
-  isAdmin = false;
-  adminIcon = faCog;
-  arrowRightIcon = faArrowRight;
-  keyIcon = faKey;
-  externalIcon = faExternalLink;
-  token: string = '';
-  logoutIcon = faArrowRightFromBracket;
-  calendarIcon = faCalendar;
-  soccerIcon = faSoccerBall;
-  apiUrl = environment.gameOnApiUrl;
-  currentFile?: File;
-  halteroIcon = faDumbbell;
+  readonly player$: Observable<Player> = this.store.select('player');
+  readonly apiUrl = environment.gameOnApiUrl;
+  readonly isAdmin = this.keycloak.hasRealmRole('gameon_admin');
+  readonly acceptedTypes = PICTURE_TYPES.join(',');
 
-  @Input()
-  player: Player = new Player();
+  readonly arrowIcon = faArrowRight;
+  readonly logoutIcon = faArrowRightFromBracket;
+  readonly cameraIcon = faCamera;
+  readonly adminIcon = faCog;
+  readonly keyIcon = faKey;
 
-  @Input()
-  successMessage: boolean = false;
-  @Output() successMessageChange = new EventEmitter<boolean>();
+  readonly themeOptions = [
+    { value: 'dark' as Theme, label: 'Sombre', icon: faMoon },
+    { value: 'light' as Theme, label: 'Clair', icon: faSun },
+  ];
 
-  updatePlayerForm = new FormGroup({
-    fullName: new FormControl('', [
-      Validators.maxLength(100),
-      Validators.required,
-    ]),
-    nickname: new FormControl('', [
-      Validators.maxLength(100),
-      Validators.required,
-    ]),
+  readonly form = new FormGroup({
+    nickname: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(100)],
+    }),
+    fullName: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(100)],
+    }),
   });
 
-  constructor(
-    private store: Store<{ player: Player }>,
-    private playerService: GameOnPlayerService,
-  ) {
-    this.player$ = store.select('player');
+  /** Picture picked in the file input, not sent yet. */
+  pictureFile?: File;
+  /** Object URL previewing `pictureFile`, revoked when replaced. */
+  picturePreview?: string;
+  pictureError = '';
 
-    this.player$.subscribe((x) => {
-      this.updatePlayerForm.controls['fullName'].setValue(x.fullName);
-      this.updatePlayerForm.controls['nickname'].setValue(x.nickname);
+  saving = false;
+  saveMessage = '';
+  saveError = '';
+  tokenCopied = false;
+
+  /** Appended to the picture URL after an upload so this page shows it. */
+  pictureVersion = 0;
+
+  constructor() {
+    this.player$.pipe(takeUntilDestroyed()).subscribe((player) => {
+      this.form.reset({
+        nickname: player.nickname,
+        fullName: player.fullName,
+      });
     });
+  }
 
-    this.isAdmin = this.keycloak.hasRealmRole('gameon_admin');
+  ngOnDestroy(): void {
+    this.clearPreview();
+  }
 
-    if (this.keycloak.token != null) {
-      this.token = this.keycloak.token;
+  hasPicture(player: Player): boolean {
+    return (
+      !!player.profilePictureUrl && player.profilePictureUrl !== 'default.webp'
+    );
+  }
+
+  pictureUrl(player: Player): string {
+    const url = this.apiUrl + '/player/' + player.id + '/pp';
+    return this.pictureVersion ? url + '?v=' + this.pictureVersion : url;
+  }
+
+  /** Up to three letters standing in for a missing picture. */
+  initials(nickname: string): string {
+    return nickname
+      .replace(/[^\p{L}\p{N}]/gu, '')
+      .slice(0, 3)
+      .toUpperCase();
+  }
+
+  get canSave(): boolean {
+    return (
+      !this.saving &&
+      this.form.valid &&
+      (this.form.dirty || this.pictureFile != null)
+    );
+  }
+
+  onPictureSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    this.pictureError = '';
+    this.saveMessage = '';
+
+    if (file == null) {
+      return;
+    }
+
+    if (!PICTURE_TYPES.includes(file.type)) {
+      this.pictureError =
+        'Format refusé : choisissez un PNG, JPG, WebP ou GIF.';
+      input.value = '';
+      return;
+    }
+
+    this.clearPreview();
+    this.pictureFile = file;
+    this.picturePreview = URL.createObjectURL(file);
+  }
+
+  cancelPicture(input: HTMLInputElement): void {
+    input.value = '';
+    this.clearPreview();
+  }
+
+  save(pictureInput: HTMLInputElement): void {
+    if (!this.canSave) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.saving = true;
+    this.saveMessage = '';
+    this.saveError = '';
+
+    const file = this.pictureFile;
+    const { nickname, fullName } = this.form.getRawValue();
+    let failedStep: 'picture' | 'profile' = file ? 'picture' : 'profile';
+    const picture$: Observable<unknown> = file
+      ? this.playerService.updateProfilePicture(file)
+      : of(null);
+
+    // The picture goes first: if it fails, the names are not saved either,
+    // so the player can retry the whole form.
+    picture$
+      .pipe(
+        switchMap(() => {
+          failedStep = 'profile';
+          return this.playerService.update(fullName, nickname);
+        }),
+        finalize(() => (this.saving = false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (player) => {
+          if (file) {
+            this.pictureVersion = Date.now();
+            pictureInput.value = '';
+            this.clearPreview();
+          }
+          this.store.dispatch(setPlayer({ player }));
+          this.saveMessage = file
+            ? 'Profil enregistré. La nouvelle photo apparaîtra partout au prochain chargement.'
+            : 'Profil enregistré.';
+        },
+        error: (err) => {
+          this.saveError =
+            failedStep === 'picture'
+              ? "La photo n'a pas pu être envoyée, rien n'a été enregistré. Essayez une image plus légère ou réessayez."
+              : "Le profil n'a pas pu être enregistré. Réessayez dans un instant.";
+          console.error(err);
+        },
+      });
+  }
+
+  setTheme(theme: Theme): void {
+    this.themeService.setTheme(theme);
+  }
+
+  /** Reads the token at click time: the one from page load may be stale. */
+  copyToken(): void {
+    this.tokenCopied = this.clipboard.copy(this.keycloak.token ?? '');
+    if (this.tokenCopied) {
+      setTimeout(() => (this.tokenCopied = false), 2000);
     }
   }
 
-  ngOnInit(): void {
-    this.loading = false;
-  }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['player'] != null) {
-      this.updatePlayerForm.controls['fullName'].setValue(
-        changes['player'].currentValue.fullName,
-      );
-
-      this.updatePlayerForm.controls['nickname'].setValue(
-        changes['player'].currentValue.nickname,
-      );
-    }
-  }
-
-  uploadProfilePicture(event: any) {
-    if (event.target.files.length > 0) {
-      this.currentFile = event.target.files[0];
-    }
-  }
-
-  logout() {
+  logout(): void {
+    // Without this, the tokens kept for offline sessions would sign the
+    // player back in on the next visit.
+    clearStoredKeycloakTokens();
     window.location.replace(
       environment.keycloak.url + 'realms/gameon/protocol/openid-connect/logout',
     );
   }
 
-  updateUser() {
-    if (this.loading == false) {
-      this.loading = true;
-
-      if (this.currentFile != null) {
-        this.playerService.updateProfilePicture(this.currentFile).subscribe(
-          (data) => {},
-          (err) => {
-            this.loading = false;
-            alert(
-              'Une erreur est survenue lors de la mise à jour de la photo de profil !',
-            );
-          },
-        );
-      }
-
-      if (this.loading == true) {
-        this.playerService
-          .update(
-            this.updatePlayerForm.controls['fullName'].value,
-            this.updatePlayerForm.controls['nickname'].value,
-          )
-          .subscribe(
-            (data) => {
-              this.successMessage = true; // Getting its account, and setting it into store
-              this.showSuccess = true; // Getting its account, and setting it into store
-              this.successMessageChange.emit(true);
-              this.store.dispatch(setPlayer({ player: data }));
-              this.loading = false;
-            },
-            (err) => {
-              this.loading = false;
-              alert(
-                'Une erreur est survenue lors de la mise à jour du compte !',
-              );
-            },
-          );
-      }
+  private clearPreview(): void {
+    if (this.picturePreview) {
+      URL.revokeObjectURL(this.picturePreview);
     }
+    this.picturePreview = undefined;
+    this.pictureFile = undefined;
   }
-
 }

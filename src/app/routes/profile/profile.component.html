@@ -1,224 +1,358 @@
-<section id="profile-popups" class="mt-4 px-4">
-  @if (showSuccess == true) {
-    <app-success-alert
-      [text]="'Mise à jour réussie ! Vous devez rafraîchir la page pour voir les changements.'"
-      [(show)]="showSuccess"
-    ></app-success-alert>
-  }
-</section>
-
-<section id="profile-head" class="z-50">
-  @if (loading == true) {
-    <div class="mt-8 flex items-center justify-between px-4">
-      <div class="flex space-x-4">
-        <div
-          class="flex h-32 w-32 animate-pulse items-center justify-center rounded-full bg-gray-500 dark:bg-gray-600"
-        >
-          <svg
-            class="h-10 w-10 text-gray-200 dark:text-gray-600"
-            aria-hidden="true"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="currentColor"
-            viewBox="0 0 16 20"
-          >
-            <path
-              d="M14.066 0H7v5a2 2 0 0 1-2 2H0v11a1.97 1.97 0 0 0 1.934 2h12.132A1.97 1.97 0 0 0 16 18V2a1.97 1.97 0 0 0-1.934-2ZM10.5 6a1.5 1.5 0 1 1 0 2.999A1.5 1.5 0 0 1 10.5 6Zm2.221 10.515a1 1 0 0 1-.858.485h-8a1 1 0 0 1-.9-1.43L5.6 10.039a.978.978 0 0 1 .936-.57 1 1 0 0 1 .9.632l1.181 2.981.541-1a.945.945 0 0 1 .883-.522 1 1 0 0 1 .879.529l1.832 3.438a1 1 0 0 1-.031.988Z"
-            />
-            <path
-              d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z"
-            />
-          </svg>
-        </div>
-        <div class="flex flex-col justify-center space-y-4">
-          <span
-            class="flex h-6 w-32 animate-pulse items-center justify-center rounded-full bg-gray-500 dark:bg-gray-600"
-          ></span>
-          <span
-            class="flex h-4 w-32 animate-pulse items-center justify-center rounded-full bg-gray-500 dark:bg-gray-600"
-          ></span>
-        </div>
-      </div>
-      <div>
-        <span
-          class="flex h-16 w-16 animate-pulse items-center justify-center rounded-full bg-gray-500 dark:bg-gray-600"
-        ></span>
-      </div>
-    </div>
-  }
-
-  @if (loading == false && (player$ | async); as currentPlayer) {
-    <div class="mt-8 flex items-center justify-between px-4">
-      <div class="flex space-x-4">
-        @if (currentPlayer.profilePictureUrl != null) {
-          <img
-            class="aspect-square w-32 rounded-full object-cover drop-shadow-lg"
-            src="{{ apiUrl }}/player/{{ currentPlayer.id }}/pp"
-          />
-        }
-        <div class="flex flex-col justify-center">
-          <span class="text-primary dark:text-primaryDark text-xl font-bold">{{
-            currentPlayer.nickname
-          }}</span>
-          <span class="font-semibold text-gray-500 dark:text-gray-400">{{
-            currentPlayer.fullName
-          }}</span>
-        </div>
-      </div>
-      <button
-        class="align-center bg-bgLight/40 dark:bg-bgDark/40 text-frenchRed flex h-16 w-16 cursor-pointer items-center justify-center rounded-full text-center backdrop-blur-sm backdrop-contrast-100 backdrop-saturate-100 backdrop-filter"
-        (click)="logout()"
-      >
-        <fa-icon [icon]="logoutIcon"></fa-icon>
-      </button>
-    </div>
-  }
-</section>
-
-<div class="mt-8">
-  @if (
-    loading == false && isAdmin == true && (player$ | async);
-    as currentPlayer
-  ) {
-    <div class="animate-fade mt-4 flex justify-between px-4">
-      <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-        >Administration</span
-      >
-    </div>
-  }
-
-  @if (
-    loading == false && isAdmin == true && (player$ | async);
-    as currentPlayer
-  ) {
-    <section id="player-admin" class="animate-fade mt-4 px-4">
-      <div
-        class="bg-bgLight/40 dark:bg-bgDark/40 rounded-lg p-4 text-sm backdrop-blur-sm backdrop-contrast-100 backdrop-saturate-100 backdrop-filter"
-      >
-        <div
-          class="text-customRed flex cursor-pointer flex-row justify-between"
-          [routerLink]="['/admin']"
-        >
-          <a
-            ><fa-icon [icon]="adminIcon" class="mr-2"></fa-icon> Accéder à
-            l'espace d'administration
-          </a>
-          <fa-icon [icon]="arrowRightIcon"></fa-icon>
-        </div>
-        <hr class="my-4 border-gray-400" />
-        <div
-          class="text-customYellow flex cursor-pointer flex-row justify-between"
-          [cdkCopyToClipboard]="token"
-        >
-          <a
-            ><fa-icon [icon]="keyIcon" class="mr-2"></fa-icon> Copier le token
-          </a>
-          <fa-icon [icon]="externalIcon"></fa-icon>
-        </div>
-      </div>
-    </section>
-  }
-
-  @if (loading == false && (player$ | async); as currentPlayer) {
-    <div class="animate-fade mt-4 flex justify-between px-4">
-      <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-        >FIFA</span
-      >
-    </div>
-  }
-
-  @if (loading == false && (player$ | async); as currentPlayer) {
-    <section id="player-fifa" class="animate-fade mt-4 px-4">
-      <div
-        class="bg-bgLight/40 dark:bg-bgDark/40 rounded-lg p-4 text-sm backdrop-blur-sm backdrop-contrast-100 backdrop-saturate-100 backdrop-filter"
-      >
-        <div
-          class="text-primary dark:text-primaryDark flex cursor-pointer flex-row justify-between"
-          [routerLink]="['/player', currentPlayer.id]"
-        >
-          <a
-            ><fa-icon [icon]="soccerIcon" class="mr-2"></fa-icon> Mes
-            statistiques</a
-          >
-          <fa-icon [icon]="arrowRightIcon"></fa-icon>
-        </div>
-      </div>
-    </section>
-  }
-
-  @if (loading == false && (player$ | async); as currentPlayer) {
-    <div class="animate-fade mt-4 flex justify-between px-4">
-      <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-        >Préférences</span
-      >
-    </div>
-  }
-
-  @if (loading == false && (player$ | async); as currentPlayer) {
-    <section id="player-preferences" class="animate-fade mt-4 px-4">
-      <div
-        class="bg-bgLight/40 dark:bg-bgDark/40 rounded-lg p-4 text-sm backdrop-blur-sm backdrop-contrast-100 backdrop-saturate-100 backdrop-filter"
-      >
-        <form [formGroup]="updatePlayerForm">
-          <div class="group relative z-0 mb-6 w-full">
-            <input
-              type="text"
-              id="fullname"
-              class="text-primary focus:border-secondary dark:text-primaryDark peer block w-full appearance-none border-0 border-b border-gray-300 bg-transparent px-0 py-2.5 text-sm focus:outline-none focus:ring-0"
-              required
-              formControlName="fullName"
-            />
-            <label
-              for="fullname"
-              class="peer-focus:text-secondary absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium"
-            >
-              Nom complet
-              <span class="text-customRed">*</span>
-            </label>
+<!-- One board: the parts are split by 1 px rules, never boxed. -->
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-10">
+  @if (player$ | async; as player) {
+    @if (player.id === 0) {
+      <!-- The store is filled by AppComponent once /player/me answers. -->
+      <div aria-busy="true" aria-label="Chargement du profil">
+        <div class="flex items-center gap-5">
+          <div
+            class="size-20 animate-pulse rounded bg-boardDot lg:size-24"
+          ></div>
+          <div class="space-y-3">
+            <div class="h-7 w-40 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-56 animate-pulse rounded bg-boardDot"></div>
           </div>
-          <div class="group relative z-0 mb-6 w-full">
-            <input
-              type="text"
-              id="nickname"
-              class="text-primary focus:border-secondary dark:text-primaryDark peer block w-full appearance-none border-0 border-b border-gray-300 bg-transparent px-0 py-2.5 text-sm focus:outline-none focus:ring-0"
-              required
-              formControlName="nickname"
-            />
-            <label
-              for="nickname"
-              class="peer-focus:text-secondary absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium"
-            >
-              Pseudo
-              <span class="text-customRed">*</span>
-            </label>
+        </div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div class="h-96 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-48 animate-pulse rounded bg-boardDot"></div>
+        </div>
+      </div>
+    } @else {
+      <!-- Header: who is signed in -->
+      <header
+        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-5"
+      >
+        <div class="flex min-w-0 items-center gap-5">
+          <div
+            class="grid size-20 shrink-0 place-items-center overflow-hidden rounded bg-boardDot lg:size-24"
+          >
+            @if (picturePreview) {
+              <img
+                [src]="picturePreview"
+                alt="Aperçu de la nouvelle photo"
+                class="h-full w-full object-cover"
+              />
+            } @else if (hasPicture(player)) {
+              <img
+                [src]="pictureUrl(player)"
+                alt="Photo de profil"
+                class="h-full w-full object-cover"
+              />
+            } @else {
+              <span
+                class="font-led text-3xl font-black text-team1 lg:text-4xl"
+                aria-hidden="true"
+                >{{ initials(player.nickname) }}</span
+              >
+            }
           </div>
-          <div class="group relative z-0 mb-6 w-full">
-            <label
-              class="text-primary dark:text-primaryDark mb-2 block text-xs font-medium"
-              for="file_input"
-              >Photo de profil</label
+          <div class="min-w-0">
+            <h1
+              class="truncate text-2xl font-bold tracking-tight text-boardInk lg:text-3xl"
             >
-            <input
-              class="block w-full cursor-pointer rounded-lg border border-gray-300 bg-gray-50 text-sm text-gray-900 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:placeholder-gray-400"
-              aria-describedby="file_input_help"
-              id="file_input"
-              type="file"
-              (change)="uploadProfilePicture($event)"
-            />
+              {{ player.nickname }}
+            </h1>
+            <p class="mt-1 truncate text-boardInk2">{{ player.fullName }}</p>
             <p
-              class="mt-2 text-sm text-gray-500 dark:text-gray-500"
-              id="file_input_help"
+              class="mt-2 font-mono text-xs tracking-wider text-boardInk3 uppercase"
             >
-              Formats PNG, JPG, WebP ou GIF autorisés.
+              Dans le crew depuis {{ player.createdOn | date: "MMMM y" }}
             </p>
           </div>
-          <button
-            (click)="updateUser()"
-            class="border-customGreen bg-bgLight/50 text-customGreen hover:bg-customGreen focus:ring-customGreen dark:bg-bgDark/50 delay-50 w-full cursor-pointer rounded-lg border px-5 py-2.5 text-center text-sm transition ease-in-out hover:text-white focus:outline-none focus:ring-4"
+        </div>
+
+        <a
+          [routerLink]="['/player', player.id]"
+          class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Mes statistiques
+          <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
+        </a>
+      </header>
+
+      <div
+        class="mt-6 grid items-start divide-y divide-boardLine border-y border-boardLine lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:divide-x lg:divide-y-0"
+      >
+        <!-- Identity: nickname, full name, picture -->
+        <section
+          aria-labelledby="profil-identite"
+          class="py-6 lg:min-w-0 lg:pr-6"
+        >
+          <h2
+            id="profil-identite"
+            class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
           >
-            Mettre à jour
-          </button>
-        </form>
+            Identité
+          </h2>
+
+          <form
+            [formGroup]="form"
+            (ngSubmit)="save(pictureInput)"
+            class="space-y-6 pt-5"
+            novalidate
+          >
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label
+                  for="profil-pseudo"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                  >Pseudo</label
+                >
+                <input
+                  id="profil-pseudo"
+                  type="text"
+                  formControlName="nickname"
+                  autocomplete="nickname"
+                  maxlength="100"
+                  aria-describedby="profil-pseudo-aide"
+                  class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
+                  [attr.aria-invalid]="
+                    form.controls.nickname.touched &&
+                    form.controls.nickname.invalid
+                  "
+                />
+                @if (
+                  form.controls.nickname.touched &&
+                  form.controls.nickname.hasError("required")
+                ) {
+                  <p id="profil-pseudo-aide" class="mt-2 text-sm text-team2">
+                    Le pseudo ne peut pas être vide.
+                  </p>
+                } @else {
+                  <p
+                    id="profil-pseudo-aide"
+                    class="mt-2 text-sm text-boardInk3"
+                  >
+                    Affiché sur les matchs et les classements.
+                  </p>
+                }
+              </div>
+
+              <div>
+                <label
+                  for="profil-nom"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                  >Nom complet</label
+                >
+                <input
+                  id="profil-nom"
+                  type="text"
+                  formControlName="fullName"
+                  autocomplete="name"
+                  maxlength="100"
+                  aria-describedby="profil-nom-aide"
+                  class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
+                  [attr.aria-invalid]="
+                    form.controls.fullName.touched &&
+                    form.controls.fullName.invalid
+                  "
+                />
+                @if (
+                  form.controls.fullName.touched &&
+                  form.controls.fullName.hasError("required")
+                ) {
+                  <p id="profil-nom-aide" class="mt-2 text-sm text-team2">
+                    Le nom complet ne peut pas être vide.
+                  </p>
+                } @else {
+                  <p id="profil-nom-aide" class="mt-2 text-sm text-boardInk3">
+                    Visible par le crew sur votre fiche.
+                  </p>
+                }
+              </div>
+            </div>
+
+            <div>
+              <span
+                id="profil-photo"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                >Photo de profil</span
+              >
+              <div class="flex flex-wrap items-center gap-3">
+                <input
+                  #pictureInput
+                  id="profil-photo-fichier"
+                  type="file"
+                  class="peer sr-only"
+                  [accept]="acceptedTypes"
+                  aria-labelledby="profil-photo profil-photo-bouton"
+                  aria-describedby="profil-photo-aide"
+                  (change)="onPictureSelected($event)"
+                />
+                <label
+                  id="profil-photo-bouton"
+                  for="profil-photo-fichier"
+                  class="inline-flex min-h-11 cursor-pointer items-center gap-3 rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-team1 hover:border-boardInk2"
+                >
+                  <fa-icon [icon]="cameraIcon" aria-hidden="true"></fa-icon>
+                  {{ pictureFile ? "Changer d'image" : "Choisir une image" }}
+                </label>
+                @if (pictureFile) {
+                  <span class="min-w-0 truncate text-sm text-boardInk2">{{
+                    pictureFile.name
+                  }}</span>
+                  <button
+                    type="button"
+                    (click)="cancelPicture(pictureInput)"
+                    class="min-h-11 cursor-pointer px-1 font-mono text-xs tracking-wider text-boardInk3 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+                  >
+                    Annuler
+                  </button>
+                }
+              </div>
+              @if (pictureError) {
+                <p
+                  id="profil-photo-aide"
+                  class="mt-2 text-sm text-team2"
+                  role="alert"
+                >
+                  {{ pictureError }}
+                </p>
+              } @else {
+                <p id="profil-photo-aide" class="mt-2 text-sm text-boardInk3">
+                  PNG, JPG, WebP ou GIF. Image carrée de préférence : elle est
+                  recadrée au centre.
+                </p>
+              }
+            </div>
+
+            <div
+              class="flex flex-col-reverse gap-4 border-t border-boardLine pt-5 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p
+                class="text-sm"
+                [class.text-team2]="saveError"
+                [class.text-boardInk2]="!saveError"
+                role="status"
+              >
+                {{ saveError || saveMessage }}
+              </p>
+              <button
+                type="submit"
+                [disabled]="!canSave"
+                class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-not-allowed disabled:bg-boardDot disabled:text-boardInk3 disabled:hover:opacity-100"
+              >
+                {{ saving ? "Enregistrement…" : "Enregistrer" }}
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div class="divide-y divide-boardLine lg:pl-6">
+          <!-- Theme -->
+          <section aria-labelledby="profil-apparence" class="py-6">
+            <h2
+              id="profil-apparence"
+              class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+            >
+              Apparence
+            </h2>
+            <div class="pt-5">
+              <div
+                role="radiogroup"
+                aria-labelledby="profil-apparence"
+                class="grid grid-cols-2 gap-1 rounded border border-boardLine bg-board p-1 font-mono text-[13px] tracking-wider uppercase"
+              >
+                @for (option of themeOptions; track option.value) {
+                  <button
+                    type="button"
+                    role="radio"
+                    [attr.aria-checked]="
+                      (themeService.theme$ | async) === option.value
+                    "
+                    (click)="setTheme(option.value)"
+                    class="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-sm text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1 aria-checked:bg-boardInk aria-checked:text-board"
+                  >
+                    <fa-icon [icon]="option.icon" aria-hidden="true"></fa-icon>
+                    {{ option.label }}
+                  </button>
+                }
+              </div>
+              <p class="mt-3 text-sm text-boardInk3">
+                Retenu sur cet appareil.
+              </p>
+            </div>
+          </section>
+
+          <!-- Admin shortcuts -->
+          @if (isAdmin) {
+            <section aria-labelledby="profil-admin" class="py-6">
+              <h2
+                id="profil-admin"
+                class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+              >
+                Administration
+              </h2>
+              <ul class="divide-y divide-boardLine">
+                <li>
+                  <a
+                    routerLink="/admin"
+                    class="-mx-2 flex min-h-14 items-center gap-3 px-2 text-boardInk transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1"
+                  >
+                    <fa-icon
+                      [icon]="adminIcon"
+                      class="text-boardInk3"
+                      aria-hidden="true"
+                    ></fa-icon>
+                    <span class="flex-1">Espace d'administration</span>
+                    <fa-icon
+                      [icon]="arrowIcon"
+                      class="text-boardInk3"
+                      aria-hidden="true"
+                    ></fa-icon>
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    (click)="copyToken()"
+                    class="-mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 px-2 text-left text-boardInk transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1"
+                  >
+                    <fa-icon
+                      [icon]="keyIcon"
+                      class="text-boardInk3"
+                      aria-hidden="true"
+                    ></fa-icon>
+                    <span class="flex-1">Copier le jeton d'accès</span>
+                    <span
+                      class="font-mono text-xs tracking-wider uppercase"
+                      [class.text-team1]="tokenCopied"
+                      [class.text-boardInk3]="!tokenCopied"
+                      aria-live="polite"
+                      >{{ tokenCopied ? "Copié" : "API" }}</span
+                    >
+                  </button>
+                </li>
+              </ul>
+            </section>
+          }
+
+          <!-- Session -->
+          <section aria-labelledby="profil-session" class="py-6">
+            <h2
+              id="profil-session"
+              class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+            >
+              Session
+            </h2>
+            <div class="pt-5">
+              <p class="text-sm text-boardInk2">
+                Vous restez connecté sur cet appareil, même après avoir fermé
+                l'onglet.
+              </p>
+              <button
+                type="button"
+                (click)="logout()"
+                class="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-3 rounded border border-team2 px-4 font-mono text-[13px] tracking-wider text-team2 uppercase transition-colors hover:bg-team2/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team2"
+              >
+                <fa-icon [icon]="logoutIcon" aria-hidden="true"></fa-icon>
+                Se déconnecter
+              </button>
+            </div>
+          </section>
+        </div>
       </div>
-    </section>
+    }
   }
 </div>

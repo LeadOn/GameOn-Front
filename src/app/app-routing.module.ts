@@ -2,10 +2,9 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommonLayoutComponent } from './shared/layouts/common-layout.component';
 import { canActivateAuthRole } from './core/guards/auth.guard';
-import { ChangelogComponent } from './routes/changelog/changelog.component';
 import { HomeComponent } from './routes/home/home.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
-import { FifaPlayerDetailsComponent } from './routes/fifa/player/fifa-player-details.component';
+import { NotFoundComponent } from './routes/not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -21,20 +20,17 @@ export const routes: Routes = [
         component: HomeComponent,
       },
       {
-        path: 'changelog',
-        component: ChangelogComponent,
-      },
-      {
         path: 'player/me',
         component: ProfilePageComponent,
         canActivate: [canActivateAuthRole],
         data: { role: 'default-roles-gameon' },
       },
-      {
-        path: 'player/:id',
-        component: FifaPlayerDetailsComponent,
-      },
     ],
+  },
+  {
+    path: 'player/:id',
+    loadChildren: () =>
+      import('./routes/fifa/player/player.module').then((m) => m.PlayerModule),
   },
   {
     path: 'fifa',
@@ -52,7 +48,7 @@ export const routes: Routes = [
     children: [
       {
         path: '**',
-        component: HomeComponent,
+        component: NotFoundComponent,
       },
     ],
   },

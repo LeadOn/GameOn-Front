@@ -1,272 +1,269 @@
-<div class="bg-bgLightDarker dark:bg-bgDarkDarker min-h-screen overflow-x-clip">
-  <!-- Sidebar desktop -->
-  <aside
-    class="lg:bg-bgDark/95 light:bg-white/85 light:lg:border-black/6 hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-white/5 lg:backdrop-blur-md"
+<div
+  class="flex min-h-dvh flex-col bg-board pb-20 font-ui text-boardInk lg:pb-0"
+>
+  <a
+    href="#contenu"
+    class="sr-only z-60 rounded bg-team1 px-4 py-2 font-mono text-xs font-bold text-onTeam1 uppercase focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    >Aller au contenu</a
   >
-    <div class="flex h-16 shrink-0 items-center px-5">
-      <a
-        routerLink=""
-        class="text-primary dark:text-primaryDark flex items-center text-xl font-bold"
-      >
-        <img
-          class="h-8 w-8"
-          src="assets/img/gameon-logo.webp"
-          alt="GameOn!'s logo"
-        />
-        <span class="ml-2">GameOn!</span>
-      </a>
-    </div>
 
-    <nav class="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
-      <a
-        routerLink=""
-        [routerLinkActiveOptions]="{ exact: true }"
-        routerLinkActive="!text-white bg-white/10 light:!text-gray-900 light:bg-black/5"
-        class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
+  <!-- Score ticker: the crew's last games -->
+  @if (tickerGames.length > 0) {
+    <div
+      class="border-b border-boardLine font-mono text-xs tracking-wider text-boardInk2 uppercase"
+    >
+      <div
+        class="mx-auto flex max-w-[1360px] items-center gap-4 pl-4 whitespace-nowrap lg:gap-6 lg:px-8"
       >
-        <fa-icon
-          [icon]="homeIcon"
-          class="w-5 shrink-0 text-center text-base"
-        ></fa-icon>
-        <span class="text-sm font-medium">Accueil</span>
-      </a>
-      <a
-        routerLink="/fifa"
-        routerLinkActive="!text-white bg-white/10 light:!text-gray-900 light:bg-black/5"
-        class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
-      >
-        <fa-icon
-          [icon]="ballIcon"
-          class="w-5 shrink-0 text-center text-base"
-        ></fa-icon>
-        <span class="text-sm font-medium">FIFA</span>
-      </a>
-      <a
-        href="https://www.junglediff.fr"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
-      >
-        <img
-          src="assets/img/svg/lol.svg"
-          class="h-5 w-5 shrink-0 object-contain"
-          alt="League of Legends"
-        />
-        <span class="text-sm font-medium">League of Legends</span>
-      </a>
-      <a
-        routerLink="/fifa/tournaments"
-        routerLinkActive="!text-white bg-white/10 light:!text-gray-900 light:bg-black/5"
-        class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
-      >
-        <fa-icon
-          [icon]="trophyIcon"
-          class="w-5 shrink-0 text-center text-base"
-        ></fa-icon>
-        <span class="text-sm font-medium">Tournois</span>
-      </a>
-      <a
-        routerLink="/changelog"
-        routerLinkActive="!text-white bg-white/10 light:!text-gray-900 light:bg-black/5"
-        class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
-      >
-        <fa-icon
-          [icon]="changelogIcon"
-          class="w-5 shrink-0 text-center text-base"
-        ></fa-icon>
-        <span class="text-sm font-medium">Changelog</span>
-      </a>
-    </nav>
-
-    <div class="light:border-black/5 shrink-0 border-t border-white/5 px-3 pb-4 pt-3">
-      @if (isLoggedIn) {
-        <div class="mb-1 flex items-center justify-between px-3 py-1">
-          <span class="light:text-gray-500 text-xs font-medium text-gray-400"
-            >Thème</span
-          >
-          <app-theme-toggle></app-theme-toggle>
-        </div>
-      }
-      @if (isLoggedIn && (player$ | async); as player) {
-        <a
-          routerLink="/player/me"
-          class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
+        <span class="flex shrink-0 items-center gap-2 py-2">
+          <span class="text-team2" aria-hidden="true">●</span>
+          <span class="hidden sm:inline">Derniers matchs</span>
+          <span class="sm:hidden">Scores</span>
+        </span>
+        <!-- Scrolls sideways (swipe on mobile); the scrollbar is hidden, the
+             faded right edge says there is more. -->
+        <div
+          class="flex min-w-0 flex-1 [scrollbar-width:none] gap-6 overflow-x-auto overscroll-x-contain mask-r-from-85% py-2 pr-8 [&::-webkit-scrollbar]:hidden"
         >
-          <div
-            class="bg-primary/30 light:bg-primary/70 text-primaryDark flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-bold"
+          @for (game of tickerGames; track game.id) {
+            <a
+              [routerLink]="['/fifa/details', game.id]"
+              class="shrink-0 transition-colors hover:text-boardInk"
+              [attr.aria-label]="
+                teamLabel(game.team1) +
+                ' ' +
+                game.team1.score +
+                ' à ' +
+                game.team2.score +
+                ' ' +
+                teamLabel(game.team2)
+              "
+            >
+              <b class="font-bold text-team1">{{ teamLabel(game.team1) }}</b>
+              {{ game.team1.score }}:{{ game.team2.score }}
+              <b class="font-bold text-team2">{{ teamLabel(game.team2) }}</b>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 border-b border-boardLine bg-board">
+    <div
+      class="mx-auto flex h-16 max-w-[1360px] items-center gap-6 px-4 lg:px-8"
+    >
+      <a
+        routerLink="/"
+        class="flex shrink-0 items-center"
+        aria-label="GameOn!, accueil"
+      >
+        <img
+          src="assets/img/brand/gameon-logo-compact-dark.svg"
+          alt=""
+          class="hidden h-7 w-auto dark:block"
+        />
+        <img
+          src="assets/img/brand/gameon-logo-compact-light.svg"
+          alt=""
+          class="h-7 w-auto dark:hidden"
+        />
+      </a>
+
+      <nav
+        aria-label="Navigation principale"
+        class="hidden flex-1 items-center gap-1 font-mono text-[13px] tracking-wider uppercase lg:flex"
+      >
+        <a
+          routerLink="/"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="!bg-boardInk !text-board"
+          ariaCurrentWhenActive="page"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
+          >Accueil</a
+        >
+        <a
+          routerLink="/fifa"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="!bg-boardInk !text-board"
+          ariaCurrentWhenActive="page"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
+          >Matchs</a
+        >
+        <a
+          routerLink="/fifa/tournaments"
+          routerLinkActive="!bg-boardInk !text-board"
+          ariaCurrentWhenActive="page"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
+          >Tournois</a
+        >
+        <a
+          routerLink="/fifa/global-stats"
+          routerLinkActive="!bg-boardInk !text-board"
+          ariaCurrentWhenActive="page"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
+          >Stats</a
+        >
+      </nav>
+
+      <div class="ml-auto flex items-center gap-3">
+        @if (isLoggedIn) {
+          <app-theme-toggle></app-theme-toggle>
+        }
+
+        <button
+          type="button"
+          (click)="createMatch()"
+          class="hidden min-h-11 cursor-pointer items-center rounded bg-team1 px-4 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 sm:inline-flex"
+        >
+          + Déclarer un match
+        </button>
+
+        @if (isLoggedIn && (player$ | async); as player) {
+          <a
+            routerLink="/player/me"
+            routerLinkActive="!bg-team1 !text-onTeam1"
+            class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded border border-team1 font-mono text-[13px] font-bold text-team1"
+            [attr.aria-label]="'Mon profil, ' + player.nickname"
           >
-            @if (player.profilePictureUrl && player.profilePictureUrl !== "default.webp") {
+            @if (
+              player.profilePictureUrl &&
+              player.profilePictureUrl !== "default.webp"
+            ) {
               <img
                 [src]="apiUrl + '/player/' + player.id + '/pp'"
                 class="h-full w-full object-cover"
                 alt=""
               />
             } @else {
-              {{ player.nickname.charAt(0).toUpperCase() }}
+              {{ initials(player.nickname) }}
             }
-          </div>
-          <div class="min-w-0">
-            <p class="light:text-gray-900 truncate text-sm font-medium text-white">
-              {{ player.nickname }}
-            </p>
-            <p class="text-xs text-gray-500">Mon profil</p>
-          </div>
-        </a>
-      } @else if (!isLoggedIn) {
-        <button
-          (click)="login()"
-          class="light:text-gray-500 light:hover:bg-black/5 light:hover:text-gray-900 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
-        >
-          <fa-icon
-            [icon]="userIcon"
-            class="w-5 shrink-0 text-center text-base"
-          ></fa-icon>
-          <span class="text-sm font-medium">Se connecter</span>
-        </button>
-      }
-    </div>
-  </aside>
-
-  <div class="background min-h-screen overflow-x-clip lg:pl-64">
-    <!-- Header mobile uniquement -->
-    <header
-      class="bg-bgLight/40 dark:bg-bgDark/40 backdrop-blur-xs sticky top-0 z-50 flex h-16 items-center justify-between px-6 py-0 backdrop-contrast-100 backdrop-saturate-100 backdrop-filter lg:hidden"
-    >
-      <a
-        routerLink=""
-        class="text-primary dark:text-primaryDark flex h-full items-center gap-2 text-xl font-bold"
-        ><img
-          class="h-8 w-8"
-          src="assets/img/gameon-logo.webp"
-          alt="GameOn!'s logo"
-        />
-        <span>GameOn!</span></a
-      >
-
-      <div class="flex h-full items-center gap-4">
-        @if (isLoggedIn) {
-          <app-theme-toggle></app-theme-toggle>
+          </a>
+        } @else if (!isLoggedIn) {
+          <button
+            type="button"
+            (click)="login()"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2"
+          >
+            Se connecter
+          </button>
         }
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="flex-1 pt-2">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Footer -->
+  <footer
+    class="mt-6 border-t border-boardLine font-mono text-xs tracking-wider text-boardInk3 uppercase lg:mt-12"
+  >
+    <div
+      class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 px-4 py-2 lg:px-8 lg:py-4"
+    >
+      <span class="hidden lg:inline">GameOn! · les matchs du crew</span>
+      <nav
+        aria-label="Liens annexes"
+        class="flex flex-wrap justify-center gap-x-5 max-lg:w-full lg:gap-x-6"
+      >
+        <a
+          routerLink="/fifa/global-stats"
+          class="py-2 transition-colors hover:text-boardInk lg:hidden"
+          >Stats</a
+        >
+        <a
+          href="https://junglediff.fr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2 transition-colors hover:text-boardInk"
+          >JungleDiff</a
+        >
+        <a
+          href="https://val.junglediff.fr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="py-2 transition-colors hover:text-boardInk"
+          >PeekDiff</a
+        >
         <a
           href="https://halterodata.valentinvirot.fr"
           target="_blank"
           rel="noopener noreferrer"
-          class="cursor-pointer text-gray-600 opacity-75 transition-all hover:text-gray-700 hover:opacity-100 dark:text-gray-400 dark:hover:text-gray-300"
-          title="Haltérodata"
+          class="py-2 transition-colors hover:text-boardInk"
+          >Haltérodata</a
         >
-          <fa-icon [icon]="dumbbellIcon" class="text-lg"></fa-icon>
-        </a>
-      </div>
-    </header>
-
-    <div class="bubble-layer" aria-hidden="true">
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
-      <span class="bubble"></span>
+      </nav>
     </div>
+  </footer>
 
-    <!-- Nav flottante mobile uniquement -->
-    <nav
-      class="border-l-frenchBlue border-r-frenchRed bg-bgLight/50 dark:border-y-bgLight dark:bg-bgDark/50 fixed bottom-4 left-1/2 z-50 h-16 w-11/12 max-w-lg -translate-x-1/2 rounded-full border border-l-2 border-r-2 border-b-gray-300 border-t-gray-300 backdrop-blur-sm backdrop-contrast-100 backdrop-saturate-100 backdrop-filter lg:hidden"
+  <!-- Mobile tab bar -->
+  <nav
+    aria-label="Navigation principale"
+    class="fixed inset-x-0 bottom-0 z-50 border-t border-boardLine bg-board pb-[env(safe-area-inset-bottom)] lg:hidden"
+  >
+    <div
+      class="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-2 font-mono text-xs uppercase"
     >
-      <div
-        class="flex h-full w-full grow basis-1 items-center justify-around align-middle"
+      <a
+        routerLink="/"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="!text-boardInk"
+        ariaCurrentWhenActive="page"
+        class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
       >
-        <div
-          routerLink=""
-          class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-s-full"
+        <fa-icon [icon]="homeIcon" class="text-base"></fa-icon>
+        Accueil
+      </a>
+      <a
+        routerLink="/fifa"
+        [routerLinkActiveOptions]="{ exact: true }"
+        routerLinkActive="!text-boardInk"
+        ariaCurrentWhenActive="page"
+        class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
+      >
+        <fa-icon [icon]="ballIcon" class="text-base"></fa-icon>
+        Matchs
+      </a>
+      <button
+        type="button"
+        (click)="createMatch()"
+        aria-label="Déclarer un match"
+        class="mx-auto grid h-12 w-12 cursor-pointer place-items-center rounded-md bg-team1 text-onTeam1"
+      >
+        <fa-icon [icon]="plusIcon" class="text-lg"></fa-icon>
+      </button>
+      <a
+        routerLink="/fifa/tournaments"
+        routerLinkActive="!text-boardInk"
+        ariaCurrentWhenActive="page"
+        class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
+      >
+        <fa-icon [icon]="trophyIcon" class="text-base"></fa-icon>
+        Tournois
+      </a>
+      @if (isLoggedIn) {
+        <a
+          routerLink="/player/me"
+          routerLinkActive="!text-boardInk"
+          ariaCurrentWhenActive="page"
+          class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
         >
-          <fa-icon
-            [icon]="homeIcon"
-            class="text-primary dark:text-primaryDark text-lg"
-          ></fa-icon>
-        </div>
-
-        <div
-          routerLink="/fifa"
-          class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-s-full"
+          <fa-icon [icon]="userIcon" class="text-base"></fa-icon>
+          Profil
+        </a>
+      } @else {
+        <button
+          type="button"
+          (click)="login()"
+          class="flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 text-boardInk3 uppercase"
         >
-          <fa-icon
-            [icon]="ballIcon"
-            class="text-primary dark:text-primaryDark text-lg"
-          ></fa-icon>
-        </div>
-
-        <div
-          class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-s-full"
-        >
-          <a
-            href="https://www.junglediff.fr"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="assets/img/svg/lol.svg"
-              class="w-10 min-w-10"
-            />
-          </a>
-        </div>
-
-        <div
-          class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-s-full"
-        >
-          <button
-            routerLink="/fifa/tournaments"
-            type="button"
-            class="cursor-pointer"
-          >
-            <fa-icon
-              [icon]="trophyIcon"
-              class="text-primary dark:text-primaryDark text-lg"
-            ></fa-icon>
-          </button>
-        </div>
-
-        <div
-          class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-s-full"
-        >
-          @if (isLoggedIn == true) {
-            <button
-              routerLink="/player/me"
-              type="button"
-              class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-e-full"
-            >
-              <fa-icon
-                [icon]="userIcon"
-                class="text-primary dark:text-primaryDark text-lg"
-              ></fa-icon>
-            </button>
-          }
-
-          @if (isLoggedIn == false) {
-            <button
-              (click)="login()"
-              type="button"
-              class="group inline-flex cursor-pointer flex-col items-center justify-center rounded-e-full"
-            >
-              <fa-icon
-                [icon]="userIcon"
-                class="text-primary dark:text-primaryDark text-lg"
-              ></fa-icon>
-            </button>
-          }
-        </div>
-      </div>
-    </nav>
-
-    <div class="px-0 pb-28 pt-0 md:px-16 lg:px-8 lg:pb-8 xl:px-12 2xl:px-16">
-      <router-outlet></router-outlet>
+          <fa-icon [icon]="userIcon" class="text-base"></fa-icon>
+          Connexion
+        </button>
+      }
     </div>
-  </div>
+  </nav>
 </div>

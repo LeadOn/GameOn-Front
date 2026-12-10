@@ -14,13 +14,7 @@
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": [
-          "/assets/favicon/**",
-          "/assets/fonts/**",
-          "/assets/img/*.webp",
-          "/assets/img/svg/**",
-          "/media/**"
-        ]
+        "files": ["/assets/favicon/**", "/assets/img/brand/**"]
       }
     }
   ]

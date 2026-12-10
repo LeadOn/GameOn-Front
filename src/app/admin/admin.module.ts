@@ -7,7 +7,6 @@ import { SharedModule } from '../shared/modules/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AdminFifaGamesComponent } from './fifa/games/admin-fifa-games.component';
 import { AdminFifaGameEditComponent } from './fifa/games/edit/admin-fifa-game-edit.component';
-import { AdminFifaHomeComponent } from './fifa/admin-fifa-home.component';
 import { AdminHighlightsComponent } from './fifa/highlights/admin-highlights.component';
 import { AdminTournamentsComponent } from './fifa/tournaments/admin-tournaments.component';
 import { AdminCreateTournamentComponent } from './fifa/tournaments/create/admin-create-tournament.component';
@@ -17,15 +16,11 @@ import { AdminPlatformsComponent } from './general/platforms/admin-platforms.com
 import { AdminPlatformEditComponent } from './general/platforms/edit/admin-platform-edit.component';
 import { AdminPlayersComponent } from './general/players/admin-players.component';
 import { AdminPlayerEditComponent } from './general/players/edit/admin-player-edit.component';
-import { AdminChangelogHomeComponent } from './changelog/admin-changelog-home.component';
-import { AdminChangelogEditComponent } from './changelog/edit/admin-changelog-edit.component';
-import { AdminChangelogCreateComponent } from './changelog/create/admin-changelog-create.component';
 
 @NgModule({
   declarations: [
     AdminLayoutComponent,
     AdminHomeComponent,
-    AdminFifaHomeComponent,
     AdminPlatformsComponent,
     AdminPlatformEditComponent,
     AdminFifaGamesComponent,
@@ -37,9 +32,6 @@ import { AdminChangelogCreateComponent } from './changelog/create/admin-changelo
     AdminTournamentsComponent,
     AdminCreateTournamentComponent,
     AdminEditTournamentComponent,
-    AdminChangelogHomeComponent,
-    AdminChangelogCreateComponent,
-    AdminChangelogEditComponent,
   ],
   imports: [
     CommonModule,

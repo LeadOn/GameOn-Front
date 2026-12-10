@@ -1,0 +1,62 @@
+<a
+  [routerLink]="route()"
+  class="-mx-2 grid min-h-14 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 px-2 py-3 transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1 sm:-mx-3 sm:gap-x-3 sm:px-3 md:grid-cols-[9.5rem_minmax(0,1fr)_auto_minmax(0,1fr)_4.5rem] md:gap-x-4"
+  [attr.aria-label]="ariaLabel()"
+>
+  <span
+    class="hidden font-mono text-xs leading-snug tracking-wider text-boardInk2 uppercase md:block"
+  >
+    {{ whenLabel() }}
+    <span class="block truncate text-boardInk3">{{
+      game.isPlayed ? gameContext(game) : "À jouer"
+    }}</span>
+  </span>
+
+  <span class="flex min-w-0 items-center justify-end gap-2">
+    <span
+      class="truncate font-mono text-xs font-bold tracking-wider text-team1 uppercase sm:text-sm"
+      >{{ teamLabel(game.team1) }}</span
+    >
+    <img
+      [src]="crestSrc(game.team1)"
+      alt=""
+      class="hidden size-6 shrink-0 object-contain sm:block"
+    />
+  </span>
+
+  <span
+    class="w-14 text-center font-led text-2xl leading-none font-black sm:w-20 sm:text-3xl"
+    aria-hidden="true"
+  >
+    @if (game.isPlayed) {
+      <span
+        [class.text-boardInk]="!isLoser(game, game.team1)"
+        [class.text-boardInk3]="isLoser(game, game.team1)"
+        >{{ game.team1.score }}</span><span class="text-boardInk3">:</span
+      ><span
+        [class.text-boardInk]="!isLoser(game, game.team2)"
+        [class.text-boardInk3]="isLoser(game, game.team2)"
+        >{{ game.team2.score }}</span
+      >
+    } @else {
+      <span class="text-boardInk3">–:–</span>
+    }
+  </span>
+
+  <span class="flex min-w-0 items-center gap-2">
+    <img
+      [src]="crestSrc(game.team2)"
+      alt=""
+      class="hidden size-6 shrink-0 object-contain sm:block"
+    />
+    <span
+      class="truncate font-mono text-xs font-bold tracking-wider text-team2 uppercase sm:text-sm"
+      >{{ teamLabel(game.team2) }}</span
+    >
+  </span>
+
+  <span
+    class="hidden truncate text-right font-mono text-xs tracking-wider text-boardInk3 uppercase md:block"
+    >{{ game.platform }}</span
+  >
+</a>

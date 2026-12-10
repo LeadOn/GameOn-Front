@@ -3,12 +3,11 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { AdminDashboard } from '../classes/AdminDashboard';
+import { TournamentBody } from '../classes/TournamentBody';
 import { UpdateGame } from '../classes/UpdateGame';
 import { Tournament } from '../../../shared/classes/fifa/Tournament';
 import { Player } from '../../../shared/classes/common/Player';
 import { Platform } from '../../../shared/classes/common/Platform';
-import { CreateChangelogDto } from '../classes/CreateChangelogDto';
-import { Changelog } from '../../../shared/classes/common/Changelog';
 
 @Injectable({
   providedIn: 'root',
@@ -48,104 +47,45 @@ export class GameOnAdminService {
     );
   }
 
+  /**
+   * Rewrites a player's names, Keycloak id and archived flag. The API stores
+   * the Keycloak id as sent: null unlinks the account.
+   */
   updatePlayer(
     id: number,
-    fullName: any,
-    nickname: any,
-    profilePicUrl: any,
-    keycloakId?: string,
-    archived?: boolean,
+    fullName: string,
+    nickname: string,
+    keycloakId: string | null,
+    archived: boolean,
   ): Observable<Player> {
-    let body: any = {
+    return this.client.patch<Player>(environment.gameOnApiUrl + '/player', {
+      Id: id,
       FullName: fullName,
       Nickname: nickname,
-      Id: id,
-    };
-
-    if (keycloakId != null) {
-      body.KeycloakId = keycloakId;
-    }
-
-    if (archived != null) {
-      body.Archived = archived;
-    } else {
-      body.Archived = false;
-    }
-
-    return this.client.patch<Player>(
-      environment.gameOnApiUrl + '/player',
-      body,
-    );
+      KeycloakId: keycloakId,
+      Archived: archived,
+    });
   }
 
-  createTournament(
-    name: string,
-    state: number,
-    plannedFrom: string,
-    plannedTo: string,
-    description?: string,
-  ): Observable<Tournament> {
-    let body: any = {
-      name: name,
-      state: state,
-      plannedFrom: plannedFrom,
-      plannedTo: plannedTo,
-    };
-
-    if (description != null) {
-      body.description = description;
-    }
-
+  createTournament(body: TournamentBody): Observable<Tournament> {
     return this.client.post<Tournament>(
       environment.gameOnApiUrl + '/fifa/tournament',
       body,
     );
   }
 
-  editTournament(
-    id: number,
-    name: string,
-    state: number,
-    plannedFrom: string,
-    plannedTo: string,
-    description?: string,
-    phase2ChallongeUrl?: string,
-    winnerId?: number,
-    winPoints: number = 0,
-    drawPoints: number = 0,
-    loosePoints: number = 0,
-    rules?: string,
-    featured: boolean = false,
-    phaseOneDoubleRound: boolean = false,
-  ): Observable<Tournament> {
-    let body: any = {
-      name: name,
-      state: state,
-      plannedFrom: plannedFrom,
-      plannedTo: plannedTo,
-      winnerId: winnerId,
-      winPoints: winPoints,
-      drawPoints: drawPoints,
-      loosePoints: loosePoints,
-      rules: rules,
-      featured: featured,
-      phaseOneDoubleRound: phaseOneDoubleRound,
-    };
-
-    if (description != null) {
-      body.description = description;
-    }
-
-    if (phase2ChallongeUrl != null) {
-      body.phase2ChallongeUrl = phase2ChallongeUrl;
-    }
-
+  /** Rewrites every field as sent, logoUrl included. */
+  updateTournament(id: number, body: TournamentBody): Observable<Tournament> {
     return this.client.patch<Tournament>(
       environment.gameOnApiUrl + '/fifa/tournament/' + id,
       body,
     );
   }
 
+  /**
+   * Creates one game per pair of players (both ways when phaseOneDoubleRound)
+   * and moves the tournament to Qualifications. Not idempotent.
+   */
   goToPhase1(tournamentId: number): Observable<any> {
     return this.client.post<any>(
       environment.gameOnApiUrl + '/fifa/tournament/' + tournamentId + '/phase1',
@@ -176,28 +116,8 @@ export class GameOnAdminService {
     );
   }
 
-  createChangelog(changelog: CreateChangelogDto): Observable<any> {
-    return this.client.post<any>(
-      environment.gameOnApiUrl + '/changelog',
-      changelog,
-    );
-  }
-
-  updateChangelog(changelog: Changelog): Observable<any> {
-    return this.client.patch<any>(
-      environment.gameOnApiUrl + '/changelog',
-      changelog,
-    );
-  }
-
-  deleteChangelog(id: number): Observable<any> {
-    return this.client.delete<any>(
-      environment.gameOnApiUrl + '/changelog/' + id,
-    );
-  }
-
-  updateTournamentLogo(tournamentId: any, file: any): Observable<any> {
-    let formData = new FormData();
+  updateTournamentLogo(tournamentId: number, file: File): Observable<unknown> {
+    const formData = new FormData();
     formData.append('tournamentPicture', file);
 
     return this.client.post<any>(

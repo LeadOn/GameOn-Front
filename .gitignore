@@ -44,6 +44,8 @@ e2e/*.map
 # Created by git when using merge tools for conflicts
 *.BACKUP.*
 *.BASE.*
+# ...but not the AI instructions source (Windows matches .base. case-insensitively)
+!.agents/instructions.base.md
 *.LOCAL.*
 *.REMOTE.*
 *_BACKUP_*.txt
@@ -671,3 +673,5 @@ FodyWeavers.xsd
 # Additional files built by Visual Studio
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode,angular,node,git,windows,linux,macos
+# Impeccable design-hook cache (the config next to it is shared)
+.impeccable/hook.cache.json

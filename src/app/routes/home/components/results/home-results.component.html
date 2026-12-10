@@ -1,0 +1,60 @@
+<section aria-labelledby="accueil-resultats">
+  <div
+    class="flex items-center justify-between gap-4 border-b border-boardLine"
+  >
+    <h2
+      id="accueil-resultats"
+      class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+    >
+      Résultats
+    </h2>
+    <a
+      routerLink="/fifa"
+      class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+    >
+      Tous les matchs
+      <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
+    </a>
+  </div>
+
+  @switch (state) {
+    @case ("loading") {
+      <ul class="divide-y divide-boardLine" aria-busy="true">
+        @for (row of skeletonRows; track row) {
+          <li class="flex items-center justify-center gap-4 py-4">
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-8 w-20 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+          </li>
+        }
+      </ul>
+    }
+    @case ("error") {
+      <div class="py-6" role="alert">
+        <p class="text-sm text-boardInk2">
+          Impossible de charger les résultats.
+        </p>
+        <button
+          type="button"
+          (click)="retry.emit()"
+          class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Réessayer
+        </button>
+      </div>
+    }
+    @default {
+      @if (games.length === 0) {
+        <p class="py-6 text-sm text-boardInk2">
+          Pas d'autre résultat pour l'instant.
+        </p>
+      } @else {
+        <ul class="divide-y divide-boardLine">
+          @for (game of games; track game.id) {
+            <li><app-game-row [game]="game"></app-game-row></li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>

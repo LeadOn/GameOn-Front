@@ -1,0 +1,107 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/shared/layouts/common-layout.component.html"
+        ],
+        "createdAt": "2026-12-09T17:30:19.343Z",
+        "reason": "The avatar img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/player/fifa-player-details.component.html"
+        ],
+        "createdAt": "2026-12-10T09:15:29.316Z",
+        "reason": "Claude: the crest and avatar imgs get their src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/global-stats/fifa-global-stats.component.html"
+        ],
+        "createdAt": "2026-12-10T09:20:31.218Z",
+        "reason": "Claude: the avatar img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/tournaments/tournaments-home.component.html"
+        ],
+        "createdAt": "2026-12-10T09:28:52.577Z",
+        "reason": "Claude: the tournament logo img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/tournaments/details/tournaments-details.component.html"
+        ],
+        "createdAt": "2026-12-10T09:31:48.701Z",
+        "reason": "Claude: the logo, crest and avatar imgs get their src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/create/fifa-create-game.component.html"
+        ],
+        "createdAt": "2026-12-10T09:42:27.297Z",
+        "reason": "Claude: the club crest imgs get their src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/general/players/admin-players.component.html"
+        ],
+        "createdAt": "2026-12-10T09:53:40.950Z",
+        "reason": "Claude: the profile picture img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/general/players/edit/admin-player-edit.component.html"
+        ],
+        "createdAt": "2026-12-10T09:53:40.980Z",
+        "reason": "Claude: the profile picture img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/fifa/games/edit/admin-fifa-game-edit.component.html"
+        ],
+        "createdAt": "2026-12-10T09:57:44.691Z",
+        "reason": "Claude: the club crest img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/fifa/tournaments/admin-tournaments.component.html"
+        ],
+        "createdAt": "2026-12-10T10:05:37.339Z",
+        "reason": "Claude: tournament logos and club crests get their src through Angular [src] bindings, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/fifa/tournaments/edit/admin-edit-tournament.component.html"
+        ],
+        "createdAt": "2026-12-10T10:05:37.384Z",
+        "reason": "Claude: tournament logos and club crests get their src through Angular [src] bindings, not a missing src"
+      }
+    ]
+  }
+}

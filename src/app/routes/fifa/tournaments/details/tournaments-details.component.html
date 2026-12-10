@@ -1,533 +1,616 @@
-@if (tournamentError == true) {
-  <app-info-message
-    [type]="'error'"
-    [title]="'Une erreur est survenue lors de la récupération du tournoi.'"
-  ></app-info-message>
-}
-
-<section
-  id="header-pills"
-  class="animate-fade mb-4 overflow-x-scroll px-4 py-2 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-300 dark:[&::-webkit-scrollbar-thumb]:bg-neutral-500 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent dark:[&::-webkit-scrollbar-track]:bg-transparent"
+<!-- One board: the parts are split by 1 px rules, never boxed. -->
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
+  <a
+    routerLink="/fifa/tournaments"
+    class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
   >
-  <div class="flex w-full flex-row flex-nowrap space-x-2 whitespace-nowrap">
-    @if (loading == true || tournament == null) {
-      <span
-        class="h-4 w-32 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"
-      ></span>
-    }
+    <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
+    Tournois
+  </a>
 
-    @if (isSubscribed != null && loading == false && tournament != null) {
-      <app-pill
-        [title]="'Inscrit'"
-        [icon]="checkIcon"
-        [iconColor]="'text-white'"
-        [bgStyle]="'green'"
-        >
-      </app-pill>
-    }
-
-    @if (loading == false && tournament != null) {
-      <app-pill
-        [title]="getState(tournament.state)"
-        [bgStyle]="statePillColor"
-        >
-      </app-pill>
-    }
-
-    @if (isAdmin == true && loading == false && tournament != null) {
-      <app-pill
-        [routerLink]="['/admin/fifa/tournaments/edit', tournamentId]"
-        [title]="'Modifier'"
-        [showExternalIcon]="true"
-        [bgStyle]="'red'"
-        >
-        Modifier
-      </app-pill>
-    }
-  </div>
-</section>
-
-<section id="tournament-detail-card" class="animate-fade px-4">
-  <div
-    class="bg-bgLight/40 dark:bg-bgDark/40 flex items-center justify-evenly rounded-lg p-4 align-middle drop-shadow-lg"
-    >
-    @if (loading == true || tournament == null) {
-      <div
-        class="flex h-16 w-16 animate-pulse items-center justify-center rounded-full bg-gray-300 dark:bg-gray-700"
-        >
-        <svg
-          class="h-6 w-6 text-gray-200 dark:text-gray-600"
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="currentColor"
-          viewBox="0 0 16 20"
-          >
-          <path
-            d="M14.066 0H7v5a2 2 0 0 1-2 2H0v11a1.97 1.97 0 0 0 1.934 2h12.132A1.97 1.97 0 0 0 16 18V2a1.97 1.97 0 0 0-1.934-2ZM10.5 6a1.5 1.5 0 1 1 0 2.999A1.5 1.5 0 0 1 10.5 6Zm2.221 10.515a1 1 0 0 1-.858.485h-8a1 1 0 0 1-.9-1.43L5.6 10.039a.978.978 0 0 1 .936-.57 1 1 0 0 1 .9.632l1.181 2.981.541-1a.945.945 0 0 1 .883-.522 1 1 0 0 1 .879.529l1.832 3.438a1 1 0 0 1-.031.988Z"
-            />
-          <path
-            d="M5 5V.13a2.96 2.96 0 0 0-1.293.749L.879 3.707A2.98 2.98 0 0 0 .13 5H5Z"
-            />
-        </svg>
-      </div>
-    }
-
-    @if (loading == false && tournament != null) {
-      <img
-        class="aspect-square rounded-full object-cover drop-shadow-lg"
-        src="{{ apiUrl }}/fifa/tournament/{{ tournament.id }}/logo"
-        width="64"
-        />
-    }
-
-    <div class="flex flex-col space-y-2">
-      @if (loading == true || tournament == null) {
-        <span
-          class="h-4 w-32 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"
-        ></span>
-      }
-      @if (loading == true || tournament == null) {
-        <span
-          class="h-4 w-32 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"
-        ></span>
-      }
-
-      @if (loading == false && tournament != null) {
-        <span
-          class="text-primary dark:text-primaryDark text-lg font-semibold"
-          >{{ tournament.name }}</span
-          >
-        }
-        @if (loading == false && tournament != null) {
-          <span
-            class="text-xs text-gray-600 dark:text-gray-300"
-            >{{ tournament.plannedFrom.toString().split("T")[0] }} au
-            {{ tournament.plannedTo.toString().split("T")[0] }}</span
-            >
-          }
-        </div>
-      </div>
-    </section>
-
-    @if (loading == false && tournament != null && tournament.winner != null) {
-      <div
-        class="animate-fade mt-4 flex space-x-2 px-4"
-        >
-        <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-          >Gagnant</span
-          >
-        </div>
-      }
-
-      @if (loading == false && tournament != null && tournament.winner != null) {
-        <section
-          id="tournament-winner"
-          class="animate-fade mt-4 px-4"
-          >
-          <div class="bg-bgLight/40 dark:bg-bgDark/40 rounded-lg">
-            <app-player-card [player]="tournament.winner"></app-player-card>
-          </div>
-        </section>
-      }
-
-      <div
-        class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-        (click)="showDetailsContent()"
-        >
-        <span class="text-lg font-semibold">Détails</span>
-        <span class="text-lg font-semibold">
-          @if (showDetails()) {
-            <fa-icon [icon]="downChevronIcon"></fa-icon>
-          }
-          @if (!showDetails()) {
-            <fa-icon [icon]="rightChevronIcon"></fa-icon>
-          }
-        </span>
-      </div>
-
-      @if (showDetails()) {
-        <section
-          id="tournament-details"
-          class="animate-fade mt-4 px-4"
-          >
+  @switch (state) {
+    @case ("loading") {
+      <div aria-busy="true" aria-label="Chargement du tournoi">
+        <div class="flex items-center gap-5 pb-6">
           <div
-            class="text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark flex flex-col items-center justify-evenly rounded-lg p-4 align-middle text-sm drop-shadow-lg"
+            class="size-20 animate-pulse rounded bg-boardDot lg:size-24"
+          ></div>
+          <div class="space-y-3">
+            <div class="h-7 w-56 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-40 animate-pulse rounded bg-boardDot"></div>
+          </div>
+        </div>
+        <div class="grid gap-6 border-t border-boardLine py-6 lg:grid-cols-2">
+          <div class="h-40 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-40 animate-pulse rounded bg-boardDot"></div>
+        </div>
+      </div>
+    }
+
+    @case ("missing") {
+      <section class="border-y border-boardLine py-12 text-center">
+        <p
+          class="font-led text-6xl font-black text-boardInk3"
+          aria-hidden="true"
+        >
+          ???
+        </p>
+        <h1 class="mt-4 text-xl font-bold text-boardInk">
+          Tournoi introuvable
+        </h1>
+        <p class="mt-2 text-boardInk2">
+          Ce tournoi n'existe pas ou a été supprimé.
+        </p>
+        <a
+          routerLink="/fifa/tournaments"
+          class="mt-5 inline-flex min-h-11 items-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Voir les tournois
+        </a>
+      </section>
+    }
+
+    @case ("error") {
+      <section class="border-y border-boardLine py-10 text-center" role="alert">
+        <h1 class="text-xl font-bold text-boardInk">Tournoi</h1>
+        <p class="mt-2 text-boardInk2">Impossible de charger ce tournoi.</p>
+        <button
+          type="button"
+          (click)="loadPage()"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Réessayer
+        </button>
+      </section>
+    }
+
+    @default {
+      @if (tournament; as tournament) {
+        <!-- What -->
+        <header
+          class="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 pb-6"
+        >
+          <div class="flex min-w-0 items-center gap-5">
+            <span
+              class="size-20 shrink-0 overflow-hidden rounded bg-boardDot lg:size-24"
             >
-            @if (loading == true || tournament == null) {
-              <div
-                class="h-4 w-64 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"
-              ></div>
-            }
-            @if (loading == false && tournament != null) {
-              <span>
-                {{ tournament.description }}
+              <img
+                [src]="logoSrc()"
+                alt=""
+                class="h-full w-full object-cover"
+              />
+            </span>
+            <div class="min-w-0">
+              <h1
+                class="text-2xl font-bold tracking-tight break-words text-boardInk lg:text-3xl"
+              >
+                {{ tournament.name }}
+              </h1>
+              <p
+                class="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs tracking-wider uppercase"
+              >
+                <span class="text-boardInk2">
+                  {{ tournament.plannedFrom | date: "d MMM y" }}
+                  <span aria-hidden="true">→</span>
+                  <span class="sr-only">au</span>
+                  {{ tournament.plannedTo | date: "d MMM y" }}
+                </span>
+                <span [class]="stateClass(tournament.state)">{{
+                  stateLabel(tournament.state)
+                }}</span>
+                @if (subscription) {
+                  <span class="text-team1">Inscrit</span>
+                }
+              </p>
+            </div>
+          </div>
+          @if (isAdmin) {
+            <a
+              [routerLink]="['/admin/fifa/tournaments/edit', tournament.id]"
+              class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+            >
+              Modifier le tournoi
+            </a>
+          }
+        </header>
+
+        <!-- Winner -->
+        @if (tournament.winner; as champion) {
+          <section
+            aria-labelledby="tournoi-vainqueur"
+            class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-boardLine py-5"
+          >
+            <h2
+              id="tournoi-vainqueur"
+              class="flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-team1 uppercase"
+            >
+              <fa-icon [icon]="trophyIcon" aria-hidden="true"></fa-icon>
+              Vainqueur
+            </h2>
+            <a
+              [routerLink]="['/player', champion.id]"
+              class="-mx-2 flex min-h-12 items-center gap-3 rounded px-2 py-1.5 transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:outline-team1"
+            >
+              <span
+                class="grid size-10 shrink-0 place-items-center overflow-hidden rounded bg-boardDot"
+              >
+                @if (hasPicture(champion)) {
+                  <img
+                    [src]="apiUrl + '/player/' + champion.id + '/pp'"
+                    alt=""
+                    class="h-full w-full object-cover"
+                  />
+                } @else {
+                  <span
+                    class="font-led text-sm font-black text-team1"
+                    aria-hidden="true"
+                    >{{ initials(champion.nickname) }}</span
+                  >
+                }
+              </span>
+              <span class="text-xl font-bold text-boardInk">{{
+                champion.nickname
+              }}</span>
+            </a>
+            @if (winnerEntry; as entry) {
+              <span
+                class="flex items-center gap-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+              >
+                <img
+                  [src]="teamCrest(entry.team)"
+                  alt=""
+                  class="size-6 object-contain"
+                />
+                {{ entry.team.name }}
               </span>
             }
-          </div>
-        </section>
-      }
-
-      <div
-        class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-        (click)="showRulesContent()"
-        >
-        <span class="text-lg font-semibold">Règlement</span>
-        <span class="text-lg font-semibold">
-          @if (showRules()) {
-            <fa-icon [icon]="downChevronIcon"></fa-icon>
-          }
-          @if (!showRules()) {
-            <fa-icon [icon]="rightChevronIcon"></fa-icon>
-          }
-        </span>
-      </div>
-
-      <section id="tournament-rules" class="mt-4 px-4">
-        @if (
-          loading == false &&
-          tournament != null &&
-          tournament.rules != null &&
-          showRules()
-          ) {
-          <div
-            class="animate-fade text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark flex items-center justify-evenly rounded-lg p-4 align-middle text-sm drop-shadow-lg"
-            [innerHtml]="tournament.rules"
-          ></div>
+          </section>
         }
 
-        @if (
-          loading == false &&
-          tournament != null &&
-          tournament.rules == null &&
-          showRules()
-          ) {
-          <div
-            class="animate-fade text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark flex items-center justify-evenly rounded-lg p-4 align-middle text-sm drop-shadow-lg"
-            >
-            <span>Aucune règle n'est définie pour ce tournoi.</span>
-          </div>
-        }
-
-        @if (loading == true && showRules()) {
-          <div
-            class="animate-fade text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark flex items-center justify-evenly rounded-lg p-4 align-middle text-sm drop-shadow-lg"
-            >
-            <div
-              class="h-4 w-64 animate-pulse rounded-full bg-gray-300 dark:bg-gray-700"
-            ></div>
-          </div>
-        }
-      </section>
-
-      @if (
-        loading == false &&
-        tournament != null &&
-        isLoggedIn == true &&
-        tournament.state < 2
-        ) {
+        <!-- About, rules and sign-up -->
         <div
-          class="animate-fade mt-4 flex px-4"
-          >
-          <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-            >Inscription</span
-            >
-          </div>
-        }
+          class="grid items-start divide-y divide-boardLine border-y border-boardLine lg:grid-cols-[minmax(0,1fr)_360px] lg:divide-x lg:divide-y-0"
+        >
+          <div class="py-6 lg:min-w-0 lg:pr-8">
+            <section aria-labelledby="tournoi-presentation">
+              <h2
+                id="tournoi-presentation"
+                class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+              >
+                Présentation
+              </h2>
+              <p class="mt-3 whitespace-pre-line text-boardInk2">
+                {{ tournament.description || "Pas de présentation." }}
+              </p>
+              <p
+                class="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+              >
+                <span
+                  >Victoire
+                  <b class="text-boardInk"
+                    >{{ tournament.winPoints }} pts</b
+                  ></span
+                >
+                <span
+                  >Nul
+                  <b class="text-boardInk"
+                    >{{ tournament.drawPoints }} pts</b
+                  ></span
+                >
+                <span
+                  >Défaite
+                  <b class="text-boardInk"
+                    >{{ tournament.loosePoints }} pts</b
+                  ></span
+                >
+                <span>{{
+                  tournament.phaseOneDoubleRound
+                    ? "Aller-retour"
+                    : "Aller simple"
+                }}</span>
+              </p>
+            </section>
 
-        @if (
-          loading == false &&
-          tournament != null &&
-          isLoggedIn == true &&
-          tournament.state < 2
-          ) {
-          <section
-            id="tournament-subscription"
-            class="animate-fade bg-bgLight/40 dark:bg-bgDark/40 m-4 rounded-lg p-4 drop-shadow-lg"
+            <section aria-labelledby="tournoi-reglement" class="mt-8">
+              <h2 id="tournoi-reglement">
+                <button
+                  type="button"
+                  (click)="toggleRules()"
+                  [attr.aria-expanded]="rulesOpen"
+                  aria-controls="tournoi-reglement-texte"
+                  class="flex min-h-11 w-full cursor-pointer items-center gap-3 border-b border-boardLine pb-1 text-left font-mono text-sm font-bold tracking-wider text-boardInk uppercase focus-visible:outline-2 focus-visible:outline-team1"
+                >
+                  Règlement
+                  <fa-icon
+                    [icon]="chevronIcon"
+                    class="ml-auto text-boardInk3 transition-transform"
+                    [class.rotate-180]="rulesOpen"
+                    aria-hidden="true"
+                  ></fa-icon>
+                </button>
+              </h2>
+              @if (rulesOpen) {
+                @if (tournament.rules) {
+                  <!-- Stored HTML (sanitised by Angular); its legacy colour
+                       classes are mapped onto the board's palette. -->
+                  <div
+                    id="tournoi-reglement-texte"
+                    class="mt-3 text-sm leading-relaxed text-boardInk2 [&_.text-customGreen]:text-boardInk [&_.text-customRed]:text-team2 [&_.text-customYellow]:text-boardInk [&_img]:inline-block [&_img]:w-4 [&_li]:mt-2 [&_li]:pl-1 [&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:mt-3 [&_ul]:list-decimal [&_ul]:pl-6"
+                    [innerHTML]="tournament.rules"
+                  ></div>
+                } @else {
+                  <p
+                    id="tournoi-reglement-texte"
+                    class="mt-3 text-sm text-boardInk2"
+                  >
+                    Aucun règlement pour ce tournoi.
+                  </p>
+                }
+              }
+            </section>
+          </div>
+
+          <!-- Sign-up, or who is in -->
+          <aside class="py-6 lg:pl-8" aria-labelledby="tournoi-inscription">
+            <h2
+              id="tournoi-inscription"
+              class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
-            @if (isSubscribed == null) {
-              <div
-                class="align-center flex flex-col items-center justify-center"
-                >
-                <select
-                  class="bg-primaryDarker border-secondary text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark m-4 block w-full rounded-lg border p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500"
-                  [(ngModel)]="selectedTeam"
-                  >
-                  @for (fifaTeam of fifaTeams; track fifaTeam) {
-                    <option value="{{ fifaTeam.id }}">
-                      {{ fifaTeam.name }}
-                    </option>
+              Inscription
+            </h2>
+            @if (canSignUp) {
+              <form (ngSubmit)="saveSignUp()" class="pt-4" novalidate>
+                <p class="text-sm text-boardInk2">
+                  @if (subscription) {
+                    Vous êtes inscrit avec
+                    <b class="text-boardInk">{{ subscription.team.name }}</b>.
+                    Vous pouvez changer de club jusqu'aux qualifications.
+                  } @else {
+                    Choisissez le club que vous jouerez pendant tout le tournoi.
                   }
-                </select>
-                <button
-                  class="bg-customGreen focus:ring-customGreen w-full rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-green-800 focus:ring-4 focus:outline-none"
-                  (click)="subscribe()"
+                </p>
+                <label
+                  for="tournoi-club"
+                  class="mt-4 mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                  >Club</label
+                >
+                @if (teamsState === "error") {
+                  <p class="text-sm text-team2" role="alert">
+                    Clubs indisponibles.
+                    <button
+                      type="button"
+                      (click)="loadTeams()"
+                      class="cursor-pointer underline underline-offset-4 hover:text-boardInk"
+                    >
+                      Réessayer
+                    </button>
+                  </p>
+                } @else {
+                  <select
+                    id="tournoi-club"
+                    name="team"
+                    [(ngModel)]="selectedTeam"
+                    [disabled]="teamsState === 'loading'"
+                    class="h-11 w-full rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 disabled:opacity-60"
                   >
-                  S'inscrire !
+                    <option [ngValue]="null" disabled>
+                      {{
+                        teamsState === "loading"
+                          ? "Chargement…"
+                          : "Choisir un club"
+                      }}
+                    </option>
+                    @for (team of fifaTeams; track team.id) {
+                      <option [ngValue]="team.id">{{ team.name }}</option>
+                    }
+                  </select>
+                }
+                <button
+                  type="submit"
+                  [disabled]="signUpSaving || !signUpChanged"
+                  class="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-not-allowed disabled:bg-boardDot disabled:text-boardInk3 disabled:hover:opacity-100"
+                >
+                  @if (signUpSaving) {
+                    Enregistrement…
+                  } @else if (subscription) {
+                    Changer de club
+                  } @else {
+                    S'inscrire
+                  }
                 </button>
-              </div>
+                @if (signUpError) {
+                  <p class="mt-3 text-sm text-team2" role="alert">
+                    {{ signUpError }}
+                  </p>
+                }
+                @if (signUpMessage) {
+                  <p class="mt-3 text-sm text-boardInk" role="status">
+                    {{ signUpMessage }}
+                  </p>
+                }
+              </form>
+            } @else {
+              <p class="pt-4 text-sm text-boardInk2">
+                @if (tournament.state >= 2) {
+                  Les inscriptions sont closes.
+                } @else {
+                  Connectez-vous pour vous inscrire.
+                }
+                {{ tournament.players.length }}
+                {{
+                  tournament.players.length > 1
+                    ? "joueurs inscrits"
+                    : "joueur inscrit"
+                }}.
+              </p>
             }
-            @if (isSubscribed != null) {
-              <div
-                class="align-center flex flex-col items-center justify-center"
-                >
-                <select
-                  class="bg-primaryDarker border-secondary text-primary bg-bgLight/40 dark:bg-bgDark/40 dark:text-primaryDark m-4 block w-full rounded-lg border p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500"
-                  [(ngModel)]="selectedTeam"
+          </aside>
+        </div>
+
+        <!-- Standings, phase 1 -->
+        <section aria-labelledby="tournoi-classement" class="pt-6">
+          <h2
+            id="tournoi-classement"
+            class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+          >
+            Classement
+            <span class="text-boardInk2">· phase 1</span>
+          </h2>
+          @if (tournament.players.length === 0) {
+            <p class="py-6 text-sm text-boardInk2">
+              Personne n'est encore inscrit. Le classement s'allumera au premier
+              match.
+            </p>
+          } @else {
+            <div class="-mx-4 overflow-x-auto px-4">
+              <table class="mt-2 w-full text-left">
+                <thead>
+                  <tr
+                    class="border-b border-boardLine font-mono text-[11px] tracking-wider text-boardInk3 uppercase"
                   >
-                  @for (fifaTeam of fifaTeams; track fifaTeam) {
-                    <option value="{{ fifaTeam.id }}">
-                      {{ fifaTeam.name }}
-                    </option>
+                    <th scope="col" class="w-8 py-2 font-normal">#</th>
+                    <th scope="col" class="py-2 font-normal">Joueur</th>
+                    <th scope="col" class="w-10 py-2 font-normal sm:w-auto">
+                      Club
+                    </th>
+                    <th
+                      scope="col"
+                      class="w-8 py-2 text-right font-normal sm:w-10"
+                    >
+                      <abbr title="Victoires" class="no-underline">V</abbr>
+                    </th>
+                    <th
+                      scope="col"
+                      class="w-8 py-2 text-right font-normal sm:w-10"
+                    >
+                      <abbr title="Nuls" class="no-underline">N</abbr>
+                    </th>
+                    <th
+                      scope="col"
+                      class="w-8 py-2 text-right font-normal sm:w-10"
+                    >
+                      <abbr title="Défaites" class="no-underline">D</abbr>
+                    </th>
+                    <th
+                      scope="col"
+                      class="hidden w-14 py-2 text-right font-normal sm:table-cell"
+                    >
+                      Diff
+                    </th>
+                    <th scope="col" class="w-14 py-2 text-right font-normal">
+                      Pts
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-boardLine">
+                  @for (entry of tournament.players; track entry.player.id) {
+                    @let me = entry.player.id === playerId;
+                    <tr [class.text-team1]="me" [class.text-boardInk]="!me">
+                      <td class="py-3 font-mono text-sm text-boardInk2">
+                        {{ $index + 1 }}
+                      </td>
+                      <td class="max-w-0 py-3 pr-3">
+                        <a
+                          [routerLink]="['/player', entry.player.id]"
+                          class="block truncate font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-team1"
+                          >{{ entry.player.nickname }}</a
+                        >
+                        @if (me) {
+                          <span class="sr-only">(vous)</span>
+                        }
+                      </td>
+                      <td class="max-w-0 py-3 pr-3">
+                        <span class="flex items-center gap-2">
+                          <img
+                            [src]="teamCrest(entry.team)"
+                            alt=""
+                            class="size-6 shrink-0 object-contain"
+                          />
+                          <span
+                            class="hidden truncate text-sm text-boardInk2 sm:inline"
+                            >{{ entry.team.name }}</span
+                          >
+                        </span>
+                      </td>
+                      <td class="py-3 text-right font-mono text-sm">
+                        {{ entry.stats.wins }}
+                      </td>
+                      <td
+                        class="py-3 text-right font-mono text-sm text-boardInk2"
+                      >
+                        {{ entry.stats.draws }}
+                      </td>
+                      <td
+                        class="py-3 text-right font-mono text-sm"
+                        [class.text-team2]="entry.stats.losses > 0"
+                      >
+                        {{ entry.stats.losses }}
+                      </td>
+                      <td
+                        class="hidden py-3 text-right font-mono text-sm text-boardInk2 sm:table-cell"
+                      >
+                        {{ entry.stats.goalDifference > 0 ? "+" : ""
+                        }}{{ entry.stats.goalDifference }}
+                      </td>
+                      <td class="py-3 text-right font-led text-xl font-black">
+                        {{ entry.score }}
+                      </td>
+                    </tr>
                   }
-                </select>
-                <button
-                  class="focus:ring-yellow bg-customYellow w-full rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:bg-yellow-800 focus:ring-4 focus:outline-none"
-                  (click)="updateSubscription()"
-                  >
-                  Modifier
-                </button>
+                </tbody>
+              </table>
+            </div>
+          }
+        </section>
+
+        <!-- Final phase: the Challonge bracket -->
+        @if (challongeUrl; as bracketUrl) {
+          <section aria-labelledby="tournoi-phase-finale" class="pt-8">
+            <h2 id="tournoi-phase-finale">
+              <button
+                type="button"
+                (click)="toggleBracket()"
+                [attr.aria-expanded]="bracketOpen"
+                aria-controls="tournoi-tableau"
+                class="flex min-h-11 w-full cursor-pointer items-center gap-3 border-b border-boardLine pb-1 text-left font-mono text-sm font-bold tracking-wider text-boardInk uppercase focus-visible:outline-2 focus-visible:outline-team1"
+              >
+                Phase finale
+                @if (tournament.state < 3) {
+                  <span class="text-boardInk2">· prévisionnelle</span>
+                }
+                <fa-icon
+                  [icon]="chevronIcon"
+                  class="ml-auto text-boardInk3 transition-transform"
+                  [class.rotate-180]="bracketOpen"
+                  aria-hidden="true"
+                ></fa-icon>
+              </button>
+            </h2>
+            @if (bracketOpen) {
+              <div id="tournoi-tableau" class="pt-4">
+                <iframe
+                  [src]="bracketUrl | safe"
+                  title="Tableau de la phase finale sur Challonge"
+                  class="h-[500px] w-full rounded border border-boardLine"
+                  loading="lazy"
+                ></iframe>
+                <a
+                  [href]="bracketUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-2 inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
+                >
+                  Ouvrir sur Challonge
+                  <fa-icon [icon]="externalIcon" aria-hidden="true"></fa-icon>
+                  <span class="sr-only">(nouvel onglet)</span>
+                </a>
               </div>
             }
           </section>
         }
 
-        @if (
-          loading == false &&
-          tournament != null &&
-          tournament.phase2ChallongeUrl != null
-          ) {
-          <div
-            class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-            (click)="showTournamentBracket()"
+        <!-- Games -->
+        @switch (gamesState) {
+          @case ("loading") {
+            <ul
+              class="mt-8 divide-y divide-boardLine border-t border-boardLine"
+              aria-busy="true"
+              aria-label="Chargement des matchs"
             >
-            <span class="text-lg font-semibold"
-              >Tournoi@if (tournament.state < 3) {
-              <span> prévisionnel</span>
-              }</span
+              @for (row of skeletonRows; track row) {
+                <li class="flex items-center justify-center gap-4 py-4">
+                  <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+                  <div class="h-8 w-20 animate-pulse rounded bg-boardDot"></div>
+                  <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+                </li>
+              }
+            </ul>
+          }
+          @case ("error") {
+            <div class="mt-8 border-t border-boardLine py-6" role="alert">
+              <p class="text-sm text-boardInk2">
+                Impossible de charger les matchs du tournoi.
+              </p>
+              <button
+                type="button"
+                (click)="loadGames()"
+                class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
               >
-              <span class="text-lg font-semibold">
-                @if (tournamentBracketShown()) {
-                  <fa-icon
-                    [icon]="downChevronIcon"
-                  ></fa-icon>
-                }
-                @if (!tournamentBracketShown()) {
-                  <fa-icon
-                    [icon]="rightChevronIcon"
-                  ></fa-icon>
-                }
-              </span>
+                Réessayer
+              </button>
             </div>
           }
+          @default {
+            @if (myPlanned.length > 0) {
+              <section aria-labelledby="tournoi-mes-matchs" class="pt-8">
+                <h2
+                  id="tournoi-mes-matchs"
+                  class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-team1 uppercase"
+                >
+                  Mes matchs à jouer
+                  <span class="text-boardInk2">· {{ myPlanned.length }}</span>
+                </h2>
+                <ul class="divide-y divide-boardLine">
+                  @for (game of myPlanned; track game.id) {
+                    <li><app-game-row [game]="game"></app-game-row></li>
+                  }
+                </ul>
+              </section>
+            }
 
-          @if (
-            loading == false &&
-            tournament != null &&
-            tournament.phase2ChallongeUrl != null &&
-            tournamentBracketShown()
-            ) {
-            <section
-              id="tournament-rules"
-              class="animate-fade mt-4 px-4"
+            @if (planned.length > 0) {
+              <section aria-labelledby="tournoi-a-jouer" class="pt-8">
+                <h2
+                  id="tournoi-a-jouer"
+                  class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+                >
+                  Matchs à jouer
+                  <span class="text-boardInk2">· {{ planned.length }}</span>
+                </h2>
+                <ul class="divide-y divide-boardLine">
+                  @for (game of planned; track game.id) {
+                    <li><app-game-row [game]="game"></app-game-row></li>
+                  }
+                </ul>
+              </section>
+            }
+
+            <section aria-labelledby="tournoi-joues" class="pt-8">
+              <h2
+                id="tournoi-joues"
+                class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
               >
-              <iframe
-                [src]="tournament.phase2ChallongeUrl | safe"
-                width="100%"
-                height="500"
-                frameborder="0"
-                scrolling="auto"
-                allowtransparency="true"
-              ></iframe>
+                Matchs joués
+                @if (played.length > 0) {
+                  <span class="text-boardInk2">· {{ played.length }}</span>
+                }
+              </h2>
+              @if (played.length === 0) {
+                <p class="py-6 text-sm text-boardInk2">
+                  Aucun match joué pour l'instant.
+                </p>
+              } @else {
+                @for (group of playedByPhase; track group.key) {
+                  <h3
+                    class="flex items-baseline justify-between border-b border-boardLine pt-5 pb-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+                  >
+                    <span class="text-boardInk">{{ group.label }}</span>
+                    <span
+                      >{{ group.games.length }}
+                      {{ group.games.length > 1 ? "matchs" : "match" }}</span
+                    >
+                  </h3>
+                  <ul class="divide-y divide-boardLine">
+                    @for (game of group.games; track game.id) {
+                      <li><app-game-row [game]="game"></app-game-row></li>
+                    }
+                  </ul>
+                }
+              }
             </section>
           }
-
-          @if (
-            loading == false && tournament != null && tournament.players.length > 0
-            ) {
-            <div
-              class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-              (click)="showPlayers()"
-              >
-              <span class="text-lg font-semibold">Joueurs</span>
-              <span class="text-lg font-semibold">
-                @if (playersShown()) {
-                  <fa-icon [icon]="downChevronIcon"></fa-icon>
-                }
-                @if (!playersShown()) {
-                  <fa-icon [icon]="rightChevronIcon"></fa-icon>
-                }
-              </span>
-            </div>
-          }
-
-          @if (
-            loading == false &&
-            tournament != null &&
-            tournament.players.length > 0 &&
-            playersShown()
-            ) {
-            <section
-              id="tournament-players"
-              class="animate-fade mt-4 overflow-x-scroll pb-4 [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-transparent dark:[&::-webkit-scrollbar-thumb]:bg-transparent [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent dark:[&::-webkit-scrollbar-track]:bg-transparent"
-              >
-              <div class="relative px-4 drop-shadow-lg">
-                <table class="w-full text-left text-sm text-gray-500 dark:text-gray-300">
-                  <thead class="text-center text-xs text-gray-700 dark:text-gray-400">
-                    <tr>
-                      <th scope="col" class="px-6 py-3">Score</th>
-                      <th scope="col" class="px-6 py-3">Joueur</th>
-                      <th scope="col" class="px-6 py-3">Équipe</th>
-                      <th scope="col" class="px-6 py-3">Résultats</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    @for (player of tournament.players; track player) {
-                      <tr
-                        class="odd:bg-bgLight/40 odd:dark:bg-bgDark/40 border-b even:bg-gray-50/40 even:dark:bg-gray-800/40"
-                        [routerLink]="['/player', player.player.id]"
-                        >
-                        <th
-                          scope="row"
-                          class="px-6 py-4 text-center font-medium whitespace-nowrap text-gray-900 dark:text-gray-300"
-            [class.text-yellow-500]="
-              tournament.players.indexOf(player) == 0 && tournament.state >= 2
-            "
-            [class.text-gray-400]="
-              tournament.players.indexOf(player) == 1 && tournament.state >= 2
-            "
-            [class.text-secondary]="
-              tournament.players.indexOf(player) == 2 && tournament.state >= 2
-            "
-                          >
-                          {{ player.score }}
-                        </th>
-                        <td
-                          class="text-primary dark:text-primaryDark px-6 py-4 text-center text-xs font-semibold"
-                          >
-                          {{ player.player.fullName }}
-                        </td>
-                        <td class="flex items-center justify-center px-6 py-4">
-                          <img
-                            src="assets/img/fifa/teams/{{ player.team.id }}.png"
-                            class="h-8 w-8 rounded-full drop-shadow-lg"
-                            />
-                        </td>
-                        <td class="px-6 py-4 text-center font-semibold">
-                          <span class="text-customGreen">{{ player.stats.wins }}</span
-                            >-<span class="text-customRed">{{ player.stats.losses }}</span
-                            >-<span class="text-customYellow">{{ player.stats.draws }}</span>
-                          </td>
-                        </tr>
-                      }
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            }
-
-            @if (loading == false && tournament != null && myGamesToPlay.length > 0) {
-              <div
-                class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-                (click)="showMyMatchsToPlay()"
-                >
-                <span class="text-lg font-semibold">Mes matchs à venir</span>
-                <span class="text-lg font-semibold">
-                  @if (myMatchsToPlayShown()) {
-                    <fa-icon [icon]="downChevronIcon"></fa-icon>
-                  }
-                  @if (!myMatchsToPlayShown()) {
-                    <fa-icon [icon]="rightChevronIcon"></fa-icon>
-                  }
-                </span>
-              </div>
-            }
-
-            @if (
-              loading == false &&
-              tournament != null &&
-              myGamesToPlay.length > 0 &&
-              myMatchsToPlayShown()
-              ) {
-              <section
-                id="my-matchs-planned"
-                class="animate-fade mt-4 flex flex-col space-y-4 px-4"
-                >
-                @for (game of myGamesToPlay; track game) {
-                  <app-fifa-game-history-card
-                    [game]="game"
-                  ></app-fifa-game-history-card>
-                }
-              </section>
-            }
-
-            @if (loading == false && tournament != null && gamesToPlay.length > 0) {
-              <div
-                class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-                (click)="showMatchsPlanned()"
-                >
-                <span class="text-lg font-semibold">Matchs planifiés</span>
-                <span class="text-lg font-semibold">
-                  @if (plannedMatchsShown()) {
-                    <fa-icon [icon]="downChevronIcon"></fa-icon>
-                  }
-                  @if (!plannedMatchsShown()) {
-                    <fa-icon [icon]="rightChevronIcon"></fa-icon>
-                  }
-                </span>
-              </div>
-            }
-
-            @if (
-              loading == false &&
-              tournament != null &&
-              gamesToPlay.length > 0 &&
-              plannedMatchsShown()
-              ) {
-              <section
-                id="matchs-planned"
-                class="animate-fade mt-4 flex flex-col space-y-4 px-4"
-                >
-                @for (game of gamesToPlay; track game) {
-                  <app-fifa-game-history-card
-                    [game]="game"
-                  ></app-fifa-game-history-card>
-                }
-              </section>
-            }
-
-            @if (loading == false && tournament != null && gamesPlayed.length > 0) {
-              <div
-                class="animate-fade text-primary dark:text-primaryDark mt-4 flex cursor-pointer justify-between px-4"
-                (click)="showMatchsPlayed()"
-                >
-                <span class="text-lg font-semibold">Matchs joués</span>
-                <span class="text-lg font-semibold">
-                  @if (matchsPlayedShown()) {
-                    <fa-icon [icon]="downChevronIcon"></fa-icon>
-                  }
-                  @if (!matchsPlayedShown()) {
-                    <fa-icon [icon]="rightChevronIcon"></fa-icon>
-                  }
-                </span>
-              </div>
-            }
-
-            @if (
-              loading == false &&
-              tournament != null &&
-              gamesPlayed.length > 0 &&
-              matchsPlayedShown()
-              ) {
-              <section
-                id="my-matchs-planned"
-                class="animate-fade mt-4 flex flex-col space-y-4 px-4"
-                >
-                @for (game of gamesPlayed; track game) {
-                  <app-fifa-game-history-card
-                    [game]="game"
-                  ></app-fifa-game-history-card>
-                }
-              </section>
-            }
-
-            <div class="mb-24 h-2 w-full"></div>
+        }
+      }
+    }
+  }
+</div>

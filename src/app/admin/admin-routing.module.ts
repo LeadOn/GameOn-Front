@@ -5,7 +5,6 @@ import { AdminLayoutComponent } from './admin-layout.component';
 import { AdminFifaGamesComponent } from './fifa/games/admin-fifa-games.component';
 import { AdminFifaGameEditComponent } from './fifa/games/edit/admin-fifa-game-edit.component';
 import { canActivateAuthRole } from '../core/guards/auth.guard';
-import { AdminFifaHomeComponent } from './fifa/admin-fifa-home.component';
 import { AdminHighlightsComponent } from './fifa/highlights/admin-highlights.component';
 import { AdminTournamentsComponent } from './fifa/tournaments/admin-tournaments.component';
 import { AdminCreateTournamentComponent } from './fifa/tournaments/create/admin-create-tournament.component';
@@ -15,9 +14,6 @@ import { AdminPlatformsComponent } from './general/platforms/admin-platforms.com
 import { AdminPlatformEditComponent } from './general/platforms/edit/admin-platform-edit.component';
 import { AdminPlayersComponent } from './general/players/admin-players.component';
 import { AdminPlayerEditComponent } from './general/players/edit/admin-player-edit.component';
-import { AdminChangelogHomeComponent } from './changelog/admin-changelog-home.component';
-import { AdminChangelogEditComponent } from './changelog/edit/admin-changelog-edit.component';
-import { AdminChangelogCreateComponent } from './changelog/create/admin-changelog-create.component';
 
 const routes: Routes = [
   {
@@ -32,7 +28,8 @@ const routes: Routes = [
       },
       {
         path: 'fifa',
-        component: AdminFifaHomeComponent,
+        redirectTo: 'fifa/games',
+        pathMatch: 'full',
       },
       {
         path: 'fifa/games',
@@ -77,18 +74,6 @@ const routes: Routes = [
       {
         path: 'general/players/edit/:id',
         component: AdminPlayerEditComponent,
-      },
-      {
-        path: 'changelog',
-        component: AdminChangelogHomeComponent,
-      },
-      {
-        path: 'changelog/create',
-        component: AdminChangelogCreateComponent,
-      },
-      {
-        path: 'changelog/edit/:id',
-        component: AdminChangelogEditComponent,
       },
     ],
   },

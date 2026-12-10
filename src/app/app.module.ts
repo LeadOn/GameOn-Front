@@ -27,19 +27,18 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StoreModule } from '@ngrx/store';
 
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { AdminModule } from './admin/admin.module';
-import { ChangelogComponent } from './routes/changelog/changelog.component';
 import {
   playerReducer,
   playerStatsReducer,
 } from './core/store/reducers/player.reducer';
 import { HomeComponent } from './routes/home/home.component';
 import { HomeHeaderComponent } from './routes/home/components/header/home-header.component';
-import { HomeTournamentBannerComponent } from './routes/home/components/tournament-banner/home-tournament-banner.component';
-import { HomeFifaStatsComponent } from './routes/home/components/fifa-stats/home-fifa-stats.component';
-import { HomeMatchesListComponent } from './routes/home/components/matches-list/home-matches-list.component';
-import { HomeNewsPanelComponent } from './routes/home/components/news-panel/home-news-panel.component';
-import { HomeJungleDiffBannerComponent } from './routes/home/components/jungle-diff-banner/home-jungle-diff-banner.component';
+import { HomeLastMatchComponent } from './routes/home/components/last-match/home-last-match.component';
+import { HomeToPlayComponent } from './routes/home/components/to-play/home-to-play.component';
+import { HomeStandingsComponent } from './routes/home/components/standings/home-standings.component';
+import { HomeSeasonComponent } from './routes/home/components/season/home-season.component';
+import { HomeResultsComponent } from './routes/home/components/results/home-results.component';
+import { NotFoundComponent } from './routes/not-found/not-found.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
 import { readStoredKeycloakTokens } from './core/keycloak/keycloak-offline-tokens';
 import { provideServiceWorker } from '@angular/service-worker';
@@ -64,13 +63,13 @@ const prodCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     CommonLayoutComponent,
     HomeComponent,
     ProfilePageComponent,
-    ChangelogComponent,
     HomeHeaderComponent,
-    HomeTournamentBannerComponent,
-    HomeFifaStatsComponent,
-    HomeMatchesListComponent,
-    HomeNewsPanelComponent,
-    HomeJungleDiffBannerComponent,
+    HomeLastMatchComponent,
+    HomeToPlayComponent,
+    HomeStandingsComponent,
+    HomeSeasonComponent,
+    HomeResultsComponent,
+    NotFoundComponent,
   ],
   imports: [
     BrowserModule,
@@ -83,7 +82,6 @@ const prodCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
       globalStats: playerStatsReducer,
     }),
     ClipboardModule,
-    AdminModule,
   ],
   providers: [
     provideKeycloak({

@@ -1,0 +1,149 @@
+<section aria-labelledby="accueil-dernier-match">
+  <div
+    class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 font-mono text-xs tracking-wider text-boardInk2 uppercase"
+  >
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <h2 id="accueil-dernier-match" class="font-bold text-boardInk">
+        Dernier match
+      </h2>
+      @if (game) {
+        <p class="whitespace-nowrap">
+          {{ gameDate(game.playedOn) }} ·
+          {{ game.platform }}
+        </p>
+      }
+    </div>
+    @if (game) {
+      <p>{{ gameContext(game) }} · {{ game.season.name }}</p>
+    }
+  </div>
+
+  @switch (state) {
+    @case ("loading") {
+      <div
+        class="flex items-center justify-center gap-6 py-10 lg:py-14"
+        aria-busy="true"
+        aria-label="Chargement du dernier match"
+      >
+        <div class="h-8 w-28 animate-pulse rounded bg-boardDot"></div>
+        <div class="h-24 w-48 animate-pulse rounded bg-boardDot lg:h-32"></div>
+        <div class="h-8 w-28 animate-pulse rounded bg-boardDot"></div>
+      </div>
+    }
+    @case ("error") {
+      <div class="py-10 text-center" role="alert">
+        <p class="text-boardInk2">Impossible de charger les derniers matchs.</p>
+        <button
+          type="button"
+          (click)="retry.emit()"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+        >
+          Réessayer
+        </button>
+      </div>
+    }
+    @default {
+      @if (game) {
+        <div
+          class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 py-6 sm:gap-x-8 lg:py-8"
+        >
+          <!-- Team 1, on the left -->
+          <div
+            class="flex min-w-0 flex-col items-center gap-3 sm:flex-row-reverse sm:justify-start sm:text-right"
+          >
+            <img
+              [src]="crestSrc(game.team1)"
+              alt=""
+              class="size-12 shrink-0 object-contain sm:size-16 lg:size-20"
+            />
+            <div class="min-w-0 text-center sm:text-right">
+              <p
+                class="text-lg leading-tight font-bold break-words text-team1 sm:text-2xl lg:text-3xl"
+              >
+                {{ teamLabel(game.team1) }}
+              </p>
+            </div>
+          </div>
+
+          <!-- Score -->
+          <p
+            class="flex items-center font-led text-6xl leading-none font-black sm:text-8xl lg:text-9xl"
+            [attr.aria-label]="
+              'Score : ' + game.team1.score + ' à ' + game.team2.score
+            "
+          >
+            <span
+              [class.text-boardInk]="!isLoser(game, game.team1)"
+              [class.text-boardInk3]="isLoser(game, game.team1)"
+              >{{ game.team1.score }}</span
+            >
+            <span class="px-1 text-boardInk3 sm:px-2" aria-hidden="true"
+              >:</span
+            >
+            <span
+              [class.text-boardInk]="!isLoser(game, game.team2)"
+              [class.text-boardInk3]="isLoser(game, game.team2)"
+              >{{ game.team2.score }}</span
+            >
+          </p>
+
+          <!-- Team 2, on the right -->
+          <div
+            class="flex min-w-0 flex-col items-center gap-3 sm:flex-row sm:justify-start"
+          >
+            <img
+              [src]="crestSrc(game.team2)"
+              alt=""
+              class="size-12 shrink-0 object-contain sm:size-16 lg:size-20"
+            />
+            <div class="min-w-0 text-center sm:text-left">
+              <p
+                class="text-lg leading-tight font-bold break-words text-team2 sm:text-2xl lg:text-3xl"
+              >
+                {{ teamLabel(game.team2) }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-x-6">
+          @if (game.highlights.length > 0) {
+            <a
+              [routerLink]="['/fifa/details', game.id]"
+              class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+            >
+              <fa-icon [icon]="playIcon" aria-hidden="true"></fa-icon>
+              {{ game.highlights.length }}
+              {{ game.highlights.length > 1 ? "temps forts" : "temps fort" }}
+            </a>
+          }
+          <a
+            [routerLink]="['/fifa/details', game.id]"
+            class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+          >
+            Feuille de match
+            <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
+          </a>
+        </div>
+      } @else {
+        <div class="py-10 text-center">
+          <p
+            class="font-led text-6xl font-black text-boardInk3"
+            aria-hidden="true"
+          >
+            –:–
+          </p>
+          <p class="mt-4 text-boardInk2">
+            Aucun match joué pour l'instant. Le premier score s'affichera ici.
+          </p>
+          <a
+            routerLink="/fifa/create"
+            class="mt-5 inline-flex min-h-11 items-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+          >
+            + Déclarer un match
+          </a>
+        </div>
+      }
+    }
+  }
+</section>

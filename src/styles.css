@@ -1,178 +1,99 @@
 @import "tailwindcss";
 @import "tailwindcss-animated";
-@config "../tailwind.config.js";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant light (&:where(:not(.dark, .dark *)));
 
-/**
- * @license
- *
- * Font Family: Chillax
- * Designed by: Manushi Parikh
- * URL: https://www.fontshare.com/fonts/chillax
- * © 2023 Indian Type Foundry
- *
- * Font Styles:
- * Chillax Regular
- *
-*/
-@font-face {
-  font-family: "Chillax-Regular";
-  src:
-    url("../public/assets/fonts/Chillax-Regular.ttf") format("woff2"),
-    url("../public/assets/fonts/Chillax-Regular.woff") format("woff"),
-    url("../public/assets/fonts/Chillax-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-  font-style: normal;
-}
-
 @theme {
-  --default-font-family: "Chillax-Regular", sans-serif;
-  --color-primary: #282b30;
-  --color-primaryDark: #ffffff;
-  --color-bgLight: #0c101d;
-  --color-bgLightDarker: #1a202c;
-  --color-bgDark: #0c101d;
-  --color-bgDarkDarker: #1a202c;
-  --color-secondary: #73c3e9;
-  --color-customRed: #c82d44;
-  --color-customGreen: #1b998b;
-  --color-customYellow: #d4ac0c;
-  --color-frenchBlue: #071d90;
-  --color-frenchRed: #ed2939;
+  --default-font-family: "Archivo", sans-serif;
 
-  --color-mpBg: #0a0d18;
-  --color-mpText: #edf0fa;
-  --color-mpTextSecondary: #b8bfd4;
-  --color-mpTextMuted: #8b93ac;
-  --color-mpGreen: #2de0a5;
-  --color-mpGreenInk: #2de0a5;
-  --color-mpRed: #ff5c74;
-  --color-mpRedInk: #ff5c74;
-  --color-mpBlue: #6b8afb;
-  --color-mpBlueInk: #6b8afb;
-  --color-mpYellow: #f0be4e;
-  --color-mpYellowInk: #f0be4e;
-  --color-mpBronze: #b08a5a;
+  /*
+   * "Tableau d'affichage" (v9 redesign): the stadium LED scoreboard. Dark
+   * board, flat panels, hairlines, team 1 blue on the left, team 2 pink on
+   * the right. Every page uses these tokens and no other colour.
+   */
+  --color-board: #0a0a0b;
+  --color-boardPanel: #111114;
+  --color-boardLine: #232329;
+  --color-boardDot: #202026;
+  --color-boardInk: #f2f2f2;
+  --color-boardInk2: #a1a1aa;
+  --color-boardInk3: #8b8b94;
+  --color-team1: #6a93ff;
+  --color-team2: #ff6b9a;
+  --color-onTeam1: #0a0a0b;
 
-  --color-mpSurfaceFrom: rgba(255, 255, 255, 0.06);
-  --color-mpSurfaceTo: rgba(255, 255, 255, 0.02);
-  --color-mpBorder: rgba(255, 255, 255, 0.09);
-  --color-mpPanelBg: rgba(255, 255, 255, 0.03);
-  --shadow-mpCard: 0 18px 44px rgba(0, 0, 0, 0.35);
-
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-body: "Instrument Sans", sans-serif;
+  --font-led: "Doto", ui-monospace, monospace;
+  --font-ui: "Archivo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 /*
- * Light-mode declination of the dark-first palette above. Overrides only the
- * tokens that need a distinct light value; dark rendering is untouched since
- * these variables are never consulted while `.dark` is present on <html>.
+ * Light-mode declination of the dark-first palette above; dark rendering is
+ * untouched since these variables are never read while `.dark` is on <html>.
  * `:root:not(.dark)` outranks the plain `:root` assignment from `@theme`
  * regardless of source order (two class-level selectors vs one).
  */
 :root:not(.dark) {
-  --color-primary: #232a40;
-  --color-bgLight: #ffffff;
-  --color-bgLightDarker: #eef0f6;
-
-  /*
-   * These legacy accents are only ever used as bare (unprefixed) utilities
-   * for icon/text color, with badge/CTA fills at 10-20% alpha of the same
-   * token in a handful of spots — so, unlike the mp* accents below (which
-   * have a dedicated brief-specified "Ink" text-only darkening), darkening
-   * the token itself is the low-risk option: it fixes every call site at
-   * once and only barely deepens the rare low-alpha badge fill.
-   */
-  --color-secondary: #1b7fae;
-  --color-customGreen: #178579;
-  --color-customYellow: #8f7408;
-  --color-frenchRed: #eb1425;
-
-  --color-mpBg: #eef0f6;
-  --color-mpText: #232a40;
-  --color-mpTextSecondary: #4c5570;
-  --color-mpTextMuted: #6a7390;
-  --color-mpGreenInk: #0ea47a;
-  --color-mpRedInk: #e23b55;
-  --color-mpBlueInk: #4d6ce5;
-  --color-mpYellowInk: #b9860f;
-
-  --color-mpSurfaceFrom: #ffffff;
-  --color-mpSurfaceTo: #f8f9fd;
-  --color-mpBorder: rgba(23, 30, 54, 0.08);
-  --color-mpPanelBg: rgba(23, 30, 54, 0.035);
-  --shadow-mpCard: 0 18px 44px rgba(28, 36, 62, 0.16);
+  --color-board: #f4f4f5;
+  --color-boardPanel: #ffffff;
+  --color-boardLine: #e4e4e7;
+  --color-boardDot: #e2e2e6;
+  --color-boardInk: #0a0a0b;
+  --color-boardInk2: #52525b;
+  --color-boardInk3: #63636c;
+  --color-team1: #2f5bea;
+  --color-team2: #c8245e;
+  --color-onTeam1: #ffffff;
 }
 
 /*
- * common-layout's decorative blurred-orb background (.background .bubble-layer,
- * see common-layout.component.css) is tuned for the dark page — the saturated
- * green/purple blobs bleed through the (intentionally translucent) light
- * cards and read as muddy tie-dye rather than the clean white-card look the
- * light charte calls for, so it's hidden outright rather than just dimmed.
- * Lives here (global styles.css) rather than in the component's scoped
- * stylesheet because Angular's emulated encapsulation would attach a scoping
- * attribute to `:not(.dark)`, silently breaking the ancestor match against
- * <html>.
+ * Form controls draw their own look: no native field chrome (Safari would
+ * otherwise paint grey bevelled selects and date pills), and a select gets
+ * a chevron in boardInk2. Checkboxes and radios are never shown: they are
+ * `peer sr-only` inputs drawn as LEDs by their label.
  */
-:root:not(.dark) .background .bubble-layer {
-  display: none;
+@layer base {
+  input:where(
+    [type="text"],
+    [type="email"],
+    [type="url"],
+    [type="password"],
+    [type="number"],
+    [type="search"],
+    [type="tel"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ),
+  textarea,
+  select {
+    appearance: none;
+  }
+
+  select:not([size], [multiple]) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 10 6'%3e%3cpath stroke='%23a1a1aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 1 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 0.75em 0.75em;
+    print-color-adjust: exact;
+  }
+
+  :root:not(.dark) select:not([size], [multiple]) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 10 6'%3e%3cpath stroke='%2352525b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m1 1 4 4 4-4'/%3e%3c/svg%3e");
+  }
 }
 
+/* clip, not hidden: hidden would make <body> a scroll container and break
+   the layout's sticky header. */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 html {
   overflow-y: scroll;
   scrollbar-gutter: stable;
-}
-
-@layer components {
-  .mp-card {
-    @apply shadow-mpCard border-mpBorder overflow-hidden rounded-[20px] border;
-    background: linear-gradient(
-      180deg,
-      var(--color-mpSurfaceFrom),
-      var(--color-mpSurfaceTo)
-    );
-  }
-
-  .mp-panel {
-    @apply border-mpBorder rounded-[16px] border;
-    background: var(--color-mpPanelBg);
-  }
-
-  .skeleton-base {
-    @apply bg-bgLightDarker dark:bg-bgDarkDarker animate-pulse rounded;
-  }
-
-  .skeleton-soft {
-    @apply bg-bgLight dark:bg-bgDark animate-pulse rounded;
-  }
-
-  .skeleton-pill {
-    @apply bg-bgLight dark:bg-bgDark animate-pulse rounded-full;
-  }
-
-  .skeleton-circle {
-    @apply bg-bgLightDarker dark:bg-bgDarkDarker animate-pulse rounded-full;
-  }
-
-  .skeleton-slate {
-    @apply animate-pulse rounded bg-slate-300/40;
-  }
-
-  .skeleton-slate-soft {
-    @apply animate-pulse rounded bg-slate-300/30;
-  }
-
-  .skeleton-slate-faint {
-    @apply animate-pulse rounded bg-slate-300/20;
-  }
 }

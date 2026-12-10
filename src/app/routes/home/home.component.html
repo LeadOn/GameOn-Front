@@ -1,57 +1,109 @@
-<div class="animate-fade mx-auto w-full max-w-6xl space-y-8 px-4 pt-4 pb-6">
-  <div>
-    <app-home-header
-      [season]="$safeNavigationMigration(homeData?.currentSeason)"
-      [isLoggedIn]="isLoggedIn"
-    ></app-home-header>
-  </div>
+<!-- One board: the modules are split by 1 px rules, never boxed. -->
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
+  <app-home-header
+    class="block pb-5"
+    [isLoggedIn]="isLoggedIn"
+    [season]="homeData?.currentSeason"
+  ></app-home-header>
 
-  @if (
-    homeData?.featuredTournaments != null &&
-    homeData!.featuredTournaments.length > 0
-  ) {
-    <div>
-      <app-home-tournament-banner
-        [tournament]="homeData!.featuredTournaments[0]"
-      ></app-home-tournament-banner>
-    </div>
+  @if (homeState === "error") {
+    <p
+      class="flex flex-wrap items-center gap-x-3 pb-5 text-sm text-boardInk2"
+      role="alert"
+    >
+      La saison en cours et le tournoi à la une n'ont pas pu être chargés.
+      <button
+        type="button"
+        (click)="loadHome()"
+        class="inline-flex min-h-11 cursor-pointer items-center font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-team1"
+      >
+        Réessayer
+      </button>
+    </p>
   }
 
-  <section id="home-jungle-diff">
-    <app-home-jungle-diff-banner></app-home-jungle-diff-banner>
-  </section>
+  <div class="border-y border-boardLine py-5 lg:py-6">
+    <app-home-last-match
+      class="block"
+      [game]="lastGame"
+      [state]="gamesState"
+      (retry)="loadGames()"
+    ></app-home-last-match>
+  </div>
 
-  <section id="home-fifa">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <fa-icon [icon]="soccerIcon" class="text-primary dark:text-primaryDark"></fa-icon>
-        <span class="text-primary dark:text-primaryDark text-lg font-semibold"
-          >FIFA</span
+  @let tournament = homeData?.featuredTournaments?.[0];
+
+  <!-- Middle row: the panels present share the width. -->
+  <div
+    class="flex flex-col divide-y divide-boardLine border-b border-boardLine lg:flex-row lg:divide-x lg:divide-y-0"
+  >
+    <div class="py-6 lg:min-w-0 lg:flex-1 lg:pr-6">
+      @if (isLoggedIn && (player$ | async); as player) {
+        <app-home-to-play
+          class="block h-full"
+          [games]="planned"
+          [state]="player.id > 0 ? plannedState : 'loading'"
+          (retry)="loadPlanned()"
+        ></app-home-to-play>
+      } @else {
+        <section
+          aria-labelledby="accueil-connexion"
+          class="flex h-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
         >
-      </div>
-      <a
-        routerLink="/fifa"
-        class="text-customGreen cursor-pointer text-sm font-semibold"
-        >Tout voir</a
-      >
+          <div>
+            <h2
+              id="accueil-connexion"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+            >
+              Votre saison
+            </h2>
+            <p class="mt-2 max-w-prose text-boardInk2">
+              Connectez-vous pour retrouver vos matchs à jouer, votre bilan de
+              la saison et votre forme.
+            </p>
+          </div>
+          <button
+            type="button"
+            (click)="login()"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 sm:self-auto"
+          >
+            Se connecter
+          </button>
+        </section>
+      }
     </div>
 
-    <app-home-fifa-stats
-      [isLoggedIn]="isLoggedIn"
-      [loading]="loading"
-    ></app-home-fifa-stats>
-
-    <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div class="lg:col-span-2">
-        <app-home-matches-list
-          [isLoggedIn]="isLoggedIn"
-        ></app-home-matches-list>
+    @if (tournament) {
+      <div class="py-6 lg:min-w-0 lg:flex-[1.3] lg:px-6 lg:last:pr-0">
+        <app-home-standings
+          class="block h-full"
+          [tournament]="tournament"
+          [playerId]="(player$ | async)?.id ?? 0"
+        ></app-home-standings>
       </div>
-      <app-home-news-panel
-        [changelog]="$safeNavigationMigration(homeData?.latestChangelog)"
-        [loading]="loading"
-        [error]="error"
-      ></app-home-news-panel>
-    </div>
-  </section>
+    }
+
+    @if (isLoggedIn) {
+      <div class="py-6 lg:min-w-0 lg:flex-1 lg:pl-6">
+        <app-home-season
+          class="block h-full"
+          [stats]="seasonStats"
+          [statsState]="statsState"
+          (retry)="retrySeason()"
+          [form]="form"
+          [formState]="formState"
+          [seasonName]="homeData?.currentSeason?.name"
+        ></app-home-season>
+      </div>
+    }
+  </div>
+
+  <div class="py-6">
+    <app-home-results
+      class="block"
+      [games]="results"
+      [state]="gamesState"
+      (retry)="loadGames()"
+    ></app-home-results>
+  </div>
 </div>
