@@ -210,7 +210,7 @@ src/
 public/
   assets/favicon/       favicons (SVG + PNG), maskable PWA icon, site.webmanifest
   assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
-  assets/img/           fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
+  assets/img/           fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`)
   assets/silent-check-sso.html
   favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
   riot.txt              Riot developer verification file, kept on purpose
@@ -429,7 +429,6 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
   current LTS. The nginx image runs as root and has no `HEALTHCHECK`.
 - **Fonts**: Archivo, JetBrains Mono and Doto come from Google Fonts, a third-party request;
   self-host them along with the Content-Security-Policy work.
-- **Dead weight**: `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`.
 
 # Environment
 
