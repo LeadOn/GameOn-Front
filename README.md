@@ -134,7 +134,7 @@ opened the modernisation found, in order of impact:
 | Area | Finding |
 | --- | --- |
 | Bundle | `AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes). |
-| Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. `SafePipe` trusts the Challonge URL without an allowlist. |
+| Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. |
 | Correctness | Unknown URLs render the home page instead of a 404. |
 | UX | Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts. |
 | Design | No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin. The v9 tokens and the new layout replace them step by step. |
@@ -165,6 +165,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      season's best and worst player with their record, and an honest empty state.
    - ~~Tournaments list `/fifa/tournaments`~~ (done): to come or running, then closed, with logo,
      dates, winner and state.
+   - ~~Tournament page `/fifa/tournaments/:id`~~ (done): winner, rules, sign-up with inline
+     errors and no reload, phase 1 standings, Challonge bracket restricted to `challonge.com`,
+     games grouped by phase.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

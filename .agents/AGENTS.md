@@ -92,12 +92,19 @@ footer, tab bar with a central "declare a match" button on mobile):
   running (drafts included), then the closed ones, newest first, each a ruled row with its logo
   (`/fifa/tournament/{id}/logo`), dates, winner (nickname looked up in `/player`, optional) and
   state; labels and colours of the states live in `shared/utils/tournaments.ts`.
-  Also `/fifa/create` (declare a match,
-  `default-roles-gameon` required) and
-  `/fifa/tournaments/:id` (a tournament: state pill, details, rules, sign-up with a FIFA team,
-  players' table, my games to play, planned and played games, the Challonge bracket embedded in an
-  `<iframe>` for phase 2). Each section of the tournament page remembers its collapsed state in
-  `localStorage` (`gameon-tournament-show-*`).
+  `/fifa/tournaments/:id` (`TournamentsDetailsComponent`, redesigned in v9): it follows the route
+  param and shows the logo, name, dates and state, the winner with their club, the presentation and
+  the points per result, the rules (stored HTML whose legacy colour classes are mapped onto the
+  board's palette), the sign-up (signed-in players, while the tournament is a draft or planned: a
+  club select, "S'inscrire" or "Changer de club", inline errors, the players refreshed in place, no
+  reload), the phase 1 standings (V / N / D, goal difference and points; club name and difference
+  hidden below `sm`; the signed-in player in `team1`), the Challonge bracket of phase 2 (only a
+  `https://challonge.com/` URL is embedded, with an "Ouvrir sur Challonge" link), then my games to
+  play, the games to play and the played games grouped by phase, as `app-game-row` lines. The rules
+  and the bracket fold, their state kept in `localStorage`
+  (`gameon-tournament-show-{rules,bracket}`). States: loading, error with "Réessayer" (page and
+  games apart), "Tournoi introuvable" for a 404 / 400 or a bad id.
+  Also `/fifa/create` (declare a match, `default-roles-gameon` required).
 - `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, redesigned in v9, declared
   in `FifaModule` but routed from the root router, see "Known Gaps"). It follows the route param and
   shows the player (picture or LED initials, "Archivé", tournaments won linking to each tournament),
@@ -135,7 +142,7 @@ src/
     core/
       guards/auth.guard.ts                 canActivateAuthRole (keycloak-angular createAuthGuard)
       keycloak/                            offline-token persistence (localStorage)
-      pipes/safe.pipe.ts                   bypassSecurityTrustResourceUrl (Challonge iframe)
+      pipes/safe.pipe.ts                   trusts an iframe URL only under https://challonge.com/
       store/{actions,reducers}/            player + globalStats slices
     routes/
       home/ (+ components/)                landing page, eager
@@ -146,8 +153,8 @@ src/
     shared/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
       components/                          arrow-btn, changelog-card, common-page-header, game-row,
-                                           feedback-modal, info-message, loading-spinner(-tiny),
-                                           pill, player-card, success-alert, theme-toggle
+                                           feedback-modal, loading-spinner(-tiny), success-alert,
+                                           theme-toggle
       services/common/                     changelog, common (home + global stats), highlight,
                                            platform, player, theme
       services/fifa/                       fifateam, game, season, tournament
@@ -159,7 +166,7 @@ public/
   assets/favicon/       favicons (SVG + PNG), maskable PWA icon, site.webmanifest
   assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
   assets/fonts/         Chillax (self-hosted)
-  assets/img/           old logo (gameon-logo.webp, admin / player card only),
+  assets/img/           old logo (gameon-logo.webp, admin layout only),
                         fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
   assets/silent-check-sso.html
   favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
@@ -258,8 +265,8 @@ There is no design system yet. What exists is the accumulation of several passes
 
 The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
-(`/player/:id`), the global stats (`/fifa/global-stats`) and the tournaments list
-(`/fifa/tournaments`) are done, the other pages are not. A list of games uses the
+(`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
+(`/fifa/tournaments`) and the tournament page (`/fifa/tournaments/:id`) are done, the other pages are not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
@@ -320,8 +327,8 @@ The logo already follows it:
   redesign; the data shown in them is fictional, and the three-letter player codes (LDO, ZEK…)
   would need a new player field the API does not have yet.
 - The public layout shows `gameon-logo-compact-{dark,light}.svg` (one per theme, toggled with
-  `dark:block` / `dark:hidden`). The admin layout and the player card still show
-  the old `gameon-logo.webp`.
+  `dark:block` / `dark:hidden`). The admin layout still shows the old
+  `gameon-logo.webp`.
 
 ## Code Quality Constraints
 
@@ -370,8 +377,6 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
-- **`SafePipe` trusts the tournament's `phase2ChallongeUrl` as-is** for an `<iframe>`; restrict it to
-  `https://challonge.com/`.
 - **Error handling is `alert()`** (35 calls) and `confirm()` (7), with 66 `console.*` calls, on the
   pages not yet redesigned.
 - **No real 404**: `**` renders the home page.
@@ -384,7 +389,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`,
   `paypal.svg`.
 - **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
-- **Old logo in places**: the admin layout and the player card still show `gameon-logo.webp`.
+- **Old logo in places**: the admin layout still shows `gameon-logo.webp`.
 
 ## Environment
 

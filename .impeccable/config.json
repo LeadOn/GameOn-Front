@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-10T09:28:52.577Z",
         "reason": "Claude: the tournament logo img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/tournaments/details/tournaments-details.component.html"
+        ],
+        "createdAt": "2026-12-10T09:31:48.701Z",
+        "reason": "Claude: the logo, crest and avatar imgs get their src through Angular's [src] binding, not a missing src"
       }
     ]
   }
