@@ -1,3 +1,4 @@
+<!-- One board: the parts are split by 1 px rules, never boxed. -->
 <div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-10">
   @if (player$ | async; as player) {
     @if (player.id === 0) {
@@ -5,20 +6,16 @@
       <div aria-busy="true" aria-label="Chargement du profil">
         <div class="flex items-center gap-5">
           <div
-            class="bg-boardDot size-20 animate-pulse rounded-md lg:size-24"
+            class="bg-boardDot size-20 animate-pulse rounded lg:size-24"
           ></div>
           <div class="space-y-3">
             <div class="bg-boardDot h-7 w-40 animate-pulse rounded"></div>
             <div class="bg-boardDot h-4 w-56 animate-pulse rounded"></div>
           </div>
         </div>
-        <div class="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div
-            class="bg-boardPanel border-boardLine h-96 rounded-md border"
-          ></div>
-          <div
-            class="bg-boardPanel border-boardLine h-48 rounded-md border"
-          ></div>
+        <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div class="bg-boardDot h-96 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
         </div>
       </div>
     } @else {
@@ -28,7 +25,7 @@
       >
         <div class="flex min-w-0 items-center gap-5">
           <div
-            class="border-boardLine bg-boardPanel grid size-20 shrink-0 place-items-center overflow-hidden rounded-md border lg:size-24"
+            class="bg-boardDot grid size-20 shrink-0 place-items-center overflow-hidden rounded lg:size-24"
           >
             @if (picturePreview) {
               <img
@@ -67,7 +64,7 @@
 
         <a
           [routerLink]="['/player', player.id]"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 items-center gap-3 rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           Mes statistiques
           <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
@@ -75,16 +72,16 @@
       </header>
 
       <div
-        class="mt-8 grid items-start gap-4 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6"
+        class="border-boardLine divide-boardLine mt-6 grid items-start divide-y border-y lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:divide-x lg:divide-y-0"
       >
         <!-- Identity: nickname, full name, picture -->
         <section
           aria-labelledby="profil-identite"
-          class="bg-boardPanel border-boardLine rounded-md border"
+          class="py-6 lg:min-w-0 lg:pr-6"
         >
           <h2
             id="profil-identite"
-            class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+            class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
           >
             Identité
           </h2>
@@ -92,7 +89,7 @@
           <form
             [formGroup]="form"
             (ngSubmit)="save(pictureInput)"
-            class="space-y-6 p-5"
+            class="space-y-6 pt-5"
             novalidate
           >
             <div class="grid gap-6 sm:grid-cols-2">
@@ -242,19 +239,16 @@
           </form>
         </section>
 
-        <div class="grid gap-4 lg:gap-6">
+        <div class="divide-boardLine divide-y lg:pl-6">
           <!-- Theme -->
-          <section
-            aria-labelledby="profil-apparence"
-            class="bg-boardPanel border-boardLine rounded-md border"
-          >
+          <section aria-labelledby="profil-apparence" class="py-6">
             <h2
               id="profil-apparence"
-              class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
             >
               Apparence
             </h2>
-            <div class="p-5">
+            <div class="pt-5">
               <div
                 role="radiogroup"
                 aria-labelledby="profil-apparence"
@@ -283,13 +277,10 @@
 
           <!-- Admin shortcuts -->
           @if (isAdmin) {
-            <section
-              aria-labelledby="profil-admin"
-              class="bg-boardPanel border-boardLine rounded-md border"
-            >
+            <section aria-labelledby="profil-admin" class="py-6">
               <h2
                 id="profil-admin"
-                class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+                class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
               >
                 Administration
               </h2>
@@ -297,7 +288,7 @@
                 <li>
                   <a
                     routerLink="/admin"
-                    class="text-boardInk hover:bg-board focus-visible:outline-team1 flex min-h-14 items-center gap-3 px-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+                    class="text-boardInk hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex min-h-14 items-center gap-3 px-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
                   >
                     <fa-icon
                       [icon]="adminIcon"
@@ -316,7 +307,7 @@
                   <button
                     type="button"
                     (click)="copyToken()"
-                    class="text-boardInk hover:bg-board focus-visible:outline-team1 flex min-h-14 w-full cursor-pointer items-center gap-3 px-5 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+                    class="text-boardInk hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 px-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
                   >
                     <fa-icon
                       [icon]="keyIcon"
@@ -338,17 +329,14 @@
           }
 
           <!-- Session -->
-          <section
-            aria-labelledby="profil-session"
-            class="bg-boardPanel border-boardLine rounded-md border"
-          >
+          <section aria-labelledby="profil-session" class="py-6">
             <h2
               id="profil-session"
-              class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
             >
               Session
             </h2>
-            <div class="p-5">
+            <div class="pt-5">
               <p class="text-boardInk2 text-sm">
                 Vous restez connecté sur cet appareil, même après avoir fermé
                 l'onglet.
