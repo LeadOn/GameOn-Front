@@ -1,144 +1,126 @@
-<section class="px-4 pt-4">
-  @if (loading == true) {
-    <app-loading-spinner></app-loading-spinner>
+<header class="pb-6">
+  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    Tableau de bord
+  </h1>
+  <p class="text-boardInk2 mt-2">
+    @if (stats?.currentUser?.nickname; as nickname) {
+      Salut {{ nickname }}, voici ce que contient GameOn!.
+    } @else {
+      Ce que contient GameOn!.
+    }
+  </p>
+</header>
+
+<!-- Counters: each one opens its section. -->
+<section aria-label="Compteurs" class="border-boardLine border-y">
+  @switch (statsState) {
+    @case ("loading") {
+      <ul
+        class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6"
+        aria-busy="true"
+      >
+        @for (item of skeletonCounters; track item) {
+          <li class="space-y-3 py-5 pr-4">
+            <div class="bg-boardDot h-10 w-16 animate-pulse rounded"></div>
+            <div class="bg-boardDot h-3 w-20 animate-pulse rounded"></div>
+          </li>
+        }
+      </ul>
+    }
+    @case ("error") {
+      <div class="py-6" role="alert">
+        <p class="text-boardInk2 text-sm">
+          Impossible de charger les compteurs.
+        </p>
+        <button
+          type="button"
+          (click)="loadStats()"
+          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          Réessayer
+        </button>
+      </div>
+    }
+    @default {
+      <ul class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
+        @for (counter of counters; track counter.route) {
+          <li>
+            <a
+              [routerLink]="counter.route"
+              class="hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex flex-col gap-1 rounded px-2 py-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+            >
+              <span class="font-led text-boardInk text-4xl font-black">{{
+                counter.value
+              }}</span>
+              <span
+                class="text-boardInk2 font-mono text-xs uppercase tracking-wider"
+                >{{ counter.label }}</span
+              >
+            </a>
+          </li>
+        }
+      </ul>
+    }
   }
 </section>
 
-@if (loading == false && stats.currentUser.id != 0) {
-  <section id="admin-home-general" class="px-4">
-    <div class="mb-4">
-      <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-        Vue d'ensemble
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Bon retour, {{ stats.currentUser.nickname }} — voici l'activité de la
-        plateforme.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      <div
-        routerLink="/admin/general/platforms"
-        class="bg-bgLight dark:bg-bgDark flex cursor-pointer items-center gap-4 rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-      >
-        <span
-          class="bg-secondary/15 flex h-12 w-12 min-w-12 items-center justify-center rounded-xl"
+<!-- Last games, each opening its editor. -->
+<section aria-labelledby="admin-derniers-matchs" class="pt-8">
+  <div
+    class="border-boardLine flex items-center justify-between gap-4 border-b"
+  >
+    <h2
+      id="admin-derniers-matchs"
+      class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+    >
+      Derniers matchs
+    </h2>
+    <a
+      routerLink="/admin/fifa/games"
+      class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+      >Tous les matchs</a
+    >
+  </div>
+  @switch (gamesState) {
+    @case ("loading") {
+      <ul class="divide-boardLine divide-y" aria-busy="true">
+        @for (row of skeletonRows; track row) {
+          <li class="flex items-center justify-center gap-4 py-4">
+            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+            <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
+            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+          </li>
+        }
+      </ul>
+    }
+    @case ("error") {
+      <div class="py-6" role="alert">
+        <p class="text-boardInk2 text-sm">Impossible de charger les matchs.</p>
+        <button
+          type="button"
+          (click)="loadGames()"
+          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
         >
-          <fa-icon
-            [icon]="platformIcon"
-            class="text-secondary text-xl"
-          ></fa-icon>
-        </span>
-        <div class="flex flex-col">
-          <span class="text-primary dark:text-primaryDark text-2xl font-bold">{{
-            stats.platforms
-          }}</span>
-          <span class="text-sm text-gray-500 dark:text-gray-400"
-            >Plateformes</span
-          >
-        </div>
+          Réessayer
+        </button>
       </div>
-
-      <div
-        routerLink="/admin/general/players"
-        class="bg-bgLight dark:bg-bgDark flex cursor-pointer items-center gap-4 rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-      >
-        <span
-          class="bg-frenchBlue/10 flex h-12 w-12 min-w-12 items-center justify-center rounded-xl"
-        >
-          <fa-icon
-            [icon]="playerIcon"
-            class="text-frenchBlue text-xl"
-          ></fa-icon>
-        </span>
-        <div class="flex flex-col">
-          <span class="text-primary dark:text-primaryDark text-2xl font-bold">{{
-            stats.players
-          }}</span>
-          <span class="text-sm text-gray-500 dark:text-gray-400">Joueurs</span>
-        </div>
-      </div>
-
-      <div
-        routerLink="/admin/general/seasons"
-        class="bg-bgLight dark:bg-bgDark flex cursor-pointer items-center gap-4 rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-      >
-        <span
-          class="bg-customGreen/15 flex h-12 w-12 min-w-12 items-center justify-center rounded-xl"
-        >
-          <fa-icon
-            [icon]="seasonIcon"
-            class="text-customGreen text-xl"
-          ></fa-icon>
-        </span>
-        <div class="flex flex-col">
-          <span class="text-primary dark:text-primaryDark text-2xl font-bold">{{
-            stats.seasons
-          }}</span>
-          <span class="text-sm text-gray-500 dark:text-gray-400">Saisons</span>
-        </div>
-      </div>
-
-      <div
-        routerLink="/admin/fifa/games"
-        class="bg-bgLight dark:bg-bgDark flex cursor-pointer items-center gap-4 rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-      >
-        <span
-          class="bg-frenchRed/10 flex h-12 w-12 min-w-12 items-center justify-center rounded-xl"
-        >
-          <fa-icon [icon]="soccerIcon" class="text-frenchRed text-xl"></fa-icon>
-        </span>
-        <div class="flex flex-col">
-          <span class="text-primary dark:text-primaryDark text-2xl font-bold">{{
-            stats.fifaGames
-          }}</span>
-          <span class="text-sm text-gray-500 dark:text-gray-400"
-            >Matchs FIFA</span
-          >
-        </div>
-      </div>
-
-      <div
-        routerLink="/admin/fifa/tournaments"
-        class="bg-bgLight dark:bg-bgDark flex cursor-pointer items-center gap-4 rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-      >
-        <span
-          class="bg-customYellow/15 flex h-12 w-12 min-w-12 items-center justify-center rounded-xl"
-        >
-          <fa-icon
-            [icon]="tournamentIcon"
-            class="text-customYellow text-xl"
-          ></fa-icon>
-        </span>
-        <div class="flex flex-col">
-          <span class="text-primary dark:text-primaryDark text-2xl font-bold">{{
-            stats.tournaments
-          }}</span>
-          <span class="text-sm text-gray-500 dark:text-gray-400">Tournois</span>
-        </div>
-      </div>
-
-      <div
-        routerLink="/admin/fifa/highlights"
-        class="bg-bgLight dark:bg-bgDark flex cursor-pointer items-center gap-4 rounded-2xl p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
-      >
-        <span
-          class="bg-customRed/15 flex h-12 w-12 min-w-12 items-center justify-center rounded-xl"
-        >
-          <fa-icon
-            [icon]="hightlightIcon"
-            class="text-customRed text-xl"
-          ></fa-icon>
-        </span>
-        <div class="flex flex-col">
-          <span class="text-primary dark:text-primaryDark text-2xl font-bold">{{
-            stats.highlights
-          }}</span>
-          <span class="text-sm text-gray-500 dark:text-gray-400"
-            >Highlights</span
-          >
-        </div>
-      </div>
-    </div>
-  </section>
-}
+    }
+    @default {
+      @if (games.length === 0) {
+        <p class="text-boardInk2 py-6 text-sm">Aucun match pour l'instant.</p>
+      } @else {
+        <ul class="divide-boardLine divide-y">
+          @for (game of games; track game.id) {
+            <li>
+              <app-game-row
+                [game]="game"
+                [link]="['/admin/fifa/games/edit', game.id]"
+                action="Modifier"
+              ></app-game-row>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</section>

@@ -10,7 +10,7 @@ import {
 } from '../../utils/fifa-games';
 
 /**
- * One game on a scoreboard line, linking to its match sheet. Lives in a
+ * One game on a scoreboard line, linking to its match sheet (or `link`). Lives in a
  * `<ul class="divide-y">`: the host is the `<li>`'s content.
  */
 @Component({
@@ -24,6 +24,14 @@ export class GameRowComponent {
   @Input({ required: true }) game!: FifaGamePlayed;
   /** `day` shows the date (a mixed list), `time` the hour (a list grouped by day). */
   @Input() when: 'day' | 'time' = 'day';
+  /** Where the row leads; the match sheet unless told otherwise (the admin edits). */
+  @Input() link?: (string | number)[];
+  /** Read before the label, e.g. "Modifier" when the row opens an editor. */
+  @Input() action?: string;
+
+  route(): (string | number)[] {
+    return this.link ?? ['/fifa/details', this.game.id];
+  }
 
   readonly teamLabel = teamLabel;
   readonly crestSrc = crestSrc;
@@ -42,6 +50,7 @@ export class GameRowComponent {
       ? g.team1.score + ' à ' + g.team2.score
       : 'contre, à jouer,';
     return (
+      (this.action ? this.action + ' : ' : '') +
       teamLabel(g.team1) +
       ' ' +
       score +

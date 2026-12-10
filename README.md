@@ -171,6 +171,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      being bound to the first and the hidden required date.
    - ~~Release notes removed~~ (done): the changelog page, the home's "Nouveautés" panel and the
      admin editor are gone, the release notes being decommissioned.
+   - ~~Admin shell and dashboard~~ (done): the admin area moves onto the board (LED logo, ruled
+     side navigation), its dashboard shows the counts in LED digits and the last games to edit.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

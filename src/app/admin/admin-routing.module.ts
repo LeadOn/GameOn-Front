@@ -5,7 +5,6 @@ import { AdminLayoutComponent } from './admin-layout.component';
 import { AdminFifaGamesComponent } from './fifa/games/admin-fifa-games.component';
 import { AdminFifaGameEditComponent } from './fifa/games/edit/admin-fifa-game-edit.component';
 import { canActivateAuthRole } from '../core/guards/auth.guard';
-import { AdminFifaHomeComponent } from './fifa/admin-fifa-home.component';
 import { AdminHighlightsComponent } from './fifa/highlights/admin-highlights.component';
 import { AdminTournamentsComponent } from './fifa/tournaments/admin-tournaments.component';
 import { AdminCreateTournamentComponent } from './fifa/tournaments/create/admin-create-tournament.component';
@@ -29,7 +28,8 @@ const routes: Routes = [
       },
       {
         path: 'fifa',
-        component: AdminFifaHomeComponent,
+        redirectTo: 'fifa/games',
+        pathMatch: 'full',
       },
       {
         path: 'fifa/games',

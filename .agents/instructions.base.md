@@ -116,9 +116,17 @@ footer, tab bar with a central "declare a match" button on mobile):
   current access token) and sign-out (clears the stored offline tokens first).
 - `**` — any unknown path renders the home page inside the layout (no real 404).
 
-Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gameon_admin`):
+Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gameon_admin`). The
+shell is redesigned in v9 on the same board as the public site: a sticky header (compact LED logo,
+"Admin" in `team2`, "Voir le site", theme toggle, the admin's username, "Déconnexion", which clears
+the stored offline tokens first), a ruled side navigation in mono capitals grouped "Pilotage",
+"FIFA", "Général" (a scrolling row of links below `lg`), and the page in `<main id="contenu">`
+(`px-4 py-6 lg:px-8 lg:py-8`; admin pages add no wrapper of their own).
 
-- dashboard (counts of platforms, players, seasons, FIFA games, tournaments, highlights),
+- dashboard (`AdminHomeComponent`, redesigned in v9): the counts of games, tournaments,
+  highlights, players, seasons and platforms in LED digits, each opening its section, and the last
+  10 games as `app-game-row` lines opening their editor (`[link]` and `action` inputs).
+  `/admin/fifa` redirects to `fifa/games` (the former FIFA hub is merged into the dashboard),
 - `fifa/games` (search, edit a game's teams, scores and players), `fifa/highlights`,
   `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
 - `general/seasons`, `general/platforms`, `general/players` (rename, set the Keycloak id, archive).
@@ -159,8 +167,7 @@ public/
   assets/favicon/       favicons (SVG + PNG), maskable PWA icon, site.webmanifest
   assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
   assets/fonts/         Chillax (self-hosted)
-  assets/img/           old logo (gameon-logo.webp, admin layout only),
-                        fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
+  assets/img/           fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
   assets/silent-check-sso.html
   favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
   riot.txt              Riot developer verification file, kept on purpose
@@ -261,7 +268,7 @@ The redesign is applied **step by step**: the public layout, the home, the match
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
 (`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
 (`/fifa/tournaments`), the tournament page (`/fifa/tournaments/:id`) and the match declaration
-(`/fifa/create`) are done: every public page is redesigned, the admin area is not. A list of games uses the
+(`/fifa/create`) are done: every public page is redesigned; in the admin area, the shell and the dashboard are. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
@@ -322,8 +329,7 @@ The logo already follows it:
   redesign; the data shown in them is fictional, and the three-letter player codes (LDO, ZEK…)
   would need a new player field the API does not have yet.
 - The public layout shows `gameon-logo-compact-{dark,light}.svg` (one per theme, toggled with
-  `dark:block` / `dark:hidden`). The admin layout still shows the old
-  `gameon-logo.webp`.
+  `dark:block` / `dark:hidden`), and so does the admin layout. The old `gameon-logo.webp` is gone.
 
 # Code Quality Constraints
 
@@ -384,7 +390,6 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`,
   `paypal.svg`.
 - **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
-- **Old logo in places**: the admin layout still shows `gameon-logo.webp`.
 
 # Environment
 
