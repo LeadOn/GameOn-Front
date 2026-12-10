@@ -135,7 +135,7 @@ opened the modernisation found, in order of impact:
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. |
 | Correctness | Unknown URLs render the home page instead of a 404. |
 | UX | ~~Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts.~~ Fixed in v9: every page reports errors inline and confirms on the page; none of `alert()`, `confirm()` or a modal is left. |
-| Design | No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin. The v9 tokens and the new layout replace them step by step. |
+| Design | ~~No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin.~~ Mostly fixed in v9: every page uses the v9 tokens only, the legacy tokens, classes and the Chillax, Space Grotesk and Instrument Sans fonts are gone. The unused Flowbite plugin remains. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
 | Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
 
@@ -184,7 +184,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      nothing used anymore (spinners, modal, alerts, old page header, arrow button) are gone.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
-   - Next: remove the dead legacy and `mp*` styles from `styles.css`, then a real 404.
+   - ~~Style clean-up~~ (done): `styles.css` keeps only the v9 tokens; the legacy and `mp*`
+     tokens, the old card and skeleton classes and three unused font families are gone.
+   - Next: drop the unused Flowbite plugin, then a real 404.
 
 ## ⚙️ Configuration
 

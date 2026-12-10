@@ -182,7 +182,7 @@ the stored offline tokens first), a ruled side navigation in mono capitals group
 ```
 src/
   index.html            theme bootstrap script, Google Fonts, favicons, PWA manifest
-  styles.css            Tailwind entry, @theme tokens, light overrides, .mp-card / .skeleton-*
+  styles.css            Tailwind entry, @theme v9 tokens and their light overrides, nothing else
   environments/         environment.ts (dev) / environment.prod.ts (swapped by fileReplacements)
   app/
     app.module.ts       root module: Keycloak, bearer interceptor, NgRx, locale, service worker
@@ -210,7 +210,6 @@ src/
 public/
   assets/favicon/       favicons (SVG + PNG), maskable PWA icon, site.webmanifest
   assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
-  assets/fonts/         Chillax (self-hosted)
   assets/img/           fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
   assets/silent-check-sso.html
   favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
@@ -291,17 +290,16 @@ wrong field name silently reads `undefined`. When the API changes, check the pay
 
 There is no design system yet. What exists is the accumulation of several passes:
 
-- `src/styles.css` still declares, beside the v9 tokens, legacy names (`primary`, `primaryDark`,
-  `bgLight`, `bgDark`, `secondary`, `customRed`, …, `frenchRed`), an `mp*` family and the
-  `.mp-card` / `.mp-panel` classes. **No template uses them anymore** (the tournament page only maps
-  legacy class names found in stored rules HTML onto the board palette): they are dead weight to
-  remove with the stylesheet clean-up. Never use them in new code.
+- `src/styles.css` declares only the v9 tokens below and their light values: the legacy colour
+  names (`bgDark`, `customRed`…), the `mp*` family, `.mp-card` / `.mp-panel` and the `.skeleton-*`
+  classes were removed in v9. Tournament rules stored as HTML may still carry `text-customGreen`,
+  `text-customRed` or `text-customYellow`; the tournament page maps those class names onto the
+  board palette with arbitrary variants, so no token is needed for them.
 - **Dark is the default theme.** `index.html` reads `gameon-theme` from `localStorage` before first
   paint; `ThemeService` toggles the `.dark` class on `<html>`. Custom variants `dark:` and `light:`
   both exist (`@custom-variant` in `styles.css`).
-- Fonts: Chillax (self-hosted, set as the default family), plus Space Grotesk and Instrument Sans
-  from Google Fonts (`--font-heading`, `--font-body`). The v9 tokens add Archivo (`font-ui`),
-  JetBrains Mono (`font-mono`) and Doto (`font-led`, the dot-matrix face for scores).
+- Fonts: three Google Fonts families, Archivo (the default family, also `font-ui`), JetBrains Mono
+  (`font-mono`) and Doto (`font-led`, the dot-matrix face for scores). Do not add another family.
 - Page content is wrapped in `mx-auto w-full max-w-6xl px-4`. The layout itself has no horizontal
   padding around `<router-outlet>`; its own bars use `max-w-[1360px] px-4 lg:px-8`.
 - `html` and `body` use `overflow-x: clip`, never `hidden`: `hidden` turns `<body>` into a scroll
@@ -421,15 +419,12 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
-- **Dead styles**: the legacy and `mp*` tokens, `.mp-card` / `.mp-panel` and their light overrides
-  in `styles.css` are no longer used by any template.
 - **No real 404**: `**` renders the home page.
 - **No tests**, so `npm test` exits with an error.
 - **Node 23.6.1** in `.nvmrc` and an unpinned `node:alpine` in the Dockerfile; move both to the
   current LTS. The nginx image runs as root and has no `HEALTHCHECK`.
-- **Fonts**: `Chillax` is declared with the `.ttf` file under `format("woff2")` while a real
-  `Chillax-Regular.woff2` sits next to it; three families load for one UI; Google Fonts is a
-  third-party request.
+- **Fonts**: Archivo, JetBrains Mono and Doto come from Google Fonts, a third-party request;
+  self-host them along with the Content-Security-Policy work.
 - **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`,
   `paypal.svg`.
 - **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
