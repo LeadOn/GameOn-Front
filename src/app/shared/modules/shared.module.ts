@@ -10,7 +10,6 @@ import { CommonPageHeaderComponent } from '../components/common-page-header/comm
 import { LoadingSpinnerTinyComponent } from '../components/loading-spinner-tiny/loading-spinner-tiny.component';
 import { FeedbackModalComponent } from '../components/feedback-modal/feedback-modal.component';
 import { SafePipe } from '../../core/pipes/safe.pipe';
-import { FifaGameHistoryCardComponent } from '../../routes/fifa/components/fifa-game-history-card/fifa-game-history-card.component';
 import { ThemeToggleComponent } from '../components/theme-toggle/theme-toggle.component';
 import { GameRowComponent } from '../components/game-row/game-row.component';
 
@@ -20,7 +19,6 @@ import { GameRowComponent } from '../components/game-row/game-row.component';
     SafePipe,
 
     /* FIFA related components */
-    FifaGameHistoryCardComponent,
     GameRowComponent,
 
     /* Components */
@@ -51,7 +49,6 @@ import { GameRowComponent } from '../components/game-row/game-row.component';
     SafePipe,
 
     /* FIFA related components */
-    FifaGameHistoryCardComponent,
     GameRowComponent,
 
     /* Other components */

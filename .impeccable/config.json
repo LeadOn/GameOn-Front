@@ -74,6 +74,15 @@
         ],
         "createdAt": "2026-12-10T09:53:40.980Z",
         "reason": "Claude: the profile picture img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/fifa/games/edit/admin-fifa-game-edit.component.html"
+        ],
+        "createdAt": "2026-12-10T09:57:44.691Z",
+        "reason": "Claude: the club crest img gets its src through Angular's [src] binding, not a missing src"
       }
     ]
   }

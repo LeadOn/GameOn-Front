@@ -141,8 +141,16 @@ the stored offline tokens first), a ruled side navigation in mono capitals group
   highlights, players, seasons and platforms in LED digits, each opening its section, and the last
   10 games as `app-game-row` lines opening their editor (`[link]` and `action` inputs).
   `/admin/fifa` redirects to `fifa/games` (the former FIFA hub is merged into the dashboard),
-- `fifa/games` (search, edit a game's teams, scores and players), `fifa/highlights`,
-  `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
+- `fifa/games` (redesigned in v9): platform and date filters (the day after the end date is sent,
+  as on `/fifa`), the 50 most recent matches as `app-game-row` lines opening
+  `fifa/games/edit/:id`: LED score inputs, each side's club typed against a `<datalist>` (an
+  emptied club keeps the current one: the API cannot remove it, `null` is sent), platform,
+  tournament and phase, a "Joué" LED switch (flipping it makes the API date the game now, the page
+  says so), saved with `PATCH /fifa/fifagame` without leaving the page; delete with an inline
+  confirmation (it also deletes the game's highlights), then back to the list,
+- `fifa/highlights` (redesigned in v9): read only, newest first, each with its match and its
+  link (only `http(s)` links are rendered),
+- `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
 - `general/players` (redesigned in v9): active then archived players, a search on nickname, full
   name or id, a row per player (LED initials or picture, "Sans compte" when no Keycloak id) opening
   `general/players/edit/:id`: nickname, full name, Keycloak id and an "Archivé" LED switch, saved
@@ -174,7 +182,7 @@ src/
       store/{actions,reducers}/            player + globalStats slices
     routes/
       home/ (+ components/)                landing page, eager
-      fifa/ (+ components/, create/, details/, global-stats/, player/, tournaments/)   lazy
+      fifa/ (create/, details/, global-stats/, player/, tournaments/)   lazy
       profile/                             /player/me
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
     shared/
@@ -294,7 +302,7 @@ The redesign is applied **step by step**: the public layout, the home, the match
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
 (`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
 (`/fifa/tournaments`), the tournament page (`/fifa/tournaments/:id`) and the match declaration
-(`/fifa/create`) are done: every public page is redesigned; in the admin area, the shell, the dashboard, players, seasons and platforms are. A list of games uses the
+(`/fifa/create`) are done: every public page is redesigned; in the admin area, everything but the tournaments is. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`

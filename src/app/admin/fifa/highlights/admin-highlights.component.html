@@ -1,60 +1,91 @@
-<section id="admin-highlights" class="px-4 pt-4">
-  <div class="mb-4">
-    <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-      Temps forts
-    </h1>
-    <p class="text-sm text-gray-500 dark:text-gray-400">
-      Liens vers les meilleurs moments capturés en jeu.
-    </p>
-  </div>
+<header class="pb-6">
+  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    Highlights
+  </h1>
+  <p class="text-boardInk2 mt-2 max-w-prose">
+    Les temps forts ajoutés par les joueurs sur les feuilles de match. Ils
+    partent avec leur match quand on le supprime.
+  </p>
+</header>
 
-  <div class="bg-bgLight dark:bg-bgDark rounded-2xl p-4 shadow-sm">
-    @if (loading == true) {
-      <app-loading-spinner></app-loading-spinner>
-    }
-
-    @if (loading == false && highlights.length == 0) {
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Aucun temps fort trouvé.
+@switch (state) {
+  @case ("loading") {
+    <ul
+      class="border-boardLine divide-boardLine divide-y border-t"
+      aria-busy="true"
+      aria-label="Chargement des highlights"
+    >
+      @for (row of skeletonRows; track row) {
+        <li class="space-y-2 py-4">
+          <div class="bg-boardDot h-4 w-48 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-3 w-72 animate-pulse rounded"></div>
+        </li>
+      }
+    </ul>
+  }
+  @case ("error") {
+    <div class="border-boardLine border-t py-6" role="alert">
+      <p class="text-boardInk2 text-sm">
+        Impossible de charger les highlights.
       </p>
-    }
-
-    @if (loading == false && highlights.length > 0) {
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead>
-            <tr
-              class="border-bgLightDarker dark:border-bgDarkDarker border-b text-xs font-semibold tracking-wider text-gray-400 uppercase dark:text-gray-500"
+      <button
+        type="button"
+        (click)="load()"
+        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Réessayer
+      </button>
+    </div>
+  }
+  @default {
+    <h2
+      class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+    >
+      Tous les highlights
+      <span class="text-boardInk2">· {{ highlights.length }}</span>
+    </h2>
+    @if (highlights.length === 0) {
+      <p class="text-boardInk2 py-6 text-sm">Aucun highlight pour l'instant.</p>
+    } @else {
+      <ul class="divide-boardLine divide-y">
+        @for (highlight of highlights; track highlight.id) {
+          @let url = safeUrl(highlight.externalUrl);
+          <li
+            class="flex flex-col gap-x-6 gap-y-2 py-4 sm:flex-row sm:items-start sm:justify-between"
+          >
+            <div class="min-w-0">
+              <p class="text-boardInk font-semibold">{{ highlight.name }}</p>
+              @if (highlight.description) {
+                <p class="text-boardInk2 mt-1 text-sm">
+                  {{ highlight.description }}
+                </p>
+              }
+            </div>
+            <div
+              class="flex shrink-0 flex-wrap items-center gap-x-4 font-mono text-xs uppercase tracking-wider"
+            >
+              <a
+                [routerLink]="['/fifa/details', highlight.fifaGameId]"
+                class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 items-center underline underline-offset-4 transition-colors focus-visible:outline-2"
+                >Match n° {{ highlight.fifaGameId }}</a
               >
-              <th scope="col" class="px-3 py-2">Titre</th>
-              <th scope="col" class="px-3 py-2">Lien externe</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (highlight of highlights; track highlight.id) {
-              <tr
-                class="border-bgLightDarker dark:border-bgDarkDarker hover:bg-bgLightDarker dark:hover:bg-bgDarkDarker border-b last:border-0"
+              @if (url) {
+                <a
+                  [href]="url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center gap-2 normal-case tracking-normal underline underline-offset-4 transition-colors focus-visible:outline-2"
+                  >{{ host(url) }}
+                  <fa-icon [icon]="externalIcon" aria-hidden="true"></fa-icon>
+                  <span class="sr-only">(nouvel onglet)</span></a
                 >
-                <td
-                  class="text-primary dark:text-primaryDark px-3 py-3 font-medium"
-                  >
-                  {{ highlight.name }}
-                </td>
-                <td class="px-3 py-3">
-                  @if (highlight.externalUrl) {
-                    <a
-                      href="{{ highlight.externalUrl }}"
-                      target="_blank"
-                      class="text-secondary hover:underline"
-                      >Voir le lien</a
-                      >
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+              } @else if (highlight.externalUrl) {
+                <span class="text-team2">Lien non http(s) ignoré</span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
     }
-  </div>
-</section>
+  }
+}
