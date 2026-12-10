@@ -134,7 +134,7 @@ opened the modernisation found, in order of impact:
 | Bundle | ~~`AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes).~~ Fixed in v9: the admin area is lazy again (initial 819 kB raw / 193 kB transferred, admin chunk 123 kB). |
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. |
 | Correctness | Unknown URLs render the home page instead of a 404. |
-| UX | Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts. |
+| UX | ~~Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts.~~ Fixed in v9: every page reports errors inline and confirms on the page; none of `alert()`, `confirm()` or a modal is left. |
 | Design | No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin. The v9 tokens and the new layout replace them step by step. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
 | Ops | `.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`, the nginx image has no health check. |
@@ -180,8 +180,11 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
    - ~~Admin tournaments~~ (done): list, short creation form, one page per tournament with its
      settings, logo, players and phase 1 actions, inline confirmations; saving no longer erases
      the logo.
+   - ~~Admin clean-up~~ (done): the admin area loads lazily again, and the six shared components
+     nothing used anymore (spinners, modal, alerts, old page header, arrow button) are gone.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
+   - Next: remove the dead legacy and `mp*` styles from `styles.css`, then a real 404.
 
 ## ⚙️ Configuration
 

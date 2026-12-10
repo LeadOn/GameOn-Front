@@ -41,7 +41,7 @@ Valorant code here: link out to the sister sites instead.
 ## Language Policy
 
 - Source code, identifiers and code comments are written in **English**.
-- Everything a user reads stays **French**: labels, `alert()` texts, empty states, page titles.
+- Everything a user reads stays **French**: labels, inline messages, empty states, page titles.
 - The locale is French app-wide: `registerLocaleData(localeFr)` and `LOCALE_ID = 'fr'` in
   `app.module.ts`, so `DatePipe`, `DecimalPipe` and friends format the French way.
 
@@ -199,9 +199,7 @@ src/
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
     shared/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
-      components/                          arrow-btn, common-page-header, game-row,
-                                           feedback-modal, loading-spinner(-tiny), success-alert,
-                                           theme-toggle
+      components/                          game-row, theme-toggle
       services/common/                     common (home + global stats), highlight,
                                            platform, player, theme
       services/fifa/                       fifateam, game, season, tournament
@@ -263,11 +261,10 @@ migration; leave it unless you rewrite the expression.
 - Services live in `shared/services/{common,fifa}` (admin ones in `admin/shared/services`), are
   named `GameOn<Domain>Service`, are `providedIn: 'root'` and call
   `environment.gameOnApiUrl + '/path'` with `HttpClient` directly. There is no shared API client,
-  no error interceptor and no notification service: components subscribe with
-  `subscribe(ok, err => { alert(...); console.error(err) })`. Pages redesigned in v9 report errors
-  inline instead (a French message in a `role="status"` / `role="alert"` element next to the
-  action, plus `console.error`); keep `alert()` only on pages not yet redesigned. Never leave an
-  error unhandled.
+  no error interceptor and no notification service: every page reports errors inline (a French
+  message in a `role="status"` / `role="alert"` element next to the action, plus
+  `console.error`) and asks for confirmation on the page (a second button, never `confirm()`).
+  No `alert()`, `confirm()` or modal is left; do not add one. Never leave an error unhandled.
 - Images served by the API are built in templates from `environment.gameOnApiUrl`
   (`/player/{id}/pp` for profile pictures, tournament logos); components expose it as `apiUrl`.
 - API reference: `https://gameon-api.valentinvirot.fr/swagger`, source in the `GameOn-API`
@@ -294,10 +291,11 @@ wrong field name silently reads `undefined`. When the API changes, check the pay
 
 There is no design system yet. What exists is the accumulation of several passes:
 
-- `src/styles.css` declares tokens in `@theme`: legacy names (`primary`, `primaryDark`, `bgLight`,
-  `bgDark`, `secondary`, `customRed`, `customGreen`, `customYellow`, `frenchBlue`, `frenchRed`)
-  and a newer `mp*` family (`mpText`, `mpGreen`, `mpBorder`, `mpSurfaceFrom`, …) used by the
-  `.mp-card` / `.mp-panel` component classes. Light mode overrides a subset in `:root:not(.dark)`.
+- `src/styles.css` still declares, beside the v9 tokens, legacy names (`primary`, `primaryDark`,
+  `bgLight`, `bgDark`, `secondary`, `customRed`, …, `frenchRed`), an `mp*` family and the
+  `.mp-card` / `.mp-panel` classes. **No template uses them anymore** (the tournament page only maps
+  legacy class names found in stored rules HTML onto the board palette): they are dead weight to
+  remove with the stylesheet clean-up. Never use them in new code.
 - **Dark is the default theme.** `index.html` reads `gameon-theme` from `localStorage` before first
   paint; `ThemeService` toggles the `.dark` class on `<html>`. Custom variants `dark:` and `light:`
   both exist (`@custom-variant` in `styles.css`).
@@ -319,8 +317,8 @@ the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the play
 (`/fifa/create`) are done: every public page is redesigned; the admin area is too. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
-component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
-tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colours.
+component stylesheet, no new `@layer components` class); do not invent other tokens or ad hoc
+colours.
 
 **A page is one board, not a stack of cards.** Sections are never boxed: no
 `bg-boardPanel border rounded-md` panel, no card inside a card, no decorative "live" dot, no
@@ -381,8 +379,8 @@ The logo already follows it:
 
 ## Code Quality Constraints
 
-- Keep `strict` TypeScript clean; do not add new `any` (65 remain, mostly in services' `post<any>`
-  and admin forms).
+- Keep `strict` TypeScript clean; do not add new `any` (23 remain, all in services' `post<any>` /
+  `delete<any>` return types).
 - Prefer `inject()` for new dependencies (both `inject()` and constructor injection coexist today).
 - New subscriptions that can outlive their component (route params, intervals, store selects
   subscribed manually) must be torn down (`takeUntilDestroyed()` or the `async` pipe). Nothing in
@@ -423,8 +421,8 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
-- **Error handling is `alert()`** (35 calls) and `confirm()` (7), with 66 `console.*` calls, on the
-  pages not yet redesigned.
+- **Dead styles**: the legacy and `mp*` tokens, `.mp-card` / `.mp-panel` and their light overrides
+  in `styles.css` are no longer used by any template.
 - **No real 404**: `**` renders the home page.
 - **No tests**, so `npm test` exits with an error.
 - **Node 23.6.1** in `.nvmrc` and an unpinned `node:alpine` in the Dockerfile; move both to the
