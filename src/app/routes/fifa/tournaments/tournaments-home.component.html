@@ -1,10 +1,10 @@
 <!-- One board: the parts are split by 1 px rules, never boxed. -->
 <div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
   <header class="pb-5">
-    <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
       Tournois
     </h1>
-    <p class="text-boardInk2 mt-1 font-mono text-xs uppercase tracking-wider">
+    <p class="mt-1 font-mono text-xs tracking-wider text-boardInk2 uppercase">
       @if (state === "ready") {
         {{ live.length + closed.length }}
         {{ live.length + closed.length > 1 ? "tournois" : "tournoi" }}
@@ -17,16 +17,16 @@
   @switch (state) {
     @case ("loading") {
       <ul
-        class="border-boardLine divide-boardLine divide-y border-t"
+        class="divide-y divide-boardLine border-t border-boardLine"
         aria-busy="true"
         aria-label="Chargement des tournois"
       >
         @for (row of skeletonRows; track row) {
           <li class="flex items-center gap-4 py-4">
-            <div class="bg-boardDot size-12 animate-pulse rounded"></div>
+            <div class="size-12 animate-pulse rounded bg-boardDot"></div>
             <div class="space-y-2">
-              <div class="bg-boardDot h-4 w-48 animate-pulse rounded"></div>
-              <div class="bg-boardDot h-3 w-32 animate-pulse rounded"></div>
+              <div class="h-4 w-48 animate-pulse rounded bg-boardDot"></div>
+              <div class="h-3 w-32 animate-pulse rounded bg-boardDot"></div>
             </div>
           </li>
         }
@@ -34,12 +34,12 @@
     }
 
     @case ("error") {
-      <section class="border-boardLine border-y py-10 text-center" role="alert">
+      <section class="border-y border-boardLine py-10 text-center" role="alert">
         <p class="text-boardInk2">Impossible de charger les tournois.</p>
         <button
           type="button"
           (click)="load()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -56,11 +56,11 @@
       ) {
         <section
           [attr.aria-labelledby]="group.id"
-          class="border-boardLine border-t pt-6 [&+section]:mt-6"
+          class="border-t border-boardLine pt-6 [&+section]:mt-6"
         >
           <h2
             [id]="group.id"
-            class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+            class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
           >
             {{ group.title }}
             @if (group.list.length > 0) {
@@ -69,7 +69,7 @@
           </h2>
 
           @if (group.list.length === 0) {
-            <p class="text-boardInk2 py-6 text-sm">
+            <p class="py-6 text-sm text-boardInk2">
               @if ($first) {
                 Aucun tournoi prévu pour l'instant.
               } @else {
@@ -77,15 +77,15 @@
               }
             </p>
           } @else {
-            <ul class="divide-boardLine divide-y">
+            <ul class="divide-y divide-boardLine">
               @for (tournament of group.list; track tournament.id) {
                 <li>
                   <a
                     [routerLink]="['/fifa/tournaments', tournament.id]"
-                    class="hover:bg-boardPanel focus-visible:outline-team1 -mx-2 grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded px-2 py-3 transition-colors focus-visible:outline-2 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
+                    class="-mx-2 grid min-h-16 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded px-2 py-3 transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:outline-team1 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
                   >
                     <span
-                      class="bg-boardDot row-span-2 size-12 shrink-0 overflow-hidden rounded sm:row-span-1"
+                      class="row-span-2 size-12 shrink-0 overflow-hidden rounded bg-boardDot sm:row-span-1"
                     >
                       <img
                         [src]="logoSrc(tournament)"
@@ -96,11 +96,11 @@
                     </span>
                     <span class="min-w-0">
                       <span
-                        class="text-boardInk block truncate text-lg font-bold"
+                        class="block truncate text-lg font-bold text-boardInk"
                         >{{ tournament.name }}</span
                       >
                       <span
-                        class="text-boardInk2 block font-mono text-xs uppercase tracking-wider"
+                        class="block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                       >
                         {{ tournament.plannedFrom | date: "d MMM y" }}
                         <span aria-hidden="true">→</span>
@@ -109,10 +109,10 @@
                       </span>
                     </span>
                     <span
-                      class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-wider sm:justify-end"
+                      class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs tracking-wider uppercase sm:justify-end"
                     >
                       @if (winner(tournament); as champion) {
-                        <span class="text-boardInk flex items-center gap-2">
+                        <span class="flex items-center gap-2 text-boardInk">
                           <fa-icon
                             [icon]="trophyIcon"
                             class="text-team1"

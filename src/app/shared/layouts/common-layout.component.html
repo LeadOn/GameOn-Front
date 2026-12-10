@@ -1,19 +1,19 @@
 <div
-  class="bg-board text-boardInk font-ui flex min-h-dvh flex-col pb-20 lg:pb-0"
+  class="flex min-h-dvh flex-col bg-board pb-20 font-ui text-boardInk lg:pb-0"
 >
   <a
     href="#contenu"
-    class="bg-team1 text-onTeam1 z-60 sr-only rounded px-4 py-2 font-mono text-xs font-bold uppercase focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    class="sr-only z-60 rounded bg-team1 px-4 py-2 font-mono text-xs font-bold text-onTeam1 uppercase focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
     >Aller au contenu</a
   >
 
   <!-- Score ticker: the crew's last games -->
   @if (tickerGames.length > 0) {
     <div
-      class="border-boardLine text-boardInk2 border-b font-mono text-xs uppercase tracking-wider"
+      class="border-b border-boardLine font-mono text-xs tracking-wider text-boardInk2 uppercase"
     >
       <div
-        class="mx-auto flex max-w-[1360px] items-center gap-4 whitespace-nowrap pl-4 lg:gap-6 lg:px-8"
+        class="mx-auto flex max-w-[1360px] items-center gap-4 pl-4 whitespace-nowrap lg:gap-6 lg:px-8"
       >
         <span class="flex shrink-0 items-center gap-2 py-2">
           <span class="text-team2" aria-hidden="true">●</span>
@@ -23,12 +23,12 @@
         <!-- Scrolls sideways (swipe on mobile); the scrollbar is hidden, the
              faded right edge says there is more. -->
         <div
-          class="mask-r-from-85% flex min-w-0 flex-1 gap-6 overflow-x-auto overscroll-x-contain py-2 pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          class="flex min-w-0 flex-1 [scrollbar-width:none] gap-6 overflow-x-auto overscroll-x-contain mask-r-from-85% py-2 pr-8 [&::-webkit-scrollbar]:hidden"
         >
           @for (game of tickerGames; track game.id) {
             <a
               [routerLink]="['/fifa/details', game.id]"
-              class="hover:text-boardInk shrink-0 transition-colors"
+              class="shrink-0 transition-colors hover:text-boardInk"
               [attr.aria-label]="
                 teamLabel(game.team1) +
                 ' ' +
@@ -39,9 +39,9 @@
                 teamLabel(game.team2)
               "
             >
-              <b class="text-team1 font-bold">{{ teamLabel(game.team1) }}</b>
+              <b class="font-bold text-team1">{{ teamLabel(game.team1) }}</b>
               {{ game.team1.score }}:{{ game.team2.score }}
-              <b class="text-team2 font-bold">{{ teamLabel(game.team2) }}</b>
+              <b class="font-bold text-team2">{{ teamLabel(game.team2) }}</b>
             </a>
           }
         </div>
@@ -50,7 +50,7 @@
   }
 
   <!-- Header -->
-  <header class="bg-board border-boardLine sticky top-0 z-50 border-b">
+  <header class="sticky top-0 z-50 border-b border-boardLine bg-board">
     <div
       class="mx-auto flex h-16 max-w-[1360px] items-center gap-6 px-4 lg:px-8"
     >
@@ -73,14 +73,14 @@
 
       <nav
         aria-label="Navigation principale"
-        class="hidden flex-1 items-center gap-1 font-mono text-[13px] uppercase tracking-wider lg:flex"
+        class="hidden flex-1 items-center gap-1 font-mono text-[13px] tracking-wider uppercase lg:flex"
       >
         <a
           routerLink="/"
           [routerLinkActiveOptions]="{ exact: true }"
           routerLinkActive="!bg-boardInk !text-board"
           ariaCurrentWhenActive="page"
-          class="text-boardInk2 hover:text-boardInk rounded px-3 py-2.5 transition-colors"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
           >Accueil</a
         >
         <a
@@ -88,21 +88,21 @@
           [routerLinkActiveOptions]="{ exact: true }"
           routerLinkActive="!bg-boardInk !text-board"
           ariaCurrentWhenActive="page"
-          class="text-boardInk2 hover:text-boardInk rounded px-3 py-2.5 transition-colors"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
           >Matchs</a
         >
         <a
           routerLink="/fifa/tournaments"
           routerLinkActive="!bg-boardInk !text-board"
           ariaCurrentWhenActive="page"
-          class="text-boardInk2 hover:text-boardInk rounded px-3 py-2.5 transition-colors"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
           >Tournois</a
         >
         <a
           routerLink="/fifa/global-stats"
           routerLinkActive="!bg-boardInk !text-board"
           ariaCurrentWhenActive="page"
-          class="text-boardInk2 hover:text-boardInk rounded px-3 py-2.5 transition-colors"
+          class="rounded px-3 py-2.5 text-boardInk2 transition-colors hover:text-boardInk"
           >Stats</a
         >
       </nav>
@@ -115,7 +115,7 @@
         <button
           type="button"
           (click)="createMatch()"
-          class="bg-team1 text-onTeam1 hidden min-h-11 cursor-pointer items-center rounded px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 sm:inline-flex"
+          class="hidden min-h-11 cursor-pointer items-center rounded bg-team1 px-4 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 sm:inline-flex"
         >
           + Déclarer un match
         </button>
@@ -124,7 +124,7 @@
           <a
             routerLink="/player/me"
             routerLinkActive="!bg-team1 !text-onTeam1"
-            class="border-team1 text-team1 grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded border font-mono text-[13px] font-bold"
+            class="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded border border-team1 font-mono text-[13px] font-bold text-team1"
             [attr.aria-label]="'Mon profil, ' + player.nickname"
           >
             @if (
@@ -144,7 +144,7 @@
           <button
             type="button"
             (click)="login()"
-            class="border-boardLine text-boardInk hover:border-boardInk2 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors"
+            class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2"
           >
             Se connecter
           </button>
@@ -159,7 +159,7 @@
 
   <!-- Footer -->
   <footer
-    class="border-boardLine text-boardInk3 mt-6 border-t font-mono text-xs uppercase tracking-wider lg:mt-12"
+    class="mt-6 border-t border-boardLine font-mono text-xs tracking-wider text-boardInk3 uppercase lg:mt-12"
   >
     <div
       class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 px-4 py-2 lg:px-8 lg:py-4"
@@ -171,28 +171,28 @@
       >
         <a
           routerLink="/fifa/global-stats"
-          class="hover:text-boardInk py-2 transition-colors lg:hidden"
+          class="py-2 transition-colors hover:text-boardInk lg:hidden"
           >Stats</a
         >
         <a
           href="https://junglediff.fr"
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-boardInk py-2 transition-colors"
+          class="py-2 transition-colors hover:text-boardInk"
           >JungleDiff</a
         >
         <a
           href="https://val.junglediff.fr"
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-boardInk py-2 transition-colors"
+          class="py-2 transition-colors hover:text-boardInk"
           >PeekDiff</a
         >
         <a
           href="https://halterodata.valentinvirot.fr"
           target="_blank"
           rel="noopener noreferrer"
-          class="hover:text-boardInk py-2 transition-colors"
+          class="py-2 transition-colors hover:text-boardInk"
           >Haltérodata</a
         >
       </nav>
@@ -202,7 +202,7 @@
   <!-- Mobile tab bar -->
   <nav
     aria-label="Navigation principale"
-    class="bg-board border-boardLine fixed inset-x-0 bottom-0 z-50 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
+    class="fixed inset-x-0 bottom-0 z-50 border-t border-boardLine bg-board pb-[env(safe-area-inset-bottom)] lg:hidden"
   >
     <div
       class="mx-auto grid h-16 max-w-lg grid-cols-5 items-center px-2 font-mono text-xs uppercase"
@@ -212,7 +212,7 @@
         [routerLinkActiveOptions]="{ exact: true }"
         routerLinkActive="!text-boardInk"
         ariaCurrentWhenActive="page"
-        class="text-boardInk3 flex min-h-12 flex-col items-center justify-center gap-1"
+        class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
       >
         <fa-icon [icon]="homeIcon" class="text-base"></fa-icon>
         Accueil
@@ -222,7 +222,7 @@
         [routerLinkActiveOptions]="{ exact: true }"
         routerLinkActive="!text-boardInk"
         ariaCurrentWhenActive="page"
-        class="text-boardInk3 flex min-h-12 flex-col items-center justify-center gap-1"
+        class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
       >
         <fa-icon [icon]="ballIcon" class="text-base"></fa-icon>
         Matchs
@@ -231,7 +231,7 @@
         type="button"
         (click)="createMatch()"
         aria-label="Déclarer un match"
-        class="bg-team1 text-onTeam1 mx-auto grid h-12 w-12 cursor-pointer place-items-center rounded-md"
+        class="mx-auto grid h-12 w-12 cursor-pointer place-items-center rounded-md bg-team1 text-onTeam1"
       >
         <fa-icon [icon]="plusIcon" class="text-lg"></fa-icon>
       </button>
@@ -239,7 +239,7 @@
         routerLink="/fifa/tournaments"
         routerLinkActive="!text-boardInk"
         ariaCurrentWhenActive="page"
-        class="text-boardInk3 flex min-h-12 flex-col items-center justify-center gap-1"
+        class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
       >
         <fa-icon [icon]="trophyIcon" class="text-base"></fa-icon>
         Tournois
@@ -249,7 +249,7 @@
           routerLink="/player/me"
           routerLinkActive="!text-boardInk"
           ariaCurrentWhenActive="page"
-          class="text-boardInk3 flex min-h-12 flex-col items-center justify-center gap-1"
+          class="flex min-h-12 flex-col items-center justify-center gap-1 text-boardInk3"
         >
           <fa-icon [icon]="userIcon" class="text-base"></fa-icon>
           Profil
@@ -258,7 +258,7 @@
         <button
           type="button"
           (click)="login()"
-          class="text-boardInk3 flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 uppercase"
+          class="flex min-h-12 cursor-pointer flex-col items-center justify-center gap-1 text-boardInk3 uppercase"
         >
           <fa-icon [icon]="userIcon" class="text-base"></fa-icon>
           Connexion

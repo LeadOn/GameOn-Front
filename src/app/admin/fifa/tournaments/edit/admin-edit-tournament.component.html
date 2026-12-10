@@ -1,6 +1,6 @@
 <a
   routerLink="/admin/fifa/tournaments"
-  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+  class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
 >
   <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
   Tournois
@@ -10,40 +10,40 @@
   @case ("loading") {
     <div aria-busy="true" aria-label="Chargement du tournoi">
       <div class="flex items-center gap-4 pb-6">
-        <div class="bg-boardDot size-14 animate-pulse rounded"></div>
+        <div class="size-14 animate-pulse rounded bg-boardDot"></div>
         <div class="space-y-2">
-          <div class="bg-boardDot h-7 w-64 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-3 w-40 animate-pulse rounded"></div>
+          <div class="h-7 w-64 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-3 w-40 animate-pulse rounded bg-boardDot"></div>
         </div>
       </div>
-      <div class="border-boardLine space-y-5 border-t pt-6">
+      <div class="space-y-5 border-t border-boardLine pt-6">
         <div
-          class="bg-boardDot h-11 w-full max-w-xl animate-pulse rounded"
+          class="h-11 w-full max-w-xl animate-pulse rounded bg-boardDot"
         ></div>
         <div
-          class="bg-boardDot h-11 w-full max-w-xl animate-pulse rounded"
+          class="h-11 w-full max-w-xl animate-pulse rounded bg-boardDot"
         ></div>
         <div
-          class="bg-boardDot h-24 w-full max-w-xl animate-pulse rounded"
+          class="h-24 w-full max-w-xl animate-pulse rounded bg-boardDot"
         ></div>
       </div>
     </div>
   }
   @case ("missing") {
-    <section class="border-boardLine border-y py-10 text-center">
-      <h1 class="text-boardInk text-xl font-bold">Tournoi introuvable</h1>
-      <p class="text-boardInk2 mt-2">
+    <section class="border-y border-boardLine py-10 text-center">
+      <h1 class="text-xl font-bold text-boardInk">Tournoi introuvable</h1>
+      <p class="mt-2 text-boardInk2">
         Ce tournoi n'existe pas ou a été supprimé.
       </p>
     </section>
   }
   @case ("error") {
-    <section class="border-boardLine border-y py-10 text-center" role="alert">
+    <section class="border-y border-boardLine py-10 text-center" role="alert">
       <p class="text-boardInk2">Impossible de charger ce tournoi.</p>
       <button
         type="button"
         (click)="load()"
-        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
       >
         Réessayer
       </button>
@@ -56,7 +56,7 @@
       >
         <div class="flex min-w-0 items-center gap-4">
           <span
-            class="bg-boardDot grid size-14 shrink-0 place-items-center overflow-hidden rounded"
+            class="grid size-14 shrink-0 place-items-center overflow-hidden rounded bg-boardDot"
           >
             @if (!logoBroken) {
               <img
@@ -69,12 +69,12 @@
           </span>
           <div class="min-w-0">
             <h1
-              class="text-boardInk break-words text-2xl font-bold tracking-tight lg:text-3xl"
+              class="text-2xl font-bold tracking-tight break-words text-boardInk lg:text-3xl"
             >
               {{ tournament.name }}
             </h1>
             <p
-              class="mt-1 flex flex-wrap gap-x-3 font-mono text-xs uppercase tracking-wider"
+              class="mt-1 flex flex-wrap gap-x-3 font-mono text-xs tracking-wider uppercase"
             >
               <span class="text-boardInk2">N° {{ tournament.id }}</span>
               <span [class]="stateClass(tournament.state)">{{
@@ -88,13 +88,13 @@
         </div>
         <a
           [routerLink]="['/fifa/tournaments', tournament.id]"
-          class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+          class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-team1"
           >Page publique</a
         >
       </header>
 
       <div
-        class="border-boardLine divide-boardLine grid border-t lg:grid-cols-[minmax(0,1fr)_22rem] lg:divide-x"
+        class="grid divide-boardLine border-t border-boardLine lg:grid-cols-[minmax(0,1fr)_22rem] lg:divide-x"
       >
         <!-- Settings -->
         <form
@@ -106,7 +106,7 @@
         >
           <h2
             id="tournoi-reglages"
-            class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+            class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
           >
             Réglages
           </h2>
@@ -115,7 +115,7 @@
             <div>
               <label
                 for="tournoi-nom"
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Nom</label
               >
               <input
@@ -125,7 +125,7 @@
                 maxlength="100"
                 autocomplete="off"
                 [attr.aria-invalid]="invalid('name')"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+                class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
               />
             </div>
 
@@ -133,7 +133,7 @@
               <div>
                 <label
                   for="tournoi-debut"
-                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >Début</label
                 >
                 <input
@@ -141,13 +141,13 @@
                   type="date"
                   formControlName="plannedFrom"
                   [attr.aria-invalid]="invalid('plannedFrom') || rangeInvalid"
-                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+                  class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
                 />
               </div>
               <div>
                 <label
                   for="tournoi-fin"
-                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >Fin</label
                 >
                 <input
@@ -155,19 +155,19 @@
                   type="date"
                   formControlName="plannedTo"
                   [attr.aria-invalid]="invalid('plannedTo') || rangeInvalid"
-                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+                  class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
                 />
               </div>
               <div>
                 <label
                   for="tournoi-etat"
-                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >État</label
                 >
                 <select
                   id="tournoi-etat"
                   formControlName="state"
-                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
+                  class="h-11 w-full rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
                 >
                   @for (option of states; track option) {
                     <option [ngValue]="option">{{ stateLabel(option) }}</option>
@@ -177,7 +177,7 @@
             </div>
 
             <label
-              class="hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-checked:border-team1 border-boardLine flex min-h-11 cursor-pointer items-start gap-3 rounded border px-3 py-3 transition-colors"
+              class="flex min-h-11 cursor-pointer items-start gap-3 rounded border border-boardLine px-3 py-3 transition-colors hover:border-boardInk3 has-checked:border-team1 has-focus-visible:outline-2 has-focus-visible:outline-team1"
             >
               <input
                 type="checkbox"
@@ -185,15 +185,15 @@
                 class="peer sr-only"
               />
               <span
-                class="border-boardLine peer-checked:border-team1 peer-checked:[&>span]:bg-team1 mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors"
+                class="mt-0.5 grid size-5 shrink-0 place-items-center rounded border border-boardLine transition-colors peer-checked:border-team1 peer-checked:[&>span]:bg-team1"
                 aria-hidden="true"
                 ><span
-                  class="bg-boardDot size-2.5 rounded-full transition-colors"
+                  class="size-2.5 rounded-full bg-boardDot transition-colors"
                 ></span
               ></span>
               <span>
-                <span class="text-boardInk block font-semibold">À la une</span>
-                <span class="text-boardInk2 block text-sm"
+                <span class="block font-semibold text-boardInk">À la une</span>
+                <span class="block text-sm text-boardInk2"
                   >Son classement s'affiche sur l'accueil (le premier tournoi à
                   la une seulement).</span
                 >
@@ -203,7 +203,7 @@
             <div>
               <label
                 for="tournoi-presentation"
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Présentation</label
               >
               <textarea
@@ -211,13 +211,13 @@
                 formControlName="description"
                 rows="3"
                 maxlength="5000"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 w-full rounded border px-3 py-2.5 transition-colors focus:outline-1"
+                class="w-full rounded border border-boardLine bg-board px-3 py-2.5 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
               ></textarea>
             </div>
 
             <fieldset>
               <legend
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
               >
                 Points de la phase 1
               </legend>
@@ -226,7 +226,7 @@
                   <div>
                     <label
                       [for]="'tournoi-' + field.name"
-                      class="text-boardInk2 mb-1 block text-sm"
+                      class="mb-1 block text-sm text-boardInk2"
                       >{{ field.label }}</label
                     >
                     <input
@@ -238,7 +238,7 @@
                       step="1"
                       [formControlName]="field.name"
                       [attr.aria-invalid]="invalid(field.name)"
-                      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 font-led h-11 w-full rounded border px-3 text-center text-xl font-black transition-colors focus:outline-1"
+                      class="h-11 w-full rounded border border-boardLine bg-board px-3 text-center font-led text-xl font-black text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
                     />
                   </div>
                 }
@@ -246,7 +246,7 @@
             </fieldset>
 
             <label
-              class="hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-checked:border-team1 border-boardLine flex min-h-11 cursor-pointer items-start gap-3 rounded border px-3 py-3 transition-colors"
+              class="flex min-h-11 cursor-pointer items-start gap-3 rounded border border-boardLine px-3 py-3 transition-colors hover:border-boardInk3 has-checked:border-team1 has-focus-visible:outline-2 has-focus-visible:outline-team1"
             >
               <input
                 type="checkbox"
@@ -254,17 +254,17 @@
                 class="peer sr-only"
               />
               <span
-                class="border-boardLine peer-checked:border-team1 peer-checked:[&>span]:bg-team1 mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors"
+                class="mt-0.5 grid size-5 shrink-0 place-items-center rounded border border-boardLine transition-colors peer-checked:border-team1 peer-checked:[&>span]:bg-team1"
                 aria-hidden="true"
                 ><span
-                  class="bg-boardDot size-2.5 rounded-full transition-colors"
+                  class="size-2.5 rounded-full bg-boardDot transition-colors"
                 ></span
               ></span>
               <span>
-                <span class="text-boardInk block font-semibold"
+                <span class="block font-semibold text-boardInk"
                   >Phase 1 en aller-retour</span
                 >
-                <span class="text-boardInk2 block text-sm"
+                <span class="block text-sm text-boardInk2"
                   >Chaque paire de joueurs se rencontre deux fois. Compte au
                   lancement de la phase 1 seulement.</span
                 >
@@ -274,7 +274,7 @@
             <div>
               <label
                 for="tournoi-challonge"
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Tableau de la phase 2</label
               >
               <input
@@ -285,11 +285,11 @@
                 autocomplete="off"
                 [attr.aria-invalid]="challongeInvalid"
                 aria-describedby="tournoi-challonge-aide"
-                class="bg-board border-boardLine text-boardInk placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 font-mono text-sm transition-colors focus:outline-1"
+                class="h-11 w-full rounded border border-boardLine bg-board px-3 font-mono text-sm text-boardInk transition-colors placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
               />
               <p
                 id="tournoi-challonge-aide"
-                class="text-boardInk2 mt-2 text-sm"
+                class="mt-2 text-sm text-boardInk2"
               >
                 Seule une adresse challonge.com est intégrée à la page publique.
               </p>
@@ -298,13 +298,13 @@
             <div>
               <label
                 for="tournoi-vainqueur"
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Vainqueur</label
               >
               <select
                 id="tournoi-vainqueur"
                 formControlName="winnerId"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1 sm:max-w-sm"
+                class="h-11 w-full rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 sm:max-w-sm"
               >
                 <option [ngValue]="null">Aucun pour l'instant</option>
                 @for (entry of players; track entry.player.id) {
@@ -324,7 +324,7 @@
             <div>
               <label
                 for="tournoi-regles"
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Règles</label
               >
               <textarea
@@ -334,9 +334,9 @@
                 maxlength="5000"
                 spellcheck="false"
                 aria-describedby="tournoi-regles-aide"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 w-full rounded border px-3 py-2.5 font-mono text-sm transition-colors focus:outline-1"
+                class="w-full rounded border border-boardLine bg-board px-3 py-2.5 font-mono text-sm text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
               ></textarea>
-              <p id="tournoi-regles-aide" class="text-boardInk2 mt-2 text-sm">
+              <p id="tournoi-regles-aide" class="mt-2 text-sm text-boardInk2">
                 En HTML, affiché tel quel (après nettoyage d'Angular) sur la
                 page publique.
               </p>
@@ -347,13 +347,13 @@
             <button
               type="submit"
               [disabled]="saving"
-              class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+              class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
             >
               {{ saving ? "Enregistrement…" : "Enregistrer" }}
             </button>
             <div aria-live="polite" class="text-sm sm:pt-2.5">
               @if (submitted && problems.length > 0) {
-                <ul class="text-team2 space-y-1" role="alert">
+                <ul class="space-y-1 text-team2" role="alert">
                   @for (problem of problems; track problem) {
                     <li>{{ problem }}</li>
                   }
@@ -370,19 +370,19 @@
         </form>
 
         <div
-          class="divide-boardLine border-boardLine divide-y border-t lg:border-t-0 lg:pl-8"
+          class="divide-y divide-boardLine border-t border-boardLine lg:border-t-0 lg:pl-8"
         >
           <!-- Logo -->
           <section aria-labelledby="tournoi-logo" class="py-6">
             <h2
               id="tournoi-logo"
-              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Logo
             </h2>
             <div class="mt-4 flex items-center gap-4">
               <span
-                class="bg-boardDot grid size-20 shrink-0 place-items-center overflow-hidden rounded"
+                class="grid size-20 shrink-0 place-items-center overflow-hidden rounded bg-boardDot"
               >
                 @if (logoPreview) {
                   <img
@@ -401,7 +401,7 @@
               <div class="min-w-0">
                 <label
                   for="tournoi-logo-fichier"
-                  class="border-boardLine text-boardInk hover:border-boardInk2 has-focus-visible:outline-team1 has-focus-visible:outline-2 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors"
+                  class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 has-focus-visible:outline-2 has-focus-visible:outline-team1"
                   >Choisir une image
                   <input
                     #logoInput
@@ -411,7 +411,7 @@
                     (change)="pickLogo($event)"
                     class="sr-only"
                 /></label>
-                <p class="text-boardInk2 mt-2 text-sm">
+                <p class="mt-2 text-sm text-boardInk2">
                   JPEG, PNG, GIF ou WebP.
                 </p>
               </div>
@@ -421,17 +421,17 @@
                 type="button"
                 (click)="uploadLogo(logoInput)"
                 [disabled]="uploading"
-                class="bg-team1 text-onTeam1 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                class="mt-4 inline-flex min-h-11 cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
               >
                 {{ uploading ? "Envoi…" : "Envoyer le logo" }}
               </button>
             }
             <div aria-live="polite" class="text-sm">
               @if (logoError) {
-                <p class="text-team2 mt-3" role="alert">{{ logoError }}</p>
+                <p class="mt-3 text-team2" role="alert">{{ logoError }}</p>
               }
               @if (logoMessage) {
-                <p class="text-boardInk mt-3" role="status">
+                <p class="mt-3 text-boardInk" role="status">
                   {{ logoMessage }}
                 </p>
               }
@@ -442,17 +442,17 @@
           <section aria-labelledby="tournoi-inscrits" class="py-6">
             <h2
               id="tournoi-inscrits"
-              class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Inscrits
               <span class="text-boardInk2">· {{ players.length }}</span>
             </h2>
             @if (players.length === 0) {
-              <p class="text-boardInk2 pt-4 text-sm">
+              <p class="pt-4 text-sm text-boardInk2">
                 Personne n'est encore inscrit.
               </p>
             } @else {
-              <ul class="divide-boardLine divide-y">
+              <ul class="divide-y divide-boardLine">
                 @for (entry of players; track entry.player.id) {
                   <li class="py-3">
                     <div class="flex items-center gap-3">
@@ -467,10 +467,10 @@
                             '/admin/general/players/edit',
                             entry.player.id,
                           ]"
-                          class="text-boardInk hover:text-team1 block truncate font-semibold transition-colors"
+                          class="block truncate font-semibold text-boardInk transition-colors hover:text-team1"
                           >{{ entry.player.nickname }}</a
                         >
-                        <span class="text-boardInk2 block truncate text-sm">{{
+                        <span class="block truncate text-sm text-boardInk2">{{
                           entry.team.name
                         }}</span>
                       </div>
@@ -482,7 +482,7 @@
                             playersError = '';
                             playersMessage = ''
                           "
-                          class="text-boardInk2 hover:text-team2 focus-visible:outline-team1 inline-flex min-h-11 shrink-0 cursor-pointer items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+                          class="inline-flex min-h-11 shrink-0 cursor-pointer items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-team2 focus-visible:outline-2 focus-visible:outline-team1"
                         >
                           Retirer
                           <span class="sr-only">{{
@@ -503,7 +503,7 @@
                           type="button"
                           (click)="removePlayer(entry.player.id)"
                           [disabled]="removing !== null"
-                          class="border-team2 text-team2 focus-visible:outline-team2 hover:bg-boardPanel inline-flex min-h-11 cursor-pointer items-center rounded border px-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 disabled:cursor-wait disabled:opacity-60"
+                          class="inline-flex min-h-11 cursor-pointer items-center rounded border border-team2 px-3 font-mono text-xs font-bold tracking-wider text-team2 uppercase transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:outline-team2 disabled:cursor-wait disabled:opacity-60"
                         >
                           {{
                             removing === entry.player.id
@@ -515,7 +515,7 @@
                           type="button"
                           (click)="confirmRemove = null"
                           [disabled]="removing !== null"
-                          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-3 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+                          class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-3 font-mono text-xs tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-team1"
                         >
                           Annuler
                         </button>
@@ -527,10 +527,10 @@
             }
             <div aria-live="polite" class="text-sm">
               @if (playersError) {
-                <p class="text-team2 mt-3" role="alert">{{ playersError }}</p>
+                <p class="mt-3 text-team2" role="alert">{{ playersError }}</p>
               }
               @if (playersMessage) {
-                <p class="text-boardInk mt-3" role="status">
+                <p class="mt-3 text-boardInk" role="status">
                   {{ playersMessage }}
                 </p>
               }
@@ -541,12 +541,12 @@
           <section aria-labelledby="tournoi-phase1" class="py-6">
             <h2
               id="tournoi-phase1"
-              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Phase 1
             </h2>
             @if (beforePhase1) {
-              <p class="text-boardInk2 mt-2 text-sm">
+              <p class="mt-2 text-sm text-boardInk2">
                 Crée un match par paire d'inscrits{{
                   tournament.phaseOneDoubleRound ? " (aller et retour)" : ""
                 }}, soit {{ phase1Games }} matchs, et passe le tournoi en
@@ -554,11 +554,11 @@
                 double.
               </p>
               @if (players.length < 2) {
-                <p class="text-boardInk2 mt-2 text-sm">
+                <p class="mt-2 text-sm text-boardInk2">
                   Il faut au moins deux inscrits.
                 </p>
               } @else if (doubleRoundUnsaved) {
-                <p class="text-team2 mt-2 text-sm">
+                <p class="mt-2 text-sm text-team2">
                   Enregistrez d'abord les réglages : la génération lit
                   l'aller-retour enregistré.
                 </p>
@@ -568,7 +568,7 @@
                   type="button"
                   (click)="ask('phase1')"
                   [disabled]="!canStartPhase1"
-                  class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 disabled:text-boardInk3 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
+                  class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-not-allowed disabled:text-boardInk3"
                 >
                   Lancer la phase 1…
                 </button>
@@ -582,7 +582,7 @@
                     type="button"
                     (click)="startPhase1()"
                     [disabled]="running"
-                    class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                    class="inline-flex min-h-11 cursor-pointer items-center rounded bg-team1 px-4 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
                   >
                     {{
                       running ? "Création…" : "Créer " + phase1Games + " matchs"
@@ -592,14 +592,14 @@
                     type="button"
                     (click)="confirming = null"
                     [disabled]="running"
-                    class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                    class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
                   >
                     Annuler
                   </button>
                 </div>
               }
             } @else {
-              <p class="text-boardInk2 mt-2 text-sm">
+              <p class="mt-2 text-sm text-boardInk2">
                 Les matchs sont créés. Tant que les points ne sont pas figés, le
                 classement est recalculé avec les points du tournoi. Les figer
                 les enregistre une fois pour toutes, à 3 / 1 / 0 (calcul de
@@ -609,7 +609,7 @@
                 <button
                   type="button"
                   (click)="ask('score')"
-                  class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
                 >
                   Figer les points…
                 </button>
@@ -623,7 +623,7 @@
                     type="button"
                     (click)="savePhase1Score()"
                     [disabled]="running"
-                    class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                    class="inline-flex min-h-11 cursor-pointer items-center rounded bg-team1 px-4 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
                   >
                     {{ running ? "Calcul…" : "Figer les points" }}
                   </button>
@@ -631,7 +631,7 @@
                     type="button"
                     (click)="confirming = null"
                     [disabled]="running"
-                    class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                    class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
                   >
                     Annuler
                   </button>
@@ -641,10 +641,10 @@
             @if (confirming !== "delete") {
               <div aria-live="polite" class="text-sm">
                 @if (actionError) {
-                  <p class="text-team2 mt-3" role="alert">{{ actionError }}</p>
+                  <p class="mt-3 text-team2" role="alert">{{ actionError }}</p>
                 }
                 @if (actionMessage) {
-                  <p class="text-boardInk mt-3" role="status">
+                  <p class="mt-3 text-boardInk" role="status">
                     {{ actionMessage }}
                   </p>
                 }
@@ -657,15 +657,15 @@
       <!-- Danger zone -->
       <section
         aria-labelledby="tournoi-suppression"
-        class="border-boardLine border-t pt-6"
+        class="border-t border-boardLine pt-6"
       >
         <h2
           id="tournoi-suppression"
-          class="text-team2 font-mono text-sm font-bold uppercase tracking-wider"
+          class="font-mono text-sm font-bold tracking-wider text-team2 uppercase"
         >
           Supprimer le tournoi
         </h2>
-        <p class="text-boardInk2 mt-2 max-w-prose text-sm">
+        <p class="mt-2 max-w-prose text-sm text-boardInk2">
           Les inscriptions disparaissent ; les matchs restent, comptés comme des
           matchs amicaux. On ne peut pas revenir en arrière.
         </p>
@@ -673,7 +673,7 @@
           <button
             type="button"
             (click)="ask('delete')"
-            class="border-team2 text-team2 focus-visible:outline-team2 hover:bg-boardPanel mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-team2 px-4 font-mono text-[13px] tracking-wider text-team2 uppercase transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team2"
           >
             Supprimer…
           </button>
@@ -683,14 +683,14 @@
             role="group"
             aria-label="Confirmer la suppression"
           >
-            <span class="text-boardInk text-sm font-semibold"
+            <span class="text-sm font-semibold text-boardInk"
               >Supprimer « {{ tournament.name }} » ?</span
             >
             <button
               type="button"
               (click)="deleteTournament()"
               [disabled]="running"
-              class="border-team2 text-team2 focus-visible:outline-team2 hover:bg-boardPanel inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+              class="inline-flex min-h-11 cursor-pointer items-center rounded border border-team2 px-4 font-mono text-[13px] font-bold tracking-wider text-team2 uppercase transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team2 disabled:cursor-wait disabled:opacity-60"
             >
               {{ running ? "Suppression…" : "Oui, supprimer" }}
             </button>
@@ -698,13 +698,13 @@
               type="button"
               (click)="confirming = null"
               [disabled]="running"
-              class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              class="inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
             >
               Annuler
             </button>
           </div>
           @if (actionError) {
-            <p class="text-team2 mt-3 text-sm" role="alert">
+            <p class="mt-3 text-sm text-team2" role="alert">
               {{ actionError }}
             </p>
           }

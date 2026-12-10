@@ -1,8 +1,8 @@
 <header class="pb-6">
-  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+  <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
     Matchs
   </h1>
-  <p class="text-boardInk2 mt-2">
+  <p class="mt-2 text-boardInk2">
     Corriger un score, un club, une plateforme ou un tournoi.
   </p>
 </header>
@@ -10,20 +10,20 @@
 <form
   (ngSubmit)="search()"
   novalidate
-  class="border-boardLine flex flex-wrap items-end gap-4 border-y py-5"
+  class="flex flex-wrap items-end gap-4 border-y border-boardLine py-5"
   aria-label="Filtres"
 >
   <div>
     <label
       for="admin-matchs-plateforme"
-      class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
       >Plateforme</label
     >
     <select
       id="admin-matchs-plateforme"
       name="platform"
       [(ngModel)]="platformId"
-      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 rounded border pl-3 pr-9 transition-colors focus:outline-1"
+      class="h-11 rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
     >
       <option [ngValue]="0">Toutes</option>
       @for (platform of platforms; track platform.id) {
@@ -34,7 +34,7 @@
   <div>
     <label
       for="admin-matchs-du"
-      class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
       >Du</label
     >
     <input
@@ -43,13 +43,13 @@
       name="from"
       [(ngModel)]="from"
       [attr.aria-invalid]="rangeInvalid"
-      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+      class="h-11 rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
     />
   </div>
   <div>
     <label
       for="admin-matchs-au"
-      class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
       >Au</label
     >
     <input
@@ -58,14 +58,14 @@
       name="to"
       [(ngModel)]="to"
       [attr.aria-invalid]="rangeInvalid"
-      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+      class="h-11 rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
     />
   </div>
   <div class="flex items-center gap-3">
     <button
       type="submit"
       [disabled]="rangeInvalid"
-      class="bg-team1 text-onTeam1 focus-visible:outline-team1 disabled:bg-boardDot disabled:text-boardInk3 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
+      class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-not-allowed disabled:bg-boardDot disabled:text-boardInk3"
     >
       Filtrer
     </button>
@@ -73,14 +73,14 @@
       <button
         type="button"
         (click)="clear()"
-        class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+        class="inline-flex min-h-11 cursor-pointer items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
       >
         Effacer
       </button>
     }
   </div>
   @if (rangeInvalid) {
-    <p class="text-team2 w-full text-sm" role="alert">
+    <p class="w-full text-sm text-team2" role="alert">
       La date de fin précède la date de début.
     </p>
   }
@@ -89,7 +89,7 @@
 <section aria-labelledby="admin-matchs-resultats" class="pt-6">
   <h2
     id="admin-matchs-resultats"
-    class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+    class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
   >
     Résultats
     @if (state === "ready") {
@@ -103,23 +103,23 @@
   </h2>
   @switch (state) {
     @case ("loading") {
-      <ul class="divide-boardLine divide-y" aria-busy="true">
+      <ul class="divide-y divide-boardLine" aria-busy="true">
         @for (row of skeletonRows; track row) {
           <li class="flex items-center justify-center gap-4 py-4">
-            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-8 w-20 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
           </li>
         }
       </ul>
     }
     @case ("error") {
       <div class="py-6" role="alert">
-        <p class="text-boardInk2 text-sm">Impossible de charger les matchs.</p>
+        <p class="text-sm text-boardInk2">Impossible de charger les matchs.</p>
         <button
           type="button"
           (click)="search()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -127,11 +127,11 @@
     }
     @default {
       @if (games.length === 0) {
-        <p class="text-boardInk2 py-6 text-sm">
+        <p class="py-6 text-sm text-boardInk2">
           Aucun match ne correspond à ces filtres.
         </p>
       } @else {
-        <ul class="divide-boardLine divide-y">
+        <ul class="divide-y divide-boardLine">
           @for (game of games; track game.id) {
             <li>
               <app-game-row

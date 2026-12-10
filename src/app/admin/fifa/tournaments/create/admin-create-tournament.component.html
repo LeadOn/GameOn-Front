@@ -1,16 +1,16 @@
 <a
   routerLink="/admin/fifa/tournaments"
-  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+  class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
 >
   <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
   Tournois
 </a>
 
 <header class="pb-6">
-  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+  <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
     Créer un tournoi
   </h1>
-  <p class="text-boardInk2 mt-2 max-w-prose">
+  <p class="mt-2 max-w-prose text-boardInk2">
     Le nom, les dates et l'état suffisent : les points, les règles, le logo et
     le tableau Challonge se règlent ensuite sur la fiche du tournoi.
   </p>
@@ -20,12 +20,12 @@
   [formGroup]="form"
   (ngSubmit)="create()"
   novalidate
-  class="border-boardLine max-w-2xl space-y-5 border-t pt-6"
+  class="max-w-2xl space-y-5 border-t border-boardLine pt-6"
 >
   <div>
     <label
       for="tournoi-nom"
-      class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
       >Nom</label
     >
     <input
@@ -35,7 +35,7 @@
       maxlength="100"
       autocomplete="off"
       [attr.aria-invalid]="invalid('name')"
-      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+      class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
     />
   </div>
 
@@ -43,7 +43,7 @@
     <div>
       <label
         for="tournoi-debut"
-        class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
         >Début</label
       >
       <input
@@ -51,13 +51,13 @@
         type="date"
         formControlName="plannedFrom"
         [attr.aria-invalid]="invalid('plannedFrom') || rangeInvalid"
-        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+        class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
       />
     </div>
     <div>
       <label
         for="tournoi-fin"
-        class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
         >Fin</label
       >
       <input
@@ -65,19 +65,19 @@
         type="date"
         formControlName="plannedTo"
         [attr.aria-invalid]="invalid('plannedTo') || rangeInvalid"
-        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+        class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 dark:[color-scheme:dark]"
       />
     </div>
     <div>
       <label
         for="tournoi-etat"
-        class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
         >État</label
       >
       <select
         id="tournoi-etat"
         formControlName="state"
-        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
+        class="h-11 w-full rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
       >
         @for (state of states; track state) {
           <option [ngValue]="state">{{ stateLabel(state) }}</option>
@@ -85,23 +85,23 @@
       </select>
     </div>
   </div>
-  <p class="text-boardInk2 -mt-2 text-sm">
+  <p class="-mt-2 text-sm text-boardInk2">
     Un brouillon comme un tournoi planifié accepte les inscriptions.
   </p>
 
   <div>
     <label
       for="tournoi-presentation"
-      class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
       >Présentation
-      <span class="normal-case tracking-normal">(facultative)</span></label
+      <span class="tracking-normal normal-case">(facultative)</span></label
     >
     <textarea
       id="tournoi-presentation"
       formControlName="description"
       rows="4"
       maxlength="5000"
-      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 w-full rounded border px-3 py-2.5 transition-colors focus:outline-1"
+      class="w-full rounded border border-boardLine bg-board px-3 py-2.5 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
     ></textarea>
   </div>
 
@@ -109,13 +109,13 @@
     <button
       type="submit"
       [disabled]="saving"
-      class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+      class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
     >
       {{ saving ? "Création…" : "Créer le tournoi" }}
     </button>
     <div aria-live="polite" class="text-sm sm:pt-2.5">
       @if (submitted && problems.length > 0) {
-        <ul class="text-team2 space-y-1" role="alert">
+        <ul class="space-y-1 text-team2" role="alert">
           @for (problem of problems; track problem) {
             <li>{{ problem }}</li>
           }

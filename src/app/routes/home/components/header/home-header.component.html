@@ -1,12 +1,12 @@
 <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+  <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
     @if (isLoggedIn && (player$ | async)?.nickname; as nickname) {
       Salut, {{ nickname }}
     } @else {
       Les matchs du crew
     }
   </h1>
-  <p class="text-boardInk2 font-mono text-xs uppercase tracking-wider">
+  <p class="font-mono text-xs tracking-wider text-boardInk2 uppercase">
     {{ today | date: "EEEE d MMMM" }}
     @if (season?.name) {
       <span aria-hidden="true">·</span> {{ season!.name }}

@@ -1,16 +1,16 @@
 <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-6">
   <div>
-    <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
       Joueurs
     </h1>
-    <p class="text-boardInk2 mt-2">
+    <p class="mt-2 text-boardInk2">
       Renommer, relier un compte, archiver un ancien du crew.
     </p>
   </div>
   <div class="w-full sm:w-72">
     <label
       for="admin-joueurs-recherche"
-      class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+      class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
       >Rechercher</label
     >
     <input
@@ -18,7 +18,7 @@
       type="search"
       [(ngModel)]="query"
       placeholder="Pseudo, nom ou n°"
-      class="bg-board border-boardLine text-boardInk placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+      class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
     />
   </div>
 </header>
@@ -26,25 +26,25 @@
 @switch (state) {
   @case ("loading") {
     <ul
-      class="border-boardLine divide-boardLine divide-y border-t"
+      class="divide-y divide-boardLine border-t border-boardLine"
       aria-busy="true"
       aria-label="Chargement des joueurs"
     >
       @for (row of skeletonRows; track row) {
         <li class="flex items-center gap-4 py-3">
-          <div class="bg-boardDot size-10 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-4 w-40 animate-pulse rounded"></div>
+          <div class="size-10 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-4 w-40 animate-pulse rounded bg-boardDot"></div>
         </li>
       }
     </ul>
   }
   @case ("error") {
-    <div class="border-boardLine border-t py-6" role="alert">
-      <p class="text-boardInk2 text-sm">Impossible de charger les joueurs.</p>
+    <div class="border-t border-boardLine py-6" role="alert">
+      <p class="text-sm text-boardInk2">Impossible de charger les joueurs.</p>
       <button
         type="button"
         (click)="load()"
-        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
       >
         Réessayer
       </button>
@@ -58,25 +58,25 @@
       >
         <h2
           [id]="'admin-joueurs-' + $index"
-          class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+          class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
         >
           {{ group.label }}
           <span class="text-boardInk2">· {{ group.players.length }}</span>
         </h2>
         @if (group.players.length === 0) {
-          <p class="text-boardInk2 py-4 text-sm">
+          <p class="py-4 text-sm text-boardInk2">
             {{ query ? "Aucun joueur ne correspond." : "Aucun joueur." }}
           </p>
         } @else {
-          <ul class="divide-boardLine divide-y">
+          <ul class="divide-y divide-boardLine">
             @for (player of group.players; track player.id) {
               <li>
                 <a
                   [routerLink]="['/admin/general/players/edit', player.id]"
-                  class="hover:bg-boardPanel focus-visible:outline-team1 -mx-2 grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-2 py-2.5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]"
+                  class="-mx-2 grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-2 py-2.5 transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_auto]"
                 >
                   <span
-                    class="bg-boardDot grid size-10 place-items-center overflow-hidden rounded"
+                    class="grid size-10 place-items-center overflow-hidden rounded bg-boardDot"
                   >
                     @if (hasPicture(player)) {
                       <img
@@ -87,31 +87,31 @@
                       />
                     } @else {
                       <span
-                        class="font-led text-team1 text-sm font-black"
+                        class="font-led text-sm font-black text-team1"
                         aria-hidden="true"
                         >{{ initials(player.nickname) }}</span
                       >
                     }
                   </span>
                   <span class="min-w-0">
-                    <span class="text-boardInk block truncate font-semibold">{{
+                    <span class="block truncate font-semibold text-boardInk">{{
                       player.nickname
                     }}</span>
                     <span
-                      class="text-boardInk2 block truncate text-sm sm:hidden"
+                      class="block truncate text-sm text-boardInk2 sm:hidden"
                       >{{ player.fullName }}</span
                     >
                   </span>
                   <span
-                    class="text-boardInk2 hidden truncate text-sm sm:block"
+                    class="hidden truncate text-sm text-boardInk2 sm:block"
                     >{{ player.fullName }}</span
                   >
                   <span
-                    class="text-boardInk3 text-right font-mono text-xs uppercase tracking-wider"
+                    class="text-right font-mono text-xs tracking-wider text-boardInk3 uppercase"
                   >
                     <span class="block">n° {{ player.id }}</span>
                     @if (!player.keycloakId) {
-                      <span class="text-team2 block">Sans compte</span>
+                      <span class="block text-team2">Sans compte</span>
                     }
                   </span>
                 </a>

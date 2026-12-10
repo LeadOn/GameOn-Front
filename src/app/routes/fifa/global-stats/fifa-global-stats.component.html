@@ -1,10 +1,10 @@
 <!-- One board: the parts are split by 1 px rules, never boxed. -->
 <div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
   <header class="pb-5">
-    <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
       Stats globales
     </h1>
-    <p class="text-boardInk2 mt-1 font-mono text-xs uppercase tracking-wider">
+    <p class="mt-1 font-mono text-xs tracking-wider text-boardInk2 uppercase">
       Le crew en chiffres
     </p>
   </header>
@@ -12,23 +12,23 @@
   @switch (state) {
     @case ("loading") {
       <div aria-busy="true" aria-label="Chargement des statistiques">
-        <div class="border-boardLine border-y py-8">
-          <div class="bg-boardDot h-20 w-56 animate-pulse rounded"></div>
+        <div class="border-y border-boardLine py-8">
+          <div class="h-20 w-56 animate-pulse rounded bg-boardDot"></div>
         </div>
         <div class="grid gap-6 py-6 md:grid-cols-2">
-          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
+          <div class="h-48 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-48 animate-pulse rounded bg-boardDot"></div>
         </div>
       </div>
     }
 
     @case ("error") {
-      <section class="border-boardLine border-y py-10 text-center" role="alert">
+      <section class="border-y border-boardLine py-10 text-center" role="alert">
         <p class="text-boardInk2">Impossible de charger les statistiques.</p>
         <button
           type="button"
           (click)="load()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -40,24 +40,24 @@
         <!-- Games ever played -->
         <section
           aria-labelledby="stats-matchs"
-          class="border-boardLine flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-y py-6 lg:py-8"
+          class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-y border-boardLine py-6 lg:py-8"
         >
           <div class="flex flex-col-reverse">
             <h2
               id="stats-matchs"
-              class="text-boardInk2 mt-3 font-mono text-xs uppercase tracking-wider"
+              class="mt-3 font-mono text-xs tracking-wider text-boardInk2 uppercase"
             >
               Matchs joués depuis le début
             </h2>
             <p
-              class="font-led text-boardInk text-7xl font-black leading-none sm:text-8xl lg:text-9xl"
+              class="font-led text-7xl leading-none font-black text-boardInk sm:text-8xl lg:text-9xl"
             >
               {{ stats.numberOfGames }}
             </p>
           </div>
           <a
             routerLink="/fifa"
-            class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
           >
             Voir le fil des matchs
           </a>
@@ -67,7 +67,7 @@
         <section aria-labelledby="stats-saison" class="pt-6">
           <h2
             id="stats-saison"
-            class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+            class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
           >
             Extrêmes
             <span class="text-boardInk2"
@@ -78,19 +78,19 @@
           @if (places.length === 0) {
             <div class="py-10 text-center">
               <p
-                class="font-led text-boardInk3 text-5xl font-black"
+                class="font-led text-5xl font-black text-boardInk3"
                 aria-hidden="true"
               >
                 –:–
               </p>
-              <p class="text-boardInk2 mt-4">
+              <p class="mt-4 text-boardInk2">
                 Pas encore de classement : aucun match joué
                 {{ season ? "en " + season.name : "cette saison" }}.
               </p>
             </div>
           } @else {
             <div
-              class="border-boardLine divide-boardLine grid divide-y border-b md:grid-cols-2 md:divide-x md:divide-y-0"
+              class="grid divide-y divide-boardLine border-b border-boardLine md:grid-cols-2 md:divide-x md:divide-y-0"
             >
               @for (place of places; track place.key) {
                 @let worst = place.key === "worst";
@@ -100,7 +100,7 @@
                 >
                   <h3
                     [id]="'stats-' + place.key"
-                    class="font-mono text-xs font-bold uppercase tracking-wider"
+                    class="font-mono text-xs font-bold tracking-wider uppercase"
                     [class.text-boardInk]="!worst"
                     [class.text-team2]="worst"
                   >
@@ -109,10 +109,10 @@
 
                   <a
                     [routerLink]="['/player', place.player.id]"
-                    class="hover:bg-boardPanel focus-visible:outline-team1 -mx-2 mt-3 flex min-h-12 items-center gap-4 rounded px-2 py-2 transition-colors focus-visible:outline-2"
+                    class="-mx-2 mt-3 flex min-h-12 items-center gap-4 rounded px-2 py-2 transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:outline-team1"
                   >
                     <span
-                      class="bg-boardDot grid size-14 shrink-0 place-items-center overflow-hidden rounded"
+                      class="grid size-14 shrink-0 place-items-center overflow-hidden rounded bg-boardDot"
                     >
                       @if (hasPicture(place.player)) {
                         <img
@@ -122,7 +122,7 @@
                         />
                       } @else {
                         <span
-                          class="font-led text-team1 text-lg font-black"
+                          class="font-led text-lg font-black text-team1"
                           aria-hidden="true"
                           >{{ initials(place.player.nickname) }}</span
                         >
@@ -130,11 +130,11 @@
                     </span>
                     <span class="min-w-0">
                       <span
-                        class="text-boardInk block truncate text-xl font-bold"
+                        class="block truncate text-xl font-bold text-boardInk"
                         >{{ place.player.nickname }}</span
                       >
                       @if (place.player.fullName) {
-                        <span class="text-boardInk2 block truncate text-sm">{{
+                        <span class="block truncate text-sm text-boardInk2">{{
                           place.player.fullName
                         }}</span>
                       }
@@ -144,36 +144,36 @@
                   <dl class="mt-5 grid grid-cols-3 gap-4">
                     <div class="flex flex-col-reverse">
                       <dt
-                        class="text-boardInk2 mt-2 font-mono text-xs uppercase tracking-wider"
+                        class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                       >
                         Victoires
                       </dt>
                       <dd
-                        class="font-led text-boardInk text-4xl font-black leading-none lg:text-5xl"
+                        class="font-led text-4xl leading-none font-black text-boardInk lg:text-5xl"
                       >
                         {{ pad(place.record.wins) }}
                       </dd>
                     </div>
                     <div class="flex flex-col-reverse">
                       <dt
-                        class="text-boardInk2 mt-2 font-mono text-xs uppercase tracking-wider"
+                        class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                       >
                         Nuls
                       </dt>
                       <dd
-                        class="font-led text-boardInk3 text-4xl font-black leading-none lg:text-5xl"
+                        class="font-led text-4xl leading-none font-black text-boardInk3 lg:text-5xl"
                       >
                         {{ pad(place.record.draws) }}
                       </dd>
                     </div>
                     <div class="flex flex-col-reverse">
                       <dt
-                        class="text-boardInk2 mt-2 font-mono text-xs uppercase tracking-wider"
+                        class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                       >
                         Défaites
                       </dt>
                       <dd
-                        class="font-led text-team2 text-4xl font-black leading-none lg:text-5xl"
+                        class="font-led text-4xl leading-none font-black text-team2 lg:text-5xl"
                       >
                         {{ pad(place.record.losses) }}
                       </dd>
@@ -184,10 +184,10 @@
                   @let rate =
                     worst ? place.record.looseRate : place.record.winRate;
                   <div
-                    class="border-boardLine mt-5 grid grid-cols-[5.5rem_auto_3.5rem] items-center justify-start gap-3 border-t pt-4"
+                    class="mt-5 grid grid-cols-[5.5rem_auto_3.5rem] items-center justify-start gap-3 border-t border-boardLine pt-4"
                   >
                     <span
-                      class="text-boardInk2 font-mono text-xs uppercase tracking-wider"
+                      class="font-mono text-xs tracking-wider text-boardInk2 uppercase"
                       >{{ worst ? "Défaites" : "Victoires" }}</span
                     >
                     <span class="flex gap-1" aria-hidden="true">
@@ -200,12 +200,12 @@
                         ></span>
                       }
                     </span>
-                    <span class="text-boardInk text-right font-mono text-sm"
+                    <span class="text-right font-mono text-sm text-boardInk"
                       >{{ rate | number: "1.0-0" }} %</span
                     >
                   </div>
                   <p
-                    class="text-boardInk2 mt-3 font-mono text-xs uppercase tracking-wider"
+                    class="mt-3 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >
                     Buts
                     <b class="text-boardInk"
@@ -222,7 +222,7 @@
             </div>
           }
 
-          <p class="text-boardInk3 mt-4 text-sm">
+          <p class="mt-4 text-sm text-boardInk3">
             Le meilleur joueur a le plus haut taux de victoire de la saison en
             cours, le pire le plus haut taux de défaite, quel que soit le nombre
             de matchs joués.

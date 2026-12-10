@@ -8,21 +8,21 @@
 
   @if (homeState === "error") {
     <p
-      class="text-boardInk2 flex flex-wrap items-center gap-x-3 pb-5 text-sm"
+      class="flex flex-wrap items-center gap-x-3 pb-5 text-sm text-boardInk2"
       role="alert"
     >
       La saison en cours et le tournoi à la une n'ont pas pu être chargés.
       <button
         type="button"
         (click)="loadHome()"
-        class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+        class="inline-flex min-h-11 cursor-pointer items-center font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-team1"
       >
         Réessayer
       </button>
     </p>
   }
 
-  <div class="border-boardLine border-y py-5 lg:py-6">
+  <div class="border-y border-boardLine py-5 lg:py-6">
     <app-home-last-match
       class="block"
       [game]="lastGame"
@@ -35,7 +35,7 @@
 
   <!-- Middle row: the panels present share the width. -->
   <div
-    class="border-boardLine divide-boardLine flex flex-col divide-y border-b lg:flex-row lg:divide-x lg:divide-y-0"
+    class="flex flex-col divide-y divide-boardLine border-b border-boardLine lg:flex-row lg:divide-x lg:divide-y-0"
   >
     <div class="py-6 lg:min-w-0 lg:flex-1 lg:pr-6">
       @if (isLoggedIn && (player$ | async); as player) {
@@ -53,11 +53,11 @@
           <div>
             <h2
               id="accueil-connexion"
-              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Votre saison
             </h2>
-            <p class="text-boardInk2 mt-2 max-w-prose">
+            <p class="mt-2 max-w-prose text-boardInk2">
               Connectez-vous pour retrouver vos matchs à jouer, votre bilan de
               la saison et votre forme.
             </p>
@@ -65,7 +65,7 @@
           <button
             type="button"
             (click)="login()"
-            class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 sm:self-auto"
+            class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 sm:self-auto"
           >
             Se connecter
           </button>

@@ -1,12 +1,12 @@
 <!-- The admin shell: same board as the public site, a ruled side navigation. -->
-<div class="bg-board text-boardInk font-ui flex min-h-dvh flex-col">
+<div class="flex min-h-dvh flex-col bg-board font-ui text-boardInk">
   <a
     href="#contenu"
-    class="bg-team1 text-onTeam1 z-60 sr-only rounded px-4 py-2 font-mono text-xs font-bold uppercase focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    class="sr-only z-60 rounded bg-team1 px-4 py-2 font-mono text-xs font-bold text-onTeam1 uppercase focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
     >Aller au contenu</a
   >
 
-  <header class="bg-board border-boardLine sticky top-0 z-50 border-b">
+  <header class="sticky top-0 z-50 border-b border-boardLine bg-board">
     <div class="flex h-16 items-center gap-4 px-4 lg:px-8">
       <a
         routerLink="/admin"
@@ -24,30 +24,30 @@
           class="h-7 w-auto dark:hidden"
         />
         <span
-          class="text-team2 font-mono text-xs font-bold uppercase tracking-wider"
+          class="font-mono text-xs font-bold tracking-wider text-team2 uppercase"
           >Admin</span
         >
       </a>
 
       <div
-        class="ml-auto flex items-center gap-1 font-mono text-xs uppercase tracking-wider sm:gap-3"
+        class="ml-auto flex items-center gap-1 font-mono text-xs tracking-wider uppercase sm:gap-3"
       >
         <a
           routerLink="/"
-          class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center rounded px-2 underline underline-offset-4 transition-colors focus-visible:outline-2"
+          class="inline-flex min-h-11 items-center rounded px-2 text-boardInk2 underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
           ><span class="hidden sm:inline">Voir le site</span
           ><span class="sm:hidden">Site</span></a
         >
         <app-theme-toggle></app-theme-toggle>
         <span
-          class="text-boardInk2 hidden max-w-40 truncate normal-case tracking-normal md:inline"
+          class="hidden max-w-40 truncate tracking-normal text-boardInk2 normal-case md:inline"
           [title]="userName"
           >{{ userName }}</span
         >
         <button
           type="button"
           (click)="logout()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border px-3 uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border border-boardLine px-3 tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           <fa-icon [icon]="logoutIcon" aria-hidden="true"></fa-icon>
           <span class="hidden sm:inline">Déconnexion</span>
@@ -61,14 +61,14 @@
     <!-- Side navigation; a scrolling row of links below lg. -->
     <nav
       aria-label="Navigation de l'administration"
-      class="border-boardLine border-b font-mono text-[13px] uppercase tracking-wider lg:w-56 lg:shrink-0 lg:border-b-0 lg:border-r"
+      class="border-b border-boardLine font-mono text-[13px] tracking-wider uppercase lg:w-56 lg:shrink-0 lg:border-r lg:border-b-0"
     >
       <div
-        class="flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] lg:sticky lg:top-16 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-4 lg:py-6 [&::-webkit-scrollbar]:hidden"
+        class="flex [scrollbar-width:none] gap-1 overflow-x-auto px-4 py-2 lg:sticky lg:top-16 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-4 lg:py-6 [&::-webkit-scrollbar]:hidden"
       >
         @for (group of navGroups; track group.label) {
           <p
-            class="text-boardInk3 hidden px-3 pb-2 pt-5 text-[11px] first:pt-0 lg:block"
+            class="hidden px-3 pt-5 pb-2 text-[11px] text-boardInk3 first:pt-0 lg:block"
           >
             {{ group.label }}
           </p>
@@ -78,7 +78,7 @@
               routerLinkActive="!bg-boardInk !text-board"
               [routerLinkActiveOptions]="{ exact: !!item.exact }"
               ariaCurrentWhenActive="page"
-              class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 flex min-h-11 shrink-0 items-center whitespace-nowrap rounded px-3 transition-colors focus-visible:outline-2"
+              class="flex min-h-11 shrink-0 items-center rounded px-3 whitespace-nowrap text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
               >{{ item.label }}</a
             >
           }

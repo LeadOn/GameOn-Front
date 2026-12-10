@@ -1,6 +1,6 @@
 <a
   routerLink="/admin/general/platforms"
-  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+  class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
 >
   <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
   Plateformes
@@ -9,23 +9,23 @@
 @switch (state) {
   @case ("loading") {
     <div aria-busy="true" aria-label="Chargement de la plateforme">
-      <div class="bg-boardDot mb-6 h-8 w-48 animate-pulse rounded"></div>
-      <div class="bg-boardDot h-11 max-w-md animate-pulse rounded"></div>
+      <div class="mb-6 h-8 w-48 animate-pulse rounded bg-boardDot"></div>
+      <div class="h-11 max-w-md animate-pulse rounded bg-boardDot"></div>
     </div>
   }
   @case ("missing") {
-    <section class="border-boardLine border-y py-10 text-center">
-      <h1 class="text-boardInk text-xl font-bold">Plateforme introuvable</h1>
-      <p class="text-boardInk2 mt-2">Cette plateforme n'existe pas.</p>
+    <section class="border-y border-boardLine py-10 text-center">
+      <h1 class="text-xl font-bold text-boardInk">Plateforme introuvable</h1>
+      <p class="mt-2 text-boardInk2">Cette plateforme n'existe pas.</p>
     </section>
   }
   @case ("error") {
-    <section class="border-boardLine border-y py-10 text-center" role="alert">
+    <section class="border-y border-boardLine py-10 text-center" role="alert">
       <p class="text-boardInk2">Impossible de charger cette plateforme.</p>
       <button
         type="button"
         (click)="load()"
-        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
       >
         Réessayer
       </button>
@@ -33,10 +33,10 @@
   }
   @default {
     <header class="pb-6">
-      <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+      <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
         {{ platform?.name }}
       </h1>
-      <p class="text-boardInk2 mt-1 font-mono text-xs uppercase tracking-wider">
+      <p class="mt-1 font-mono text-xs tracking-wider text-boardInk2 uppercase">
         n° {{ platformId }}
       </p>
     </header>
@@ -44,11 +44,11 @@
     <form
       (ngSubmit)="save()"
       novalidate
-      class="border-boardLine max-w-md border-t pt-6"
+      class="max-w-md border-t border-boardLine pt-6"
     >
       <label
         for="admin-plateforme-nom"
-        class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+        class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
         >Nom</label
       >
       <input
@@ -58,9 +58,9 @@
         maxlength="50"
         autocomplete="off"
         [attr.aria-invalid]="nameInvalid"
-        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+        class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
       />
-      <p class="text-boardInk2 mt-2 text-sm">
+      <p class="mt-2 text-sm text-boardInk2">
         Le nouveau nom s'affiche sur tous les matchs de cette plateforme.
       </p>
 
@@ -68,7 +68,7 @@
         <button
           type="submit"
           [disabled]="saving"
-          class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+          class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
         >
           {{ saving ? "Enregistrement…" : "Renommer" }}
         </button>

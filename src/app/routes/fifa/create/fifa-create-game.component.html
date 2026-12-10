@@ -2,17 +2,17 @@
 <div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
   <a
     routerLink="/fifa"
-    class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+    class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
   >
     <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
     Matchs
   </a>
 
   <header class="pb-6">
-    <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
       Déclarer un match
     </h1>
-    <p class="text-boardInk2 mt-2">
+    <p class="mt-2 text-boardInk2">
       Un match déjà joué. Il compte dans la saison en cours dès qu'il est
       enregistré.
     </p>
@@ -22,29 +22,29 @@
     @case ("loading") {
       <div aria-busy="true" aria-label="Chargement du formulaire">
         <div
-          class="border-boardLine flex items-center justify-center gap-4 border-y py-8"
+          class="flex items-center justify-center gap-4 border-y border-boardLine py-8"
         >
-          <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+          <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
         </div>
         <div class="grid gap-6 py-6 lg:grid-cols-2">
-          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
+          <div class="h-48 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-48 animate-pulse rounded bg-boardDot"></div>
         </div>
       </div>
     }
 
     @case ("error") {
-      <section class="border-boardLine border-y py-10 text-center" role="alert">
+      <section class="border-y border-boardLine py-10 text-center" role="alert">
         <p class="text-boardInk2">
           Impossible de charger les joueurs, les clubs et les plateformes.
         </p>
         <button
           type="button"
           (click)="load()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -61,7 +61,7 @@
 
         <!-- Scoreboard -->
         <fieldset
-          class="border-boardLine grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-y py-6 sm:gap-6"
+          class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-y border-boardLine py-6 sm:gap-6"
         >
           <legend class="sr-only">Score</legend>
           @for (side of sides; track side) {
@@ -79,7 +79,7 @@
                 />
               }
               <span
-                class="min-w-0 break-words font-mono text-xs font-bold uppercase tracking-wider sm:text-sm"
+                class="min-w-0 font-mono text-xs font-bold tracking-wider break-words uppercase sm:text-sm"
                 [class.text-right]="side === 1"
                 [class.text-team1]="side === 1"
                 [class.text-team2]="side === 2"
@@ -109,11 +109,11 @@
                 placeholder="0"
                 [formControl]="scoreControl(side)"
                 [attr.aria-invalid]="scoreInvalid(side)"
-                class="bg-board border-boardLine text-boardInk placeholder:text-boardDot hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 font-led h-16 w-16 rounded border px-1 text-center text-4xl font-black transition-colors [appearance:textfield] focus:outline-1 sm:w-20 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                class="h-16 w-16 [appearance:textfield] rounded border border-boardLine bg-board px-1 text-center font-led text-4xl font-black text-boardInk transition-colors placeholder:text-boardDot hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 sm:w-20 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               />
               @if (side === 1) {
                 <span
-                  class="font-led text-boardInk3 text-3xl font-black"
+                  class="font-led text-3xl font-black text-boardInk3"
                   aria-hidden="true"
                   >:</span
                 >
@@ -124,7 +124,7 @@
 
         <!-- The two sides -->
         <div
-          class="border-boardLine divide-boardLine grid divide-y border-b lg:grid-cols-2 lg:divide-x lg:divide-y-0"
+          class="grid divide-y divide-boardLine border-b border-boardLine lg:grid-cols-2 lg:divide-x lg:divide-y-0"
         >
           @for (side of sides; track side) {
             @let known = club(side);
@@ -136,7 +136,7 @@
             >
               <h2
                 [id]="'match-side-' + side"
-                class="border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+                class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider uppercase"
                 [class.text-team1]="side === 1"
                 [class.text-team2]="side === 2"
               >
@@ -145,7 +145,7 @@
 
               <label
                 [for]="'match-club-' + side"
-                class="text-boardInk2 mb-2 mt-4 block font-mono text-xs uppercase tracking-wider"
+                class="mt-4 mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Club <span class="text-boardInk3">· facultatif</span></label
               >
               <div class="flex items-center gap-3">
@@ -162,10 +162,10 @@
                   [attr.aria-describedby]="
                     clubUnknown(side) ? 'match-club-error-' + side : null
                   "
-                  class="bg-board border-boardLine text-boardInk placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 min-w-0 flex-1 rounded border px-3 transition-colors focus:outline-1"
+                  class="h-11 min-w-0 flex-1 rounded border border-boardLine bg-board px-3 text-boardInk transition-colors placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
                 />
                 <span
-                  class="bg-boardDot grid size-11 shrink-0 place-items-center rounded"
+                  class="grid size-11 shrink-0 place-items-center rounded bg-boardDot"
                 >
                   @if (known) {
                     <img
@@ -179,7 +179,7 @@
               @if (clubUnknown(side)) {
                 <p
                   [id]="'match-club-error-' + side"
-                  class="text-team2 mt-2 text-sm"
+                  class="mt-2 text-sm text-team2"
                 >
                   Club inconnu : choisissez-le dans la liste.
                 </p>
@@ -187,7 +187,7 @@
 
               <fieldset class="mt-5">
                 <legend
-                  class="text-boardInk2 mb-2 font-mono text-xs uppercase tracking-wider"
+                  class="mb-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >
                   Joueurs
                   <span class="text-boardInk3"
@@ -204,14 +204,14 @@
                       [attr.aria-pressed]="on"
                       [disabled]="taken"
                       [attr.title]="taken ? 'Dans l’autre équipe' : null"
-                      class="focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                      class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-not-allowed disabled:opacity-40"
                       [ngClass]="{
                         'border-boardLine text-boardInk2': !on,
                         'hover:border-boardInk3 hover:text-boardInk':
                           !on && !taken,
                         'border-team1': on && side === 1,
                         'border-team2': on && side === 2,
-                        'text-boardInk font-semibold': on,
+                        'font-semibold text-boardInk': on,
                       }"
                     >
                       <span
@@ -226,7 +226,7 @@
                   }
                 </div>
                 @if (submitted && lineUp[side].length === 0) {
-                  <p class="text-team2 mt-2 text-sm">
+                  <p class="mt-2 text-sm text-team2">
                     Choisissez au moins un joueur.
                   </p>
                 }
@@ -237,18 +237,18 @@
 
         <!-- Where and when -->
         <div
-          class="border-boardLine divide-boardLine grid divide-y border-b lg:grid-cols-2 lg:divide-x lg:divide-y-0"
+          class="grid divide-y divide-boardLine border-b border-boardLine lg:grid-cols-2 lg:divide-x lg:divide-y-0"
         >
           <fieldset class="py-6 lg:pr-6">
             <legend
-              class="text-boardInk2 float-left mb-2 w-full font-mono text-xs uppercase tracking-wider"
+              class="float-left mb-2 w-full font-mono text-xs tracking-wider text-boardInk2 uppercase"
             >
               Plateforme
             </legend>
             <div class="clear-left flex flex-wrap gap-2">
               @for (platform of platforms; track platform.id) {
                 <label
-                  class="has-checked:border-team1 has-checked:text-boardInk has-checked:font-semibold border-boardLine text-boardInk2 hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border px-3 text-sm transition-colors"
+                  class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border border-boardLine px-3 text-sm text-boardInk2 transition-colors hover:border-boardInk3 has-checked:border-team1 has-checked:font-semibold has-checked:text-boardInk has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-team1"
                 >
                   <input
                     type="radio"
@@ -258,7 +258,7 @@
                     [value]="platform.id"
                   />
                   <span
-                    class="bg-boardDot peer-checked:bg-team1 size-2 shrink-0 rounded-full"
+                    class="size-2 shrink-0 rounded-full bg-boardDot peer-checked:bg-team1"
                     aria-hidden="true"
                   ></span>
                   {{ platform.name }}
@@ -270,7 +270,7 @@
           <div class="py-6 lg:pl-6">
             <label
               for="match-joue-le"
-              class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+              class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
               >Joué le</label
             >
             <input
@@ -279,10 +279,10 @@
               [max]="maxPlayedOn"
               [formControl]="form.controls.playedOn"
               [attr.aria-invalid]="playedOnInvalid"
-              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 sm:w-auto dark:[color-scheme:dark]"
+              class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2 sm:w-auto dark:[color-scheme:dark]"
             />
             @if (playedOnInvalid) {
-              <p class="text-team2 mt-2 text-sm">
+              <p class="mt-2 text-sm text-team2">
                 @if (playedOnInFuture) {
                   La date ne peut pas être dans le futur.
                 } @else {
@@ -299,20 +299,20 @@
             <button
               type="submit"
               [disabled]="saving"
-              class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+              class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-wait disabled:opacity-60"
             >
               {{ saving ? "Enregistrement…" : "Enregistrer le match" }}
             </button>
             <a
               routerLink="/fifa"
-              class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+              class="inline-flex min-h-11 items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
             >
               Annuler
             </a>
           </div>
           <div aria-live="polite" class="text-sm sm:pt-2.5">
             @if (submitted && problems.length > 0) {
-              <ul class="text-team2 space-y-1" role="alert">
+              <ul class="space-y-1 text-team2" role="alert">
                 @for (problem of problems; track problem) {
                   <li>{{ problem }}</li>
                 }

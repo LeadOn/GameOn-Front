@@ -1,8 +1,8 @@
 <header class="pb-6">
-  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+  <h1 class="text-2xl font-bold tracking-tight text-boardInk lg:text-3xl">
     Tableau de bord
   </h1>
-  <p class="text-boardInk2 mt-2">
+  <p class="mt-2 text-boardInk2">
     @if (stats?.currentUser?.nickname; as nickname) {
       Salut {{ nickname }}, voici ce que contient GameOn!.
     } @else {
@@ -12,7 +12,7 @@
 </header>
 
 <!-- Counters: each one opens its section. -->
-<section aria-label="Compteurs" class="border-boardLine border-y">
+<section aria-label="Compteurs" class="border-y border-boardLine">
   @switch (statsState) {
     @case ("loading") {
       <ul
@@ -21,21 +21,21 @@
       >
         @for (item of skeletonCounters; track item) {
           <li class="space-y-3 py-5 pr-4">
-            <div class="bg-boardDot h-10 w-16 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-3 w-20 animate-pulse rounded"></div>
+            <div class="h-10 w-16 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-3 w-20 animate-pulse rounded bg-boardDot"></div>
           </li>
         }
       </ul>
     }
     @case ("error") {
       <div class="py-6" role="alert">
-        <p class="text-boardInk2 text-sm">
+        <p class="text-sm text-boardInk2">
           Impossible de charger les compteurs.
         </p>
         <button
           type="button"
           (click)="loadStats()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -47,13 +47,13 @@
           <li>
             <a
               [routerLink]="counter.route"
-              class="hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex flex-col gap-1 rounded px-2 py-5 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+              class="-mx-2 flex flex-col gap-1 rounded px-2 py-5 transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1"
             >
-              <span class="font-led text-boardInk text-4xl font-black">{{
+              <span class="font-led text-4xl font-black text-boardInk">{{
                 counter.value
               }}</span>
               <span
-                class="text-boardInk2 font-mono text-xs uppercase tracking-wider"
+                class="font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >{{ counter.label }}</span
               >
             </a>
@@ -67,39 +67,39 @@
 <!-- Last games, each opening its editor. -->
 <section aria-labelledby="admin-derniers-matchs" class="pt-8">
   <div
-    class="border-boardLine flex items-center justify-between gap-4 border-b"
+    class="flex items-center justify-between gap-4 border-b border-boardLine"
   >
     <h2
       id="admin-derniers-matchs"
-      class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+      class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
     >
       Derniers matchs
     </h2>
     <a
       routerLink="/admin/fifa/games"
-      class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+      class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
       >Tous les matchs</a
     >
   </div>
   @switch (gamesState) {
     @case ("loading") {
-      <ul class="divide-boardLine divide-y" aria-busy="true">
+      <ul class="divide-y divide-boardLine" aria-busy="true">
         @for (row of skeletonRows; track row) {
           <li class="flex items-center justify-center gap-4 py-4">
-            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-8 w-20 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
           </li>
         }
       </ul>
     }
     @case ("error") {
       <div class="py-6" role="alert">
-        <p class="text-boardInk2 text-sm">Impossible de charger les matchs.</p>
+        <p class="text-sm text-boardInk2">Impossible de charger les matchs.</p>
         <button
           type="button"
           (click)="loadGames()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -107,9 +107,9 @@
     }
     @default {
       @if (games.length === 0) {
-        <p class="text-boardInk2 py-6 text-sm">Aucun match pour l'instant.</p>
+        <p class="py-6 text-sm text-boardInk2">Aucun match pour l'instant.</p>
       } @else {
-        <ul class="divide-boardLine divide-y">
+        <ul class="divide-y divide-boardLine">
           @for (game of games; track game.id) {
             <li>
               <app-game-row

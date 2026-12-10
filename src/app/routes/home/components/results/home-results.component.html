@@ -1,16 +1,16 @@
 <section aria-labelledby="accueil-resultats">
   <div
-    class="border-boardLine flex items-center justify-between gap-4 border-b"
+    class="flex items-center justify-between gap-4 border-b border-boardLine"
   >
     <h2
       id="accueil-resultats"
-      class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+      class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
     >
       Résultats
     </h2>
     <a
       routerLink="/fifa"
-      class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+      class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
     >
       Tous les matchs
       <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
@@ -19,25 +19,25 @@
 
   @switch (state) {
     @case ("loading") {
-      <ul class="divide-boardLine divide-y" aria-busy="true">
+      <ul class="divide-y divide-boardLine" aria-busy="true">
         @for (row of skeletonRows; track row) {
           <li class="flex items-center justify-center gap-4 py-4">
-            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-8 w-20 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-8 w-20 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-24 animate-pulse rounded bg-boardDot"></div>
           </li>
         }
       </ul>
     }
     @case ("error") {
       <div class="py-6" role="alert">
-        <p class="text-boardInk2 text-sm">
+        <p class="text-sm text-boardInk2">
           Impossible de charger les résultats.
         </p>
         <button
           type="button"
           (click)="retry.emit()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -45,11 +45,11 @@
     }
     @default {
       @if (games.length === 0) {
-        <p class="text-boardInk2 py-6 text-sm">
+        <p class="py-6 text-sm text-boardInk2">
           Pas d'autre résultat pour l'instant.
         </p>
       } @else {
-        <ul class="divide-boardLine divide-y">
+        <ul class="divide-y divide-boardLine">
           @for (game of games; track game.id) {
             <li><app-game-row [game]="game"></app-game-row></li>
           }

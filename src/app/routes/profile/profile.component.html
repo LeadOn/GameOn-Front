@@ -6,16 +6,16 @@
       <div aria-busy="true" aria-label="Chargement du profil">
         <div class="flex items-center gap-5">
           <div
-            class="bg-boardDot size-20 animate-pulse rounded lg:size-24"
+            class="size-20 animate-pulse rounded bg-boardDot lg:size-24"
           ></div>
           <div class="space-y-3">
-            <div class="bg-boardDot h-7 w-40 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-4 w-56 animate-pulse rounded"></div>
+            <div class="h-7 w-40 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-56 animate-pulse rounded bg-boardDot"></div>
           </div>
         </div>
         <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div class="bg-boardDot h-96 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
+          <div class="h-96 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-48 animate-pulse rounded bg-boardDot"></div>
         </div>
       </div>
     } @else {
@@ -25,7 +25,7 @@
       >
         <div class="flex min-w-0 items-center gap-5">
           <div
-            class="bg-boardDot grid size-20 shrink-0 place-items-center overflow-hidden rounded lg:size-24"
+            class="grid size-20 shrink-0 place-items-center overflow-hidden rounded bg-boardDot lg:size-24"
           >
             @if (picturePreview) {
               <img
@@ -41,7 +41,7 @@
               />
             } @else {
               <span
-                class="font-led text-team1 text-3xl font-black lg:text-4xl"
+                class="font-led text-3xl font-black text-team1 lg:text-4xl"
                 aria-hidden="true"
                 >{{ initials(player.nickname) }}</span
               >
@@ -49,13 +49,13 @@
           </div>
           <div class="min-w-0">
             <h1
-              class="text-boardInk truncate text-2xl font-bold tracking-tight lg:text-3xl"
+              class="truncate text-2xl font-bold tracking-tight text-boardInk lg:text-3xl"
             >
               {{ player.nickname }}
             </h1>
-            <p class="text-boardInk2 mt-1 truncate">{{ player.fullName }}</p>
+            <p class="mt-1 truncate text-boardInk2">{{ player.fullName }}</p>
             <p
-              class="text-boardInk3 mt-2 font-mono text-xs uppercase tracking-wider"
+              class="mt-2 font-mono text-xs tracking-wider text-boardInk3 uppercase"
             >
               Dans le crew depuis {{ player.createdOn | date: "MMMM y" }}
             </p>
@@ -64,7 +64,7 @@
 
         <a
           [routerLink]="['/player', player.id]"
-          class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="inline-flex min-h-11 items-center gap-2 font-mono text-xs tracking-wider text-boardInk uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Mes statistiques
           <fa-icon [icon]="arrowIcon" aria-hidden="true"></fa-icon>
@@ -72,7 +72,7 @@
       </header>
 
       <div
-        class="border-boardLine divide-boardLine mt-6 grid items-start divide-y border-y lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:divide-x lg:divide-y-0"
+        class="mt-6 grid items-start divide-y divide-boardLine border-y border-boardLine lg:mt-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:divide-x lg:divide-y-0"
       >
         <!-- Identity: nickname, full name, picture -->
         <section
@@ -81,7 +81,7 @@
         >
           <h2
             id="profil-identite"
-            class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+            class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
           >
             Identité
           </h2>
@@ -96,7 +96,7 @@
               <div>
                 <label
                   for="profil-pseudo"
-                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >Pseudo</label
                 >
                 <input
@@ -106,7 +106,7 @@
                   autocomplete="nickname"
                   maxlength="100"
                   aria-describedby="profil-pseudo-aide"
-                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+                  class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
                   [attr.aria-invalid]="
                     form.controls.nickname.touched &&
                     form.controls.nickname.invalid
@@ -116,13 +116,13 @@
                   form.controls.nickname.touched &&
                   form.controls.nickname.hasError("required")
                 ) {
-                  <p id="profil-pseudo-aide" class="text-team2 mt-2 text-sm">
+                  <p id="profil-pseudo-aide" class="mt-2 text-sm text-team2">
                     Le pseudo ne peut pas être vide.
                   </p>
                 } @else {
                   <p
                     id="profil-pseudo-aide"
-                    class="text-boardInk3 mt-2 text-sm"
+                    class="mt-2 text-sm text-boardInk3"
                   >
                     Affiché sur les matchs et les classements.
                   </p>
@@ -132,7 +132,7 @@
               <div>
                 <label
                   for="profil-nom"
-                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >Nom complet</label
                 >
                 <input
@@ -142,7 +142,7 @@
                   autocomplete="name"
                   maxlength="100"
                   aria-describedby="profil-nom-aide"
-                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+                  class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
                   [attr.aria-invalid]="
                     form.controls.fullName.touched &&
                     form.controls.fullName.invalid
@@ -152,11 +152,11 @@
                   form.controls.fullName.touched &&
                   form.controls.fullName.hasError("required")
                 ) {
-                  <p id="profil-nom-aide" class="text-team2 mt-2 text-sm">
+                  <p id="profil-nom-aide" class="mt-2 text-sm text-team2">
                     Le nom complet ne peut pas être vide.
                   </p>
                 } @else {
-                  <p id="profil-nom-aide" class="text-boardInk3 mt-2 text-sm">
+                  <p id="profil-nom-aide" class="mt-2 text-sm text-boardInk3">
                     Visible par le crew sur votre fiche.
                   </p>
                 }
@@ -166,7 +166,7 @@
             <div>
               <span
                 id="profil-photo"
-                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                class="mb-2 block font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Photo de profil</span
               >
               <div class="flex flex-wrap items-center gap-3">
@@ -183,19 +183,19 @@
                 <label
                   id="profil-photo-bouton"
                   for="profil-photo-fichier"
-                  class="border-boardLine text-boardInk hover:border-boardInk2 peer-focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center gap-3 rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2"
+                  class="inline-flex min-h-11 cursor-pointer items-center gap-3 rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-team1 hover:border-boardInk2"
                 >
                   <fa-icon [icon]="cameraIcon" aria-hidden="true"></fa-icon>
                   {{ pictureFile ? "Changer d'image" : "Choisir une image" }}
                 </label>
                 @if (pictureFile) {
-                  <span class="text-boardInk2 min-w-0 truncate text-sm">{{
+                  <span class="min-w-0 truncate text-sm text-boardInk2">{{
                     pictureFile.name
                   }}</span>
                   <button
                     type="button"
                     (click)="cancelPicture(pictureInput)"
-                    class="text-boardInk3 hover:text-boardInk focus-visible:outline-team1 min-h-11 cursor-pointer px-1 font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+                    class="min-h-11 cursor-pointer px-1 font-mono text-xs tracking-wider text-boardInk3 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
                   >
                     Annuler
                   </button>
@@ -204,13 +204,13 @@
               @if (pictureError) {
                 <p
                   id="profil-photo-aide"
-                  class="text-team2 mt-2 text-sm"
+                  class="mt-2 text-sm text-team2"
                   role="alert"
                 >
                   {{ pictureError }}
                 </p>
               } @else {
-                <p id="profil-photo-aide" class="text-boardInk3 mt-2 text-sm">
+                <p id="profil-photo-aide" class="mt-2 text-sm text-boardInk3">
                   PNG, JPG, WebP ou GIF. Image carrée de préférence : elle est
                   recadrée au centre.
                 </p>
@@ -218,7 +218,7 @@
             </div>
 
             <div
-              class="border-boardLine flex flex-col-reverse gap-4 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
+              class="flex flex-col-reverse gap-4 border-t border-boardLine pt-5 sm:flex-row sm:items-center sm:justify-between"
             >
               <p
                 class="text-sm"
@@ -231,7 +231,7 @@
               <button
                 type="submit"
                 [disabled]="!canSave"
-                class="bg-team1 text-onTeam1 focus-visible:outline-team1 disabled:bg-boardDot disabled:text-boardInk3 inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:hover:opacity-100"
+                class="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1 disabled:cursor-not-allowed disabled:bg-boardDot disabled:text-boardInk3 disabled:hover:opacity-100"
               >
                 {{ saving ? "Enregistrement…" : "Enregistrer" }}
               </button>
@@ -239,12 +239,12 @@
           </form>
         </section>
 
-        <div class="divide-boardLine divide-y lg:pl-6">
+        <div class="divide-y divide-boardLine lg:pl-6">
           <!-- Theme -->
           <section aria-labelledby="profil-apparence" class="py-6">
             <h2
               id="profil-apparence"
-              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Apparence
             </h2>
@@ -252,7 +252,7 @@
               <div
                 role="radiogroup"
                 aria-labelledby="profil-apparence"
-                class="border-boardLine bg-board grid grid-cols-2 gap-1 rounded border p-1 font-mono text-[13px] uppercase tracking-wider"
+                class="grid grid-cols-2 gap-1 rounded border border-boardLine bg-board p-1 font-mono text-[13px] tracking-wider uppercase"
               >
                 @for (option of themeOptions; track option.value) {
                   <button
@@ -262,14 +262,14 @@
                       (themeService.theme$ | async) === option.value
                     "
                     (click)="setTheme(option.value)"
-                    class="text-boardInk2 hover:text-boardInk aria-checked:bg-boardInk aria-checked:text-board focus-visible:outline-team1 inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-sm transition-colors focus-visible:outline-2"
+                    class="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-sm text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1 aria-checked:bg-boardInk aria-checked:text-board"
                   >
                     <fa-icon [icon]="option.icon" aria-hidden="true"></fa-icon>
                     {{ option.label }}
                   </button>
                 }
               </div>
-              <p class="text-boardInk3 mt-3 text-sm">
+              <p class="mt-3 text-sm text-boardInk3">
                 Retenu sur cet appareil.
               </p>
             </div>
@@ -280,15 +280,15 @@
             <section aria-labelledby="profil-admin" class="py-6">
               <h2
                 id="profil-admin"
-                class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+                class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
               >
                 Administration
               </h2>
-              <ul class="divide-boardLine divide-y">
+              <ul class="divide-y divide-boardLine">
                 <li>
                   <a
                     routerLink="/admin"
-                    class="text-boardInk hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex min-h-14 items-center gap-3 px-2 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+                    class="-mx-2 flex min-h-14 items-center gap-3 px-2 text-boardInk transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1"
                   >
                     <fa-icon
                       [icon]="adminIcon"
@@ -307,7 +307,7 @@
                   <button
                     type="button"
                     (click)="copyToken()"
-                    class="text-boardInk hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 px-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2"
+                    class="-mx-2 flex min-h-14 w-[calc(100%+1rem)] cursor-pointer items-center gap-3 px-2 text-left text-boardInk transition-colors hover:bg-boardPanel focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1"
                   >
                     <fa-icon
                       [icon]="keyIcon"
@@ -316,7 +316,7 @@
                     ></fa-icon>
                     <span class="flex-1">Copier le jeton d'accès</span>
                     <span
-                      class="font-mono text-xs uppercase tracking-wider"
+                      class="font-mono text-xs tracking-wider uppercase"
                       [class.text-team1]="tokenCopied"
                       [class.text-boardInk3]="!tokenCopied"
                       aria-live="polite"
@@ -332,19 +332,19 @@
           <section aria-labelledby="profil-session" class="py-6">
             <h2
               id="profil-session"
-              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Session
             </h2>
             <div class="pt-5">
-              <p class="text-boardInk2 text-sm">
+              <p class="text-sm text-boardInk2">
                 Vous restez connecté sur cet appareil, même après avoir fermé
                 l'onglet.
               </p>
               <button
                 type="button"
                 (click)="logout()"
-                class="border-team2 text-team2 hover:bg-team2/10 focus-visible:outline-team2 mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-3 rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                class="mt-4 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-3 rounded border border-team2 px-4 font-mono text-[13px] tracking-wider text-team2 uppercase transition-colors hover:bg-team2/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team2"
               >
                 <fa-icon [icon]="logoutIcon" aria-hidden="true"></fa-icon>
                 Se déconnecter

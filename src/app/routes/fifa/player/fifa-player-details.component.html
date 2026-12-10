@@ -2,7 +2,7 @@
 <div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
   <a
     routerLink="/fifa"
-    class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+    class="mb-3 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs tracking-wider text-boardInk2 uppercase transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
   >
     <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
     Fil des matchs
@@ -13,35 +13,35 @@
       <div aria-busy="true" aria-label="Chargement du joueur">
         <div class="flex items-center gap-5 pb-6">
           <div
-            class="bg-boardDot size-20 animate-pulse rounded lg:size-24"
+            class="size-20 animate-pulse rounded bg-boardDot lg:size-24"
           ></div>
           <div class="space-y-3">
-            <div class="bg-boardDot h-7 w-40 animate-pulse rounded"></div>
-            <div class="bg-boardDot h-4 w-56 animate-pulse rounded"></div>
+            <div class="h-7 w-40 animate-pulse rounded bg-boardDot"></div>
+            <div class="h-4 w-56 animate-pulse rounded bg-boardDot"></div>
           </div>
         </div>
-        <div class="border-boardLine grid gap-6 border-t py-6 lg:grid-cols-2">
-          <div class="bg-boardDot h-40 animate-pulse rounded"></div>
-          <div class="bg-boardDot h-40 animate-pulse rounded"></div>
+        <div class="grid gap-6 border-t border-boardLine py-6 lg:grid-cols-2">
+          <div class="h-40 animate-pulse rounded bg-boardDot"></div>
+          <div class="h-40 animate-pulse rounded bg-boardDot"></div>
         </div>
       </div>
     }
 
     @case ("missing") {
-      <section class="border-boardLine border-y py-12 text-center">
+      <section class="border-y border-boardLine py-12 text-center">
         <p
-          class="font-led text-boardInk3 text-6xl font-black"
+          class="font-led text-6xl font-black text-boardInk3"
           aria-hidden="true"
         >
           ???
         </p>
-        <h1 class="text-boardInk mt-4 text-xl font-bold">Joueur introuvable</h1>
-        <p class="text-boardInk2 mt-2">
+        <h1 class="mt-4 text-xl font-bold text-boardInk">Joueur introuvable</h1>
+        <p class="mt-2 text-boardInk2">
           Ce joueur n'existe pas ou n'est plus dans le crew.
         </p>
         <a
           routerLink="/fifa"
-          class="bg-team1 text-onTeam1 focus-visible:outline-team1 mt-5 inline-flex min-h-11 items-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-5 inline-flex min-h-11 items-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Voir les matchs
         </a>
@@ -49,13 +49,13 @@
     }
 
     @case ("error") {
-      <section class="border-boardLine border-y py-10 text-center" role="alert">
-        <h1 class="text-boardInk text-xl font-bold">Fiche joueur</h1>
-        <p class="text-boardInk2 mt-2">Impossible de charger ce joueur.</p>
+      <section class="border-y border-boardLine py-10 text-center" role="alert">
+        <h1 class="text-xl font-bold text-boardInk">Fiche joueur</h1>
+        <p class="mt-2 text-boardInk2">Impossible de charger ce joueur.</p>
         <button
           type="button"
           (click)="loadPage()"
-          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
         >
           Réessayer
         </button>
@@ -67,7 +67,7 @@
         <!-- Who -->
         <header class="flex min-w-0 items-center gap-5 pb-6">
           <div
-            class="bg-boardDot grid size-20 shrink-0 place-items-center overflow-hidden rounded lg:size-24"
+            class="grid size-20 shrink-0 place-items-center overflow-hidden rounded bg-boardDot lg:size-24"
           >
             @if (hasPicture(player)) {
               <img
@@ -77,7 +77,7 @@
               />
             } @else {
               <span
-                class="font-led text-team1 text-3xl font-black lg:text-4xl"
+                class="font-led text-3xl font-black text-team1 lg:text-4xl"
                 aria-hidden="true"
                 >{{ initials(player.nickname) }}</span
               >
@@ -85,15 +85,15 @@
           </div>
           <div class="min-w-0">
             <h1
-              class="text-boardInk truncate text-2xl font-bold tracking-tight lg:text-3xl"
+              class="truncate text-2xl font-bold tracking-tight text-boardInk lg:text-3xl"
             >
               {{ player.nickname }}
             </h1>
             @if (player.fullName) {
-              <p class="text-boardInk2 mt-1 truncate">{{ player.fullName }}</p>
+              <p class="mt-1 truncate text-boardInk2">{{ player.fullName }}</p>
             }
             <p
-              class="text-boardInk3 mt-2 font-mono text-xs uppercase tracking-wider"
+              class="mt-2 font-mono text-xs tracking-wider text-boardInk3 uppercase"
             >
               Dans le crew depuis {{ player.createdOn | date: "MMMM y" }}
               @if (player.archived) {
@@ -108,11 +108,11 @@
         @if (player.tournamentsWon?.length) {
           <section
             aria-labelledby="joueur-palmares"
-            class="border-boardLine flex flex-wrap items-center gap-x-6 gap-y-1 border-t py-3"
+            class="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-boardLine py-3"
           >
             <h2
               id="joueur-palmares"
-              class="text-boardInk flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider"
+              class="flex items-center gap-2 font-mono text-xs font-bold tracking-wider text-boardInk uppercase"
             >
               <fa-icon
                 [icon]="trophyIcon"
@@ -126,7 +126,7 @@
                 <li>
                   <a
                     [routerLink]="['/fifa/tournaments', tournament.id]"
-                    class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+                    class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1"
                     >{{ tournament.name }}</a
                   >
                 </li>
@@ -138,15 +138,15 @@
         <!-- Season record -->
         <section
           aria-labelledby="joueur-bilan"
-          class="border-boardLine border-y py-6"
+          class="border-y border-boardLine py-6"
           [attr.aria-busy]="statsState === 'loading'"
         >
           <div
-            class="border-boardLine flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b pb-3"
+            class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-boardLine pb-3"
           >
             <h2
               id="joueur-bilan"
-              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Bilan
               @if (seasonName) {
@@ -156,14 +156,14 @@
             <div class="flex items-center gap-3">
               <label
                 for="joueur-saison"
-                class="text-boardInk2 font-mono text-xs uppercase tracking-wider"
+                class="font-mono text-xs tracking-wider text-boardInk2 uppercase"
                 >Saison</label
               >
               <select
                 id="joueur-saison"
                 [ngModel]="seasonId"
                 (ngModelChange)="selectSeason($event)"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 rounded border pl-3 pr-9 transition-colors focus:outline-1"
+                class="h-11 rounded border border-boardLine bg-board pr-9 pl-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1"
               >
                 @for (season of seasons; track season.id) {
                   <option [value]="season.id">{{ season.name }}</option>
@@ -174,19 +174,19 @@
 
           @if (statsState === "loading") {
             <div class="flex gap-6 pt-6" aria-label="Chargement du bilan">
-              <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
-              <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
-              <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
+              <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+              <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
+              <div class="h-16 w-20 animate-pulse rounded bg-boardDot"></div>
             </div>
           } @else if (statsState === "error") {
             <div class="pt-6" role="alert">
-              <p class="text-boardInk2 text-sm">
+              <p class="text-sm text-boardInk2">
                 Impossible de charger le bilan de cette saison.
               </p>
               <button
                 type="button"
                 (click)="loadStats()"
-                class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
               >
                 Réessayer
               </button>
@@ -199,7 +199,7 @@
               <div
                 role="radiogroup"
                 aria-label="Plateforme"
-                class="flex flex-wrap gap-x-1 pt-4 font-mono text-xs uppercase tracking-wider"
+                class="flex flex-wrap gap-x-1 pt-4 font-mono text-xs tracking-wider uppercase"
               >
                 @for (p of platforms; track p.platform.id) {
                   <button
@@ -207,7 +207,7 @@
                     role="radio"
                     [attr.aria-checked]="p.platform.id === record.platform.id"
                     (click)="selectPlatform(p.platform.id)"
-                    class="text-boardInk2 hover:text-boardInk aria-checked:bg-boardInk aria-checked:text-board focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded px-3 transition-colors focus-visible:outline-2"
+                    class="inline-flex min-h-11 cursor-pointer items-center rounded px-3 text-boardInk2 transition-colors hover:text-boardInk focus-visible:outline-2 focus-visible:outline-team1 aria-checked:bg-boardInk aria-checked:text-board"
                   >
                     {{ p.platform.name }}
                   </button>
@@ -216,47 +216,47 @@
             }
 
             @if (empty) {
-              <p class="text-boardInk2 pt-6">
+              <p class="pt-6 text-boardInk2">
                 {{ emptyLabel(record) }}
               </p>
             } @else {
               <div
-                class="divide-boardLine grid divide-y pt-2 lg:grid-cols-[auto_minmax(0,1fr)] lg:divide-x lg:divide-y-0"
+                class="grid divide-y divide-boardLine pt-2 lg:grid-cols-[auto_minmax(0,1fr)] lg:divide-x lg:divide-y-0"
               >
                 <!-- V / N / D in LED digits -->
                 <dl class="grid grid-cols-3 gap-6 py-4 lg:pr-10">
                   <div class="flex flex-col-reverse">
                     <dt
-                      class="text-boardInk2 mt-2 font-mono text-xs uppercase tracking-wider"
+                      class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                     >
                       Victoires
                     </dt>
                     <dd
-                      class="font-led text-boardInk text-5xl font-black leading-none lg:text-6xl"
+                      class="font-led text-5xl leading-none font-black text-boardInk lg:text-6xl"
                     >
                       {{ pad(record.wins) }}
                     </dd>
                   </div>
                   <div class="flex flex-col-reverse">
                     <dt
-                      class="text-boardInk2 mt-2 font-mono text-xs uppercase tracking-wider"
+                      class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                     >
                       Nuls
                     </dt>
                     <dd
-                      class="font-led text-boardInk3 text-5xl font-black leading-none lg:text-6xl"
+                      class="font-led text-5xl leading-none font-black text-boardInk3 lg:text-6xl"
                     >
                       {{ pad(record.draws) }}
                     </dd>
                   </div>
                   <div class="flex flex-col-reverse">
                     <dt
-                      class="text-boardInk2 mt-2 font-mono text-xs uppercase tracking-wider"
+                      class="mt-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                     >
                       Défaites
                     </dt>
                     <dd
-                      class="font-led text-team2 text-5xl font-black leading-none lg:text-6xl"
+                      class="font-led text-5xl leading-none font-black text-team2 lg:text-6xl"
                     >
                       {{ pad(record.losses) }}
                     </dd>
@@ -286,7 +286,7 @@
                         class="grid grid-cols-[5.5rem_auto_3.5rem] items-center justify-start gap-3"
                       >
                         <dt
-                          class="text-boardInk2 font-mono text-xs uppercase tracking-wider"
+                          class="font-mono text-xs tracking-wider text-boardInk2 uppercase"
                         >
                           {{ rate.label }}
                         </dt>
@@ -305,7 +305,7 @@
                             }
                           </span>
                           <span
-                            class="text-boardInk text-right font-mono text-sm"
+                            class="text-right font-mono text-sm text-boardInk"
                             >{{ rate.value | number: "1.0-0" }} %</span
                           >
                         </dd>
@@ -314,11 +314,11 @@
                   </dl>
 
                   <dl
-                    class="border-boardLine mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t pt-3 font-mono text-xs uppercase tracking-wider"
+                    class="mt-4 flex flex-wrap gap-x-6 gap-y-1 border-t border-boardLine pt-3 font-mono text-xs tracking-wider uppercase"
                   >
                     <div class="flex gap-2">
                       <dt class="text-boardInk2">Buts</dt>
-                      <dd class="text-boardInk font-bold">
+                      <dd class="font-bold text-boardInk">
                         {{ record.goalsGiven }}:{{ record.goalsTaken }}
                       </dd>
                     </div>
@@ -335,7 +335,7 @@
                     </div>
                     <div class="flex gap-2">
                       <dt class="text-boardInk2">Par match</dt>
-                      <dd class="text-boardInk font-bold">
+                      <dd class="font-bold text-boardInk">
                         {{ record.averageGoalGiven | number: "1.0-1" }}:{{
                           record.averageGoalTaken | number: "1.0-1"
                         }}
@@ -343,7 +343,7 @@
                     </div>
                     <div class="flex gap-2">
                       <dt class="text-boardInk2">Matchs</dt>
-                      <dd class="text-boardInk font-bold">
+                      <dd class="font-bold text-boardInk">
                         {{ played(record) }}
                       </dd>
                     </div>
@@ -359,7 +359,7 @@
           <section aria-labelledby="joueur-equipes" class="pt-6">
             <h2
               id="joueur-equipes"
-              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Équipes
               @if (seasonName) {
@@ -367,19 +367,19 @@
               }
             </h2>
             <div
-              class="border-boardLine divide-boardLine grid divide-y border-b md:grid-cols-3 md:divide-x md:divide-y-0"
+              class="grid divide-y divide-boardLine border-b border-boardLine md:grid-cols-3 md:divide-x md:divide-y-0"
             >
               @for (list of teamLists; track list.title) {
                 <div class="py-4 md:px-5 md:first:pl-0 md:last:pr-0">
                   <h3
-                    class="text-boardInk2 border-boardLine border-b pb-2 font-mono text-xs uppercase tracking-wider"
+                    class="border-b border-boardLine pb-2 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                   >
                     {{ list.title }}
                   </h3>
                   @if (list.teams.length === 0) {
-                    <p class="text-boardInk3 py-3 text-sm">Aucune.</p>
+                    <p class="py-3 text-sm text-boardInk3">Aucune.</p>
                   } @else {
-                    <ol class="divide-boardLine divide-y">
+                    <ol class="divide-y divide-boardLine">
                       @for (entry of list.teams.slice(0, 5); track $index) {
                         <li class="flex min-h-12 items-center gap-3 py-2">
                           <img
@@ -388,14 +388,14 @@
                             class="size-6 shrink-0 object-contain"
                           />
                           <span
-                            class="text-boardInk min-w-0 flex-1 truncate font-semibold"
+                            class="min-w-0 flex-1 truncate font-semibold text-boardInk"
                             >{{ entry.fifaTeam?.name ?? "?" }}</span
                           >
                           <span
-                            class="text-boardInk2 shrink-0 font-mono text-xs uppercase tracking-wider"
+                            class="shrink-0 font-mono text-xs tracking-wider text-boardInk2 uppercase"
                           >
                             <b
-                              class="font-led text-boardInk text-lg font-black"
+                              class="font-led text-lg font-black text-boardInk"
                               >{{ entry.numberOfGames }}</b
                             >
                             {{
@@ -421,11 +421,11 @@
           [attr.aria-busy]="gamesState === 'loading'"
         >
           <div
-            class="border-boardLine flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b pb-3"
+            class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-boardLine pb-3"
           >
             <h2
               id="joueur-matchs"
-              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+              class="font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
             >
               Derniers matchs
               @if (gamesState === "ready" && games.length > 0) {
@@ -450,7 +450,7 @@
                   }
                 </div>
                 <span
-                  class="text-boardInk3 hidden font-mono text-[11px] uppercase tracking-wider sm:inline"
+                  class="hidden font-mono text-[11px] tracking-wider text-boardInk3 uppercase sm:inline"
                   aria-hidden="true"
                   >ancien → récent</span
                 >
@@ -460,17 +460,17 @@
 
           @switch (gamesState) {
             @case ("loading") {
-              <ul class="divide-boardLine divide-y">
+              <ul class="divide-y divide-boardLine">
                 @for (row of skeletonRows; track row) {
                   <li class="flex items-center justify-center gap-4 py-4">
                     <div
-                      class="bg-boardDot h-4 w-24 animate-pulse rounded"
+                      class="h-4 w-24 animate-pulse rounded bg-boardDot"
                     ></div>
                     <div
-                      class="bg-boardDot h-8 w-20 animate-pulse rounded"
+                      class="h-8 w-20 animate-pulse rounded bg-boardDot"
                     ></div>
                     <div
-                      class="bg-boardDot h-4 w-24 animate-pulse rounded"
+                      class="h-4 w-24 animate-pulse rounded bg-boardDot"
                     ></div>
                   </li>
                 }
@@ -478,13 +478,13 @@
             }
             @case ("error") {
               <div class="py-6" role="alert">
-                <p class="text-boardInk2 text-sm">
+                <p class="text-sm text-boardInk2">
                   Impossible de charger les derniers matchs.
                 </p>
                 <button
                   type="button"
                   (click)="loadGames()"
-                  class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  class="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border border-boardLine px-4 font-mono text-[13px] tracking-wider text-boardInk uppercase transition-colors hover:border-boardInk2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
                 >
                   Réessayer
                 </button>
@@ -492,11 +492,11 @@
             }
             @default {
               @if (games.length === 0) {
-                <p class="text-boardInk2 py-6 text-sm">
+                <p class="py-6 text-sm text-boardInk2">
                   {{ player.nickname }} n'a pas encore joué de match.
                 </p>
               } @else {
-                <ul class="divide-boardLine divide-y">
+                <ul class="divide-y divide-boardLine">
                   @for (game of games; track game.id) {
                     <li><app-game-row [game]="game"></app-game-row></li>
                   }
