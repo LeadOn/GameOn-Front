@@ -7,7 +7,6 @@ import { LoadingSpinnerComponent } from '../components/loading-spinner/loading-s
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SuccessAlertComponent } from '../components/success-alert/success-alert.component';
-import { FifaStatComponent } from '../components/fifa-stat/fifa-stat.component';
 import { CommonPageHeaderComponent } from '../components/common-page-header/common-page-header.component';
 import { InfoMessageComponent } from '../components/info-message/info-message.component';
 import { PillComponent } from '../components/pill/pill.component';
@@ -26,7 +25,6 @@ import { GameRowComponent } from '../components/game-row/game-row.component';
 
     /* FIFA related components */
     FifaGameHistoryCardComponent,
-    FifaStatComponent,
     GameRowComponent,
 
     /* Components */
@@ -62,7 +60,6 @@ import { GameRowComponent } from '../components/game-row/game-row.component';
 
     /* FIFA related components */
     FifaGameHistoryCardComponent,
-    FifaStatComponent,
     GameRowComponent,
 
     /* Other components */

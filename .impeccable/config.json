@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-10T09:15:29.316Z",
         "reason": "Claude: the crest and avatar imgs get their src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/global-stats/fifa-global-stats.component.html"
+        ],
+        "createdAt": "2026-12-10T09:20:31.218Z",
+        "reason": "Claude: the avatar img gets its src through Angular's [src] binding, not a missing src"
       }
     ]
   }

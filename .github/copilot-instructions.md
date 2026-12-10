@@ -70,7 +70,13 @@ footer, tab bar with a central "declare a match" button on mobile):
   are rendered, with `rel="noopener noreferrer"`) and, for `gameon_admin`, edit and delete with an
   inline confirmation. States: loading, error with "Réessayer", and "Match introuvable" for a
   404 / 400 or a bad id.
-  Also `/fifa/global-stats` (games played, best and worst player), `/fifa/create` (declare a match,
+  `/fifa/global-stats` (`FifaGlobalStatsComponent`, redesigned in v9): the number of games ever
+  played in LED digits, then the best and the worst player of the current season
+  (`/common/global/stats` + `/fifa/season/current` for the label), each with V / N / D and the rate
+  that ranks them as a 20-dot bar. The API ranks by win rate and loss rate of the current season
+  with no minimum of games, so the page says so; when nobody has played this season it shows
+  "Pas encore de classement" (the API then returns the same player twice, at 0 %).
+  Also `/fifa/create` (declare a match,
   `default-roles-gameon` required), `/fifa/tournaments` and
   `/fifa/tournaments/:id` (a tournament: state pill, details, rules, sign-up with a FIFA team,
   players' table, my games to play, planned and played games, the Challonge bracket embedded in an
@@ -124,7 +130,7 @@ src/
     shared/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
       components/                          arrow-btn, changelog-card, common-page-header, game-row,
-                                           feedback-modal, fifa-stat, info-message, loading-spinner(-tiny),
+                                           feedback-modal, info-message, loading-spinner(-tiny),
                                            pill, player-card, success-alert, theme-toggle
       services/common/                     changelog, common (home + global stats), highlight,
                                            platform, player, theme
@@ -234,8 +240,8 @@ There is no design system yet. What exists is the accumulation of several passes
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
 The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
-the match sheet (`/fifa/details/:id`), the profile page (`/player/me`) and the player page
-(`/player/:id`) are done, the other pages are not. A list of games uses the
+the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
+(`/player/:id`) and the global stats (`/fifa/global-stats`) are done, the other pages are not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
