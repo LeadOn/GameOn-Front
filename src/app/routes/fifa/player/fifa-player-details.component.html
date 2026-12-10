@@ -163,7 +163,7 @@
                 id="joueur-saison"
                 [ngModel]="seasonId"
                 (ngModelChange)="selectSeason($event)"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 rounded border px-3 transition-colors focus:outline-1"
+                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 rounded border pl-3 pr-9 transition-colors focus:outline-1"
               >
                 @for (season of seasons; track season.id) {
                   <option [value]="season.id">{{ season.name }}</option>

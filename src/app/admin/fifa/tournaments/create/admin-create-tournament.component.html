@@ -77,7 +77,7 @@
       <select
         id="tournoi-etat"
         formControlName="state"
-        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
       >
         @for (state of states; track state) {
           <option [ngValue]="state">{{ stateLabel(state) }}</option>

@@ -167,7 +167,7 @@
                 <select
                   id="tournoi-etat"
                   formControlName="state"
-                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
                 >
                   @for (option of states; track option) {
                     <option [ngValue]="option">{{ stateLabel(option) }}</option>
@@ -304,7 +304,7 @@
               <select
                 id="tournoi-vainqueur"
                 formControlName="winnerId"
-                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1 sm:max-w-sm"
+                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1 sm:max-w-sm"
               >
                 <option [ngValue]="null">Aucun pour l'instant</option>
                 @for (entry of players; track entry.player.id) {

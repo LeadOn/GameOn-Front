@@ -27,8 +27,8 @@ Valorant code here: link out to the sister sites instead.
 
 - Angular 22.2 (`@angular/build:application`, esbuild), **NgModule-based** (not standalone)
 - TypeScript ~6.0, `strict` on, `experimentalDecorators` on
-- Tailwind CSS v4 through `@tailwindcss/postcss`, with a legacy `tailwind.config.js` loaded by
-  `@config` in `src/styles.css` (it only registers the Flowbite plugin, which nothing uses)
+- Tailwind CSS v4 through `@tailwindcss/postcss`, configured in CSS only (`@theme` in
+  `src/styles.css`, no `tailwind.config.js`, no plugin; Flowbite was removed in v9)
 - `tailwindcss-animated` for the `animate-fade` / `animate-*` utilities
 - `@ngrx/store` (two slices, see "State")
 - `keycloak-angular` 22 + `keycloak-js` 26 (OIDC in the browser, `check-sso`, `offline_access`)
@@ -174,15 +174,14 @@ the stored offline tokens first), a ruled side navigation in mono capitals group
 - Admin pages follow the public vocabulary: a `pb-6` header (h1 + one line), ruled lists, the
   profile page's form fields, a save button with its result next to it (`role="status"` /
   `role="alert"`), loading skeletons, "Réessayer" and "… introuvable" states. A checkbox is drawn
-  as an LED (a `peer sr-only` input and a dot lit in `team2` or `team1`): the global stylesheet
-  removes native checkbox rendering.
+  as an LED (a `peer sr-only` input and a dot lit in `team2` or `team1`), never as a native box.
 
 ## Directory Layout
 
 ```
 src/
   index.html            theme bootstrap script, Google Fonts, favicons, PWA manifest
-  styles.css            Tailwind entry, @theme v9 tokens and their light overrides, nothing else
+  styles.css            Tailwind entry, @theme v9 tokens, their light overrides, form-control base
   environments/         environment.ts (dev) / environment.prod.ts (swapped by fileReplacements)
   app/
     app.module.ts       root module: Keycloak, bearer interceptor, NgRx, locale, service worker
@@ -306,7 +305,12 @@ There is no design system yet. What exists is the accumulation of several passes
   container and the layout's sticky header stops sticking.
 - Custom component tags are `display: inline` (no `:host { display: block }` anywhere): a margin
   or `space-y-*` on a component tag does nothing — wrap it in a `<div>` / `<section>`.
-- Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
+- Tailwind classes are sorted by `prettier-plugin-tailwindcss`, which reads the tokens from
+  `src/styles.css` (`tailwindStylesheet` in `.prettierrc`): run Prettier, do not hand-order.
+- Form controls: a `@layer base` block in `styles.css` removes native field chrome
+  (`appearance: none` on text-like inputs, textareas and selects) and draws a select's chevron in
+  `boardInk2`; a select therefore takes `pl-3 pr-9` so its text never runs under the chevron.
+  This block is the only rule outside `@theme`; do not grow it into component classes.
 
 The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
@@ -425,9 +429,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
   current LTS. The nginx image runs as root and has no `HEALTHCHECK`.
 - **Fonts**: Archivo, JetBrains Mono and Doto come from Google Fonts, a third-party request;
   self-host them along with the Content-Security-Policy work.
-- **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`,
-  `paypal.svg`.
-- **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
+- **Dead weight**: `heimerdinger.jpeg`, `doge.svg`, `eth.svg`, `paypal.svg`.
 
 ## Environment
 

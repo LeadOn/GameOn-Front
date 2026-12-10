@@ -65,7 +65,7 @@
           id="matchs-nombre"
           name="count"
           [(ngModel)]="form.count"
-          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
         >
           @for (n of countOptions; track n) {
             <option [ngValue]="n">{{ n }} matchs</option>
@@ -86,7 +86,7 @@
           [attr.aria-describedby]="
             platformsError ? 'matchs-plateforme-erreur' : null
           "
-          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+          class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
         >
           <option [ngValue]="0">Toutes</option>
           @for (platform of platforms; track platform.id) {

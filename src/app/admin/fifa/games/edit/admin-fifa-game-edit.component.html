@@ -184,7 +184,7 @@
             <select
               id="admin-match-plateforme"
               formControlName="platform"
-              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
             >
               @for (platform of platforms; track platform.id) {
                 <option [ngValue]="platform.id">{{ platform.name }}</option>
@@ -200,7 +200,7 @@
             <select
               id="admin-match-tournoi"
               formControlName="tournament"
-              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1"
             >
               <option [ngValue]="null">Aucun (match amical)</option>
               @for (tournament of tournaments; track tournament.id) {
@@ -218,7 +218,7 @@
               id="admin-match-phase"
               formControlName="phase"
               [attr.disabled]="inTournament ? null : true"
-              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1 disabled:opacity-50"
+              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border pl-3 pr-9 transition-colors focus:outline-1 disabled:opacity-50"
             >
               <option [ngValue]="null">Aucune</option>
               <option [ngValue]="1">Phase 1 (poules)</option>
