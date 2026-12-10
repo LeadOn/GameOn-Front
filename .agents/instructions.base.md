@@ -236,9 +236,10 @@ tokens and `.mp-card` / `.mp-panel`; do not invent other tokens or ad hoc colour
 frosted (`backdrop-blur`) bar. Sections sit on the page background and are split by 1 px
 `boardLine` rules: a full-width row takes `border-y` / `border-b`, side-by-side modules sit in a
 grid with `divide-boardLine divide-y lg:divide-x lg:divide-y-0` and `py-6 lg:pr-6` / `lg:pl-6`
-(see `routes/home/home.component.html`). A section heading is a row ruled below
-(`border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider`), its content starts at
-the page's left edge (no inner `px-5`). Items of a list are split by `divide-y`, never boxed one
+(see `routes/home/home.component.html`). A section heading is in
+`font-mono text-sm font-bold uppercase tracking-wider`; above a list, a table or a form it is a
+row ruled below (`border-b pb-3`), a small module (the home's "À jouer", "Ma saison",
+"Nouveautés") goes without. Content starts at the page's left edge (no inner `px-5`). Items of a list are split by `divide-y`, never boxed one
 by one; a clickable row overhangs by its hover padding (`-mx-2 px-2 hover:bg-boardPanel`) so its
 text stays aligned. Secondary navigation ("Tous les matchs", "Feuille de match") is an
 underlined mono link, not an outlined button; outlines are for real buttons. `boardPanel` is
