@@ -424,7 +424,8 @@ service worker files and `index.html`, a MIME type for `site.webmanifest`).
 
 # Known Gaps
 
-Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one change at a time.
+Found during the December 2026 audit (version 8.0.2); what is left after version 9.0.0. Fix them
+deliberately, one change at a time.
 
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
