@@ -240,7 +240,9 @@ migration; leave it unless you rewrite the expression.
 
 ### Routing and lazy loading
 
-- `fifa` and `admin` are lazy (`loadChildren`). Each lazy routing module wraps its children in a
+- `fifa` and `admin` are lazy (`loadChildren`); never import a lazy module in `AppModule`, which
+  would ship it in the initial bundle and merge its `forChild` routes into the root router (the
+  admin area did until v9: initial bundle 940 → 819 kB raw, admin chunk 123 kB). Each lazy routing module wraps its children in a
   layout component (`CommonLayoutComponent` for FIFA, `AdminLayoutComponent` for admin).
 - Role gating: `canActivate: [canActivateAuthRole]` with `data: { role: '<realm role>' }`.
   `default-roles-gameon` means "any signed-in player", `gameon_admin` means admin. A route without
@@ -416,9 +418,6 @@ service worker files and `index.html`, a MIME type for `site.webmanifest`).
 
 Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one change at a time.
 
-- **`AdminModule` is imported eagerly** in `AppModule.imports`, so the whole admin area ships in the
-  initial bundle (the lazy `admin-module` chunk is 94 bytes; initial bundle 942 kB raw, 216 kB
-  transferred). Remove it from `AppModule` — the `loadChildren` route is enough.
 - **`/player/:id` pulls `FifaPlayerDetailsComponent` into the root router**, which imports it from
   the lazy `FifaModule`; it works but defeats the split.
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script

@@ -27,7 +27,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { StoreModule } from '@ngrx/store';
 
 import { ClipboardModule } from '@angular/cdk/clipboard';
-import { AdminModule } from './admin/admin.module';
 import {
   playerReducer,
   playerStatsReducer,
@@ -81,7 +80,6 @@ const prodCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
       globalStats: playerStatsReducer,
     }),
     ClipboardModule,
-    AdminModule,
   ],
   providers: [
     provideKeycloak({

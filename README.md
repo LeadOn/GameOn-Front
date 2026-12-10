@@ -131,7 +131,7 @@ opened the modernisation found, in order of impact:
 
 | Area | Finding |
 | --- | --- |
-| Bundle | `AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes). |
+| Bundle | ~~`AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes).~~ Fixed in v9: the admin area is lazy again (initial 819 kB raw / 193 kB transferred, admin chunk 123 kB). |
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. |
 | Correctness | Unknown URLs render the home page instead of a 404. |
 | UX | Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts. |
