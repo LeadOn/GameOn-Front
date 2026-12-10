@@ -8,7 +8,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SuccessAlertComponent } from '../components/success-alert/success-alert.component';
 import { CommonPageHeaderComponent } from '../components/common-page-header/common-page-header.component';
 import { LoadingSpinnerTinyComponent } from '../components/loading-spinner-tiny/loading-spinner-tiny.component';
-import { ChangelogCardComponent } from '../components/changelog-card/changelog-card.component';
 import { FeedbackModalComponent } from '../components/feedback-modal/feedback-modal.component';
 import { SafePipe } from '../../core/pipes/safe.pipe';
 import { FifaGameHistoryCardComponent } from '../../routes/fifa/components/fifa-game-history-card/fifa-game-history-card.component';
@@ -30,7 +29,6 @@ import { GameRowComponent } from '../components/game-row/game-row.component';
     SuccessAlertComponent,
     CommonPageHeaderComponent,
     LoadingSpinnerTinyComponent,
-    ChangelogCardComponent,
     FeedbackModalComponent,
     ThemeToggleComponent,
   ],
@@ -62,7 +60,6 @@ import { GameRowComponent } from '../components/game-row/game-row.component';
     SuccessAlertComponent,
     CommonPageHeaderComponent,
     LoadingSpinnerTinyComponent,
-    ChangelogCardComponent,
     FeedbackModalComponent,
     ThemeToggleComponent,
   ],

@@ -10,7 +10,7 @@
 <p align="center">
   <strong>Les matchs, les tournois et l'histoire du crew.</strong><br />
   FIFA / EA FC games declared between colleagues, in-house tournaments with their bracket,
-  player profiles and the release notes of the whole GameOn! platform.
+  player profiles and the crew's season records.
 </p>
 
 <p align="center">
@@ -43,14 +43,13 @@ real design system. GameOn! has not, yet: the `features/modernizing` branch is w
 
 | | |
 | --- | --- |
-| **Accueil** `/` | The crew's scoreboard: the last match in big LED digits, your games to play, the featured tournament's standings, your season (wins, draws, losses, goals, last 20 results as dots), the latest results and the latest release note. |
+| **Accueil** `/` | The crew's scoreboard: the last match in big LED digits, your games to play, the featured tournament's standings, your season (wins, draws, losses, goals, last 20 results as dots), and the latest results. |
 | **Matchs** `/fifa` | The match feed as a scoreboard, grouped by day, filterable by number of games, platform and date range, with the crew's players beside it; a match page with the score, the players, the highlights and, for a planned game, the score declaration. |
 | **Déclarer un match** `/fifa/create` | A scoreboard to fill: the score in LED digits, each side's club and players, the platform and when it was played — any signed-in player can record a game. |
 | **Tournois** `/fifa/tournaments` | Every tournament with its state (brouillon, planifié, qualifications, en cours, clôturé); a tournament page with its rules, sign-up with a club, the standings, my games to play, the planned and played games and the Challonge bracket of phase 2. |
 | **Stats globales** `/fifa/global-stats` | Games played, the best and the worst player. |
 | **Profils** `/player/:id`, `/player/me` | A player's FIFA record; on your own page, your nickname, full name and picture, your theme, the admin shortcuts and sign-out. |
-| **Changelog** `/changelog` | The release notes of the GameOn! platform, newest first. |
-| **Admin** `/admin` | For `gameon_admin` holders: platforms, players, seasons, FIFA games, highlights, tournaments (phase 1 generation and scoring, logos) and changelog publishing. |
+| **Admin** `/admin` | For `gameon_admin` holders: platforms, players, seasons, FIFA games, highlights, tournaments (phase 1 generation and scoring, logos). |
 
 The site is in French, dark by default with a light theme, and installable as a PWA.
 
@@ -74,8 +73,7 @@ flowchart LR
 
 - **GameOn! is a static SPA.** nginx serves the build; the browser calls the API directly with the
   Keycloak access token attached by `keycloak-angular`'s interceptor.
-- **One API, three fronts.** The GameOn API owns players, seasons, FIFA games, tournaments and the
-  changelog, plus the LoL and Valorant domains that JungleDiff and PeekDiff read.
+- **One API, three fronts.** The GameOn API owns players, seasons, FIFA games and tournaments, plus the LoL and Valorant domains that JungleDiff and PeekDiff read.
 - **One account.** The three sites share the `gameon` Keycloak realm.
 
 ## 🚀 Technology Stack
@@ -102,7 +100,7 @@ src/app/
   routes/
     home/                landing page and its components (eager)
     fifa/                feed, match, create, global stats, player, tournaments (lazy)
-    profile/  changelog/
+    profile/
   admin/                 admin area with its own layout, services and DTOs (lazy)
   shared/
     layouts/             public shell (score ticker, header, footer, mobile tab bar)
@@ -171,6 +169,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
    - ~~Declare a match `/fifa/create`~~ (done): LED score inputs, clubs checked against the list,
      players picked per side, remembered platform, date of the game; fixes the second score
      being bound to the first and the hidden required date.
+   - ~~Release notes removed~~ (done): the changelog page, the home's "Nouveautés" panel and the
+     admin editor are gone, the release notes being decommissioned.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

@@ -9,7 +9,6 @@ import {
   faBars,
   faCalendarDays,
   faChevronUp,
-  faClock,
   faComputer,
   faGamepad,
   faHome,
@@ -81,10 +80,6 @@ export class AdminLayoutComponent {
           icon: faComputer,
         },
       ],
-    },
-    {
-      label: 'Système',
-      items: [{ label: 'Changelog', route: '/admin/changelog', icon: faClock }],
     },
   ];
 

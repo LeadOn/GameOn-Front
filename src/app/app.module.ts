@@ -28,14 +28,12 @@ import { StoreModule } from '@ngrx/store';
 
 import { ClipboardModule } from '@angular/cdk/clipboard';
 import { AdminModule } from './admin/admin.module';
-import { ChangelogComponent } from './routes/changelog/changelog.component';
 import {
   playerReducer,
   playerStatsReducer,
 } from './core/store/reducers/player.reducer';
 import { HomeComponent } from './routes/home/home.component';
 import { HomeHeaderComponent } from './routes/home/components/header/home-header.component';
-import { HomeNewsPanelComponent } from './routes/home/components/news-panel/home-news-panel.component';
 import { HomeLastMatchComponent } from './routes/home/components/last-match/home-last-match.component';
 import { HomeToPlayComponent } from './routes/home/components/to-play/home-to-play.component';
 import { HomeStandingsComponent } from './routes/home/components/standings/home-standings.component';
@@ -65,14 +63,12 @@ const prodCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     CommonLayoutComponent,
     HomeComponent,
     ProfilePageComponent,
-    ChangelogComponent,
     HomeHeaderComponent,
     HomeLastMatchComponent,
     HomeToPlayComponent,
     HomeStandingsComponent,
     HomeSeasonComponent,
     HomeResultsComponent,
-    HomeNewsPanelComponent,
   ],
   imports: [
     BrowserModule,

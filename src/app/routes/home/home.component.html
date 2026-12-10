@@ -6,6 +6,22 @@
     [season]="homeData?.currentSeason"
   ></app-home-header>
 
+  @if (homeState === "error") {
+    <p
+      class="text-boardInk2 flex flex-wrap items-center gap-x-3 pb-5 text-sm"
+      role="alert"
+    >
+      La saison en cours et le tournoi à la une n'ont pas pu être chargés.
+      <button
+        type="button"
+        (click)="loadHome()"
+        class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+      >
+        Réessayer
+      </button>
+    </p>
+  }
+
   <div class="border-boardLine border-y py-5 lg:py-6">
     <app-home-last-match
       class="block"
@@ -82,25 +98,12 @@
     }
   </div>
 
-  <div
-    class="divide-boardLine grid divide-y lg:grid-cols-[minmax(0,1fr)_360px] lg:divide-x lg:divide-y-0"
-  >
-    <div class="py-6 lg:min-w-0 lg:pr-6">
-      <app-home-results
-        class="block"
-        [games]="results"
-        [state]="gamesState"
-        (retry)="loadGames()"
-      ></app-home-results>
-    </div>
-
-    <div class="py-6 lg:pl-6">
-      <app-home-news-panel
-        class="block"
-        [changelog]="homeData?.latestChangelog"
-        [state]="homeState"
-        (retry)="loadHome()"
-      ></app-home-news-panel>
-    </div>
+  <div class="py-6">
+    <app-home-results
+      class="block"
+      [games]="results"
+      [state]="gamesState"
+      (retry)="loadGames()"
+    ></app-home-results>
   </div>
 </div>

@@ -48,7 +48,8 @@ footer, tab bar with a central "declare a match" button on mobile):
   page; signed out, a sign-in prompt takes its place), `home-standings` (first featured
   tournament, points drawn as dots, shown only when one is featured), `home-season` (signed-in
   player's current-season V / N / D in LED digits, goals, win rate, last 20 results as dots),
-  `home-results` (the crew's next six results, one `app-game-row` each) and `home-news-panel` (latest changelog). Data:
+  and `home-results` (the crew's next six results, one `app-game-row` each, full width). If
+  `/common/home` fails, a line under the header says so with "Réessayer". Data:
   `GET /common/home`, `/fifa/fifagame/last/7`, and when signed in `/fifa/fifagame/planned/{id}`,
   `/player/{id}/stats` (current season by default; also refreshes the `globalStats` store slice)
   and `/fifa/fifagame/last/20/player/{id}`. The home no longer mentions League of Legends.
@@ -115,7 +116,6 @@ footer, tab bar with a central "declare a match" button on mobile):
   identity form (nickname, full name, picture with a local preview, saved picture first then
   names), theme choice (`ThemeService`), admin shortcuts for `gameon_admin` (admin area, copy the
   current access token) and sign-out (clears the stored offline tokens first).
-- `/changelog` — the release notes, newest first (`ChangelogCardComponent`).
 - `**` — any unknown path renders the home page inside the layout (no real 404).
 
 Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gameon_admin`):
@@ -123,8 +123,7 @@ Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gam
 - dashboard (counts of platforms, players, seasons, FIFA games, tournaments, highlights),
 - `fifa/games` (search, edit a game's teams, scores and players), `fifa/highlights`,
   `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
-- `general/seasons`, `general/platforms`, `general/players` (rename, set the Keycloak id, archive),
-- `changelog` (create, edit, publish release notes with new / updated / removed feature lists).
+- `general/seasons`, `general/platforms`, `general/players` (rename, set the Keycloak id, archive).
 
 # Directory Layout
 
@@ -145,14 +144,13 @@ src/
       home/ (+ components/)                landing page, eager
       fifa/ (+ components/, create/, details/, global-stats/, player/, tournaments/)   lazy
       profile/                             /player/me
-      changelog/
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
     shared/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
-      components/                          arrow-btn, changelog-card, common-page-header, game-row,
+      components/                          arrow-btn, common-page-header, game-row,
                                            feedback-modal, loading-spinner(-tiny), success-alert,
                                            theme-toggle
-      services/common/                     changelog, common (home + global stats), highlight,
+      services/common/                     common (home + global stats), highlight,
                                            platform, player, theme
       services/fifa/                       fifateam, game, season, tournament
       utils/fifa-games.ts                  game helpers: team label, crest, result, context, date
@@ -221,8 +219,9 @@ migration; leave it unless you rewrite the expression.
   (`/player/{id}/pp` for profile pictures, tournament logos); components expose it as `apiUrl`.
 - API reference: `https://gameon-api.valentinvirot.fr/swagger`, source in the `GameOn-API`
   repository. The API still carries the LoL and Valorant domains for JungleDiff / PeekDiff; this
-  front only uses `/common`, `/player`, `/platform`, `/changelog`, `/highlight`, `/fifa/*` and
-  `/admin/dashboard`.
+  front only uses `/common`, `/player`, `/platform`, `/highlight`, `/fifa/*` and
+  `/admin/dashboard`. The release notes (`/changelog`) are being decommissioned: the page, the
+  home's "Nouveautés" panel and the admin editor were removed; do not bring them back.
 
 ## State
 
@@ -264,7 +263,7 @@ The redesign is applied **step by step**: the public layout, the home, the match
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
 (`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
 (`/fifa/tournaments`), the tournament page (`/fifa/tournaments/:id`) and the match declaration
-(`/fifa/create`) are done, the other pages are not. A list of games uses the
+(`/fifa/create`) are done: every public page is redesigned, the admin area is not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
@@ -277,8 +276,8 @@ frosted (`backdrop-blur`) bar. Sections sit on the page background and are split
 grid with `divide-boardLine divide-y lg:divide-x lg:divide-y-0` and `py-6 lg:pr-6` / `lg:pl-6`
 (see `routes/home/home.component.html`). A section heading is in
 `font-mono text-sm font-bold uppercase tracking-wider`; above a list, a table or a form it is a
-row ruled below (`border-b pb-3`), a small module (the home's "À jouer", "Ma saison",
-"Nouveautés") goes without. Content starts at the page's left edge (no inner `px-5`). Items of a list are split by `divide-y`, never boxed one
+row ruled below (`border-b pb-3`), a small module (the home's "À jouer", "Ma saison")
+goes without. Content starts at the page's left edge (no inner `px-5`). Items of a list are split by `divide-y`, never boxed one
 by one; a clickable row overhangs by its hover padding (`-mx-2 px-2 hover:bg-boardPanel`) so its
 text stays aligned. Secondary navigation ("Tous les matchs", "Feuille de match") is an
 underlined mono link, not an outlined button; outlines are for real buttons. `boardPanel` is
@@ -402,8 +401,7 @@ Both clients must allow `<origin>/assets/silent-check-sso.html` as a redirect UR
 
 - Branches: `features/<topic>` off `develop`, merged into `develop`, then `develop` into `main`
   through a pull request on `LeadOn/GameOn-Front`.
-- Bump `package.json`'s `version` with each release and publish a matching changelog entry from the
-  admin area.
+- Bump `package.json`'s `version` with each release.
 - **Redesign workflow (`features/modernizing`)**: one area per step (the layout, then one page at a
   time). A step is done when it is verified in the browser, the instructions are updated and
   regenerated (`npm run sync:rules`), the README follows if needed, and it is **committed** on its

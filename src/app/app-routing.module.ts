@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { CommonLayoutComponent } from './shared/layouts/common-layout.component';
 import { canActivateAuthRole } from './core/guards/auth.guard';
-import { ChangelogComponent } from './routes/changelog/changelog.component';
 import { HomeComponent } from './routes/home/home.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
 import { FifaPlayerDetailsComponent } from './routes/fifa/player/fifa-player-details.component';
@@ -19,10 +18,6 @@ export const routes: Routes = [
       {
         path: 'home',
         component: HomeComponent,
-      },
-      {
-        path: 'changelog',
-        component: ChangelogComponent,
       },
       {
         path: 'player/me',
