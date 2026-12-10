@@ -103,8 +103,8 @@ footer, tab bar with a central "declare a match" button on mobile):
   Problems are listed next to the button after a first try; on success the page opens the new
   match sheet. `POST /fifa/fifagame` takes player ids as strings, club ids (`0` for none) and
   `CreatedOn` as local time without an offset.
-- `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, redesigned in v9, declared
-  in `FifaModule` but routed from the root router, see "Known Gaps"). It follows the route param and
+- `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, redesigned in v9, in its
+  own lazy `PlayerModule`, `routes/fifa/player/player.module.ts`). It follows the route param and
   shows the player (picture or LED initials, "Archivé", tournaments won linking to each tournament),
   the record of a season (`/player/{id}/stats?seasonId`: V / N / D in LED digits, win / draw / loss
   rates as 20-dot bars, goals, average per game) with a season select and, when the player played
@@ -195,7 +195,8 @@ src/
       store/{actions,reducers}/            player + globalStats slices
     routes/
       home/ (+ components/)                landing page, eager
-      fifa/ (create/, details/, global-stats/, player/, tournaments/)   lazy
+      fifa/ (create/, details/, global-stats/, tournaments/)   lazy FifaModule
+      fifa/player/                         lazy PlayerModule (/player/:id)
       profile/                             /player/me
       not-found/                           404 page for the root `**` route
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
@@ -239,7 +240,11 @@ migration; leave it unless you rewrite the expression.
 
 ## Routing and lazy loading
 
-- `fifa` and `admin` are lazy (`loadChildren`); never import a lazy module in `AppModule`, which
+- `fifa`, `admin` and `player/:id` are lazy (`loadChildren`). The player page sits outside `/fifa`,
+  so it has its own `PlayerModule`: the root route carries `:id` (a bare `/player` falls to the
+  404 without loading the chunk: the router does not fall back to the root `**` once a lazy
+  module's routes fail to match) and the module's empty-path routes inherit it. `/player/me` is a
+  child of the root `''` route and is matched first. Never import a lazy module in `AppModule`, which
   would ship it in the initial bundle and merge its `forChild` routes into the root router (the
   admin area did until v9: initial bundle 940 → 819 kB raw, admin chunk 123 kB). Each lazy routing module wraps its children in a
   layout component (`CommonLayoutComponent` for FIFA, `AdminLayoutComponent` for admin).
@@ -421,8 +426,6 @@ service worker files and `index.html`, a MIME type for `site.webmanifest`).
 
 Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one change at a time.
 
-- **`/player/:id` pulls `FifaPlayerDetailsComponent` into the root router**, which imports it from
-  the lazy `FifaModule`; it works but defeats the split.
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.

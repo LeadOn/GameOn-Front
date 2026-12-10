@@ -4,7 +4,6 @@ import { CommonLayoutComponent } from './shared/layouts/common-layout.component'
 import { canActivateAuthRole } from './core/guards/auth.guard';
 import { HomeComponent } from './routes/home/home.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
-import { FifaPlayerDetailsComponent } from './routes/fifa/player/fifa-player-details.component';
 import { NotFoundComponent } from './routes/not-found/not-found.component';
 
 export const routes: Routes = [
@@ -26,11 +25,12 @@ export const routes: Routes = [
         canActivate: [canActivateAuthRole],
         data: { role: 'default-roles-gameon' },
       },
-      {
-        path: 'player/:id',
-        component: FifaPlayerDetailsComponent,
-      },
     ],
+  },
+  {
+    path: 'player/:id',
+    loadChildren: () =>
+      import('./routes/fifa/player/player.module').then((m) => m.PlayerModule),
   },
   {
     path: 'fifa',

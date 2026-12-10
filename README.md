@@ -99,7 +99,8 @@ src/app/
   core/                  auth guard, Keycloak token persistence, SafePipe, NgRx store
   routes/
     home/                landing page and its components (eager)
-    fifa/                feed, match, create, global stats, player, tournaments (lazy)
+    fifa/                feed, match, create, global stats, tournaments (lazy); player/ is its
+                         own lazy chunk for /player/:id
     profile/
   admin/                 admin area with its own layout, services and DTOs (lazy)
   shared/
@@ -193,7 +194,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
    - ~~Admin identity~~ (done): the admin area reads as "la régie": a pink rule and "Admin" plate
      in the header, a "Prod" light, numbered sections with a pink bar on the active one, a
      breadcrumb above each page and a status bar naming the API the admin writes to.
-   - Next: the remaining known gaps (player page in the root router, tests, Node LTS, CSP).
+   - ~~Quick wins~~ (done): the unused images are gone, and the player page loads lazily in its
+     own chunk (initial bundle 769 → 749 kB raw).
+   - Next: the remaining known gaps (tests, CSP and self-hosted fonts, server-side sign-in).
 
 ## ⚙️ Configuration
 
