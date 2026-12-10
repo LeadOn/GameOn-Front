@@ -88,8 +88,15 @@ footer, tab bar with a central "declare a match" button on mobile):
   players' table, my games to play, planned and played games, the Challonge bracket embedded in an
   `<iframe>` for phase 2). Each section of the tournament page remembers its collapsed state in
   `localStorage` (`gameon-tournament-show-*`).
-- `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, declared in `FifaModule`
-  but routed from the root router, see "Known Gaps").
+- `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, redesigned in v9, declared
+  in `FifaModule` but routed from the root router, see "Known Gaps"). It follows the route param and
+  shows the player (picture or LED initials, "Archivé", tournaments won linking to each tournament),
+  the record of a season (`/player/{id}/stats?seasonId`: V / N / D in LED digits, win / draw / loss
+  rates as 20-dot bars, goals, average per game) with a season select and, when the player played
+  on several platforms, a platform switch; the season's most played, best and worst teams; the last
+  20 games (`/fifa/fifagame/last/20/player/{id}`) as form dots and `app-game-row` lines. On the
+  first load an empty season (a new one) steps back to the latest season the player played in.
+  States: loading, error with "Réessayer" per part, "Joueur introuvable" for a 404 / 400 or a bad id.
 - `/player/me` — the signed-in player's own page (`ProfilePageComponent`, redesigned in v9):
   identity form (nickname, full name, picture with a local preview, saved picture first then
   names), theme choice (`ThemeService`), admin shortcuts for `gameon_admin` (admin area, copy the
@@ -130,7 +137,7 @@ src/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
       components/                          arrow-btn, changelog-card, common-page-header, game-row,
                                            feedback-modal, fifa-stat, info-message, loading-spinner(-tiny),
-                                           pill, player-card, player-team-list, success-alert, theme-toggle
+                                           pill, player-card, success-alert, theme-toggle
       services/common/                     changelog, common (home + global stats), highlight,
                                            platform, player, theme
       services/fifa/                       fifateam, game, season, tournament
@@ -141,7 +148,7 @@ public/
   assets/favicon/       favicons (SVG + PNG), maskable PWA icon, site.webmanifest
   assets/img/brand/     logo v9 (LED shield) as SVG sources, dark and light
   assets/fonts/         Chillax (self-hosted)
-  assets/img/           old logo (gameon-logo.webp, admin / player card / player page only),
+  assets/img/           old logo (gameon-logo.webp, admin / player card only),
                         fifa/teams/ (≈870 club crests, 12 MB, `{fifaTeamId}.png`), svg/
   assets/silent-check-sso.html
   favicon.ico           16 / 32 / 48 px, served at the root where browsers look for it
@@ -239,7 +246,8 @@ There is no design system yet. What exists is the accumulation of several passes
 - Tailwind classes are sorted by `prettier-plugin-tailwindcss`: run Prettier, do not hand-order.
 
 The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
-the match sheet (`/fifa/details/:id`) and the profile page (`/player/me`) are done, the other pages are not. A list of games uses the
+the match sheet (`/fifa/details/:id`), the profile page (`/player/me`) and the player page
+(`/player/:id`) are done, the other pages are not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
@@ -300,7 +308,7 @@ The logo already follows it:
   redesign; the data shown in them is fictional, and the three-letter player codes (LDO, ZEK…)
   would need a new player field the API does not have yet.
 - The public layout shows `gameon-logo-compact-{dark,light}.svg` (one per theme, toggled with
-  `dark:block` / `dark:hidden`). The admin layout, the player card and the player page still show
+  `dark:block` / `dark:hidden`). The admin layout and the player card still show
   the old `gameon-logo.webp`.
 
 ## Code Quality Constraints
@@ -364,8 +372,7 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Dead weight**: the Flowbite plugin (never used), `heimerdinger.jpeg`, `doge.svg`, `eth.svg`,
   `paypal.svg`.
 - **Unparsable selectors**: the build reports two empty selectors in the global stylesheet.
-- **Old logo in places**: the admin layout, the player card and the player's FIFA page still show
-  `gameon-logo.webp`.
+- **Old logo in places**: the admin layout and the player card still show `gameon-logo.webp`.
 
 ## Environment
 

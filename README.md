@@ -159,6 +159,8 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      on mobile with an inline date-range check, the crew's players beside it.
    - ~~Match sheet `/fifa/details/:id`~~ (done): scoreboard, score declaration confirmed on the
      page, line-ups, highlights with safe links, admin edit and delete, a "match not found" state.
+   - ~~Player page `/player/:id`~~ (done): season record in LED digits and dot bars, season and
+     platform switches, favourite teams, last 20 games with the form; no more `alert()`.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

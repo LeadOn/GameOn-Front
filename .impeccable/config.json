@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-09T17:30:19.343Z",
         "reason": "The avatar img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/player/fifa-player-details.component.html"
+        ],
+        "createdAt": "2026-12-10T09:15:29.316Z",
+        "reason": "Claude: the crest and avatar imgs get their src through Angular's [src] binding, not a missing src"
       }
     ]
   }
