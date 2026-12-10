@@ -56,6 +56,24 @@
         ],
         "createdAt": "2026-12-10T09:42:27.297Z",
         "reason": "Claude: the club crest imgs get their src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/general/players/admin-players.component.html"
+        ],
+        "createdAt": "2026-12-10T09:53:40.950Z",
+        "reason": "Claude: the profile picture img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/general/players/edit/admin-player-edit.component.html"
+        ],
+        "createdAt": "2026-12-10T09:53:40.980Z",
+        "reason": "Claude: the profile picture img gets its src through Angular's [src] binding, not a missing src"
       }
     ]
   }

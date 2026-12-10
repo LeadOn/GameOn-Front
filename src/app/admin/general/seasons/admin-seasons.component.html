@@ -1,55 +1,68 @@
-<section id="admin-seasons" class="px-4 pt-4">
-  @if (loading == true) {
-    <app-loading-spinner></app-loading-spinner>
+<header class="pb-6">
+  <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+    Saisons
+  </h1>
+  <p class="text-boardInk2 mt-2 max-w-prose">
+    Les saisons se créent côté API : la saison en cours est celle de la variable
+    <code class="font-mono text-sm">CURRENT_SEASON</code>, et tout match déclaré
+    y est rangé.
+  </p>
+</header>
+
+@switch (state) {
+  @case ("loading") {
+    <ul
+      class="border-boardLine divide-boardLine divide-y border-t"
+      aria-busy="true"
+      aria-label="Chargement des saisons"
+    >
+      @for (row of skeletonRows; track row) {
+        <li class="py-4">
+          <div class="bg-boardDot h-4 w-40 animate-pulse rounded"></div>
+        </li>
+      }
+    </ul>
   }
-
-  @if (loading == false) {
-    <div class="mb-4">
-      <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-        Saisons
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Saisons FIFA suivies sur la plateforme.
-      </p>
-    </div>
-
-    <div class="bg-bgLight dark:bg-bgDark rounded-2xl p-4 shadow-sm">
-      @if (seasons.length == 0) {
-        <p class="text-sm text-gray-500 dark:text-gray-400">
-          Aucune saison trouvée.
-        </p>
-      }
-
-      @if (seasons.length > 0) {
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead>
-              <tr
-                class="border-bgLightDarker dark:border-bgDarkDarker border-b text-xs font-semibold tracking-wider text-gray-400 uppercase dark:text-gray-500"
-                >
-                <th scope="col" class="px-3 py-2">#</th>
-                <th scope="col" class="px-3 py-2">Nom</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (season of seasons; track season.id) {
-                <tr
-                  class="border-bgLightDarker dark:border-bgDarkDarker hover:bg-bgLightDarker dark:hover:bg-bgDarkDarker border-b last:border-0"
-                  >
-                  <td class="px-3 py-3 text-gray-500 dark:text-gray-400">
-                    {{ season.id }}
-                  </td>
-                  <td
-                    class="text-primary dark:text-primaryDark px-3 py-3 font-medium"
-                    >
-                    {{ season.name }}
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      }
+  @case ("error") {
+    <div class="border-boardLine border-t py-6" role="alert">
+      <p class="text-boardInk2 text-sm">Impossible de charger les saisons.</p>
+      <button
+        type="button"
+        (click)="load()"
+        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-3 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Réessayer
+      </button>
     </div>
   }
-</section>
+  @default {
+    <h2
+      class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+    >
+      Toutes les saisons
+      <span class="text-boardInk2">· {{ seasons.length }}</span>
+    </h2>
+    <ul class="divide-boardLine divide-y">
+      @for (season of seasons; track season.id) {
+        <li class="flex min-h-12 items-center gap-4 py-3">
+          <span
+            class="text-boardInk3 w-12 shrink-0 font-mono text-xs uppercase tracking-wider"
+            >n° {{ season.id }}</span
+          >
+          <span
+            class="font-semibold"
+            [class.text-boardInk]="season.id !== currentId"
+            [class.text-team1]="season.id === currentId"
+            >{{ season.name }}</span
+          >
+          @if (season.id === currentId) {
+            <span
+              class="text-team1 ml-auto font-mono text-xs uppercase tracking-wider"
+              >En cours</span
+            >
+          }
+        </li>
+      }
+    </ul>
+  }
+}

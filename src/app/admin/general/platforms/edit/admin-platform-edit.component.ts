@@ -1,124 +1,119 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+} from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
 import { Platform } from '../../../../shared/classes/common/Platform';
 import { GameOnPlatformService } from '../../../../shared/services/common/gameon-platform.service';
 import { GameOnAdminService } from '../../../shared/services/gameon-admin.service';
 
+type PageState = 'loading' | 'ready' | 'error' | 'missing';
+
+/** /admin/general/platforms/edit/:id: rename a platform. */
 @Component({
   selector: 'app-admin-platform-edit',
   templateUrl: './admin-platform-edit.component.html',
-  styleUrls: ['./admin-platform-edit.component.css'],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AdminPlatformEditComponent implements OnInit {
-  platformId: any;
-  platform: Platform = new Platform();
-  loading = true;
+  private readonly route = inject(ActivatedRoute);
+  private readonly platformService = inject(GameOnPlatformService);
+  private readonly adminService = inject(GameOnAdminService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  feedbackOpen = false;
-  feedbackType: 'success' | 'error' = 'success';
-  feedbackTitle = '';
-  feedbackMessage = '';
-  feedbackAction: (() => void) | null = null;
+  readonly backIcon = faArrowLeft;
 
-  updatePlatformForm = new FormGroup({
-    name: new FormControl('', [Validators.required, Validators.maxLength(50)]),
+  platformId = 0;
+  state: PageState = 'loading';
+  platform?: Platform;
+
+  saving = false;
+  saveError = '';
+  saveMessage = '';
+
+  readonly name = new FormControl('', {
+    nonNullable: true,
+    validators: [Validators.required, Validators.maxLength(50)],
   });
 
-  constructor(
-    private route: ActivatedRoute,
-    private platformService: GameOnPlatformService,
-    private adminService: GameOnAdminService,
-    private router: Router,
-  ) {}
-
   ngOnInit(): void {
-    this.platformId = this.route.snapshot.paramMap.get('id');
-
-    this.platformService.getById(this.platformId).subscribe(
-      (data) => {
-        this.loading = false;
-        this.platform = data;
-        this.updatePlatformForm.controls['name'].setValue(data.name);
-      },
-      (err) => {
-        console.error(err);
-        this.loading = false;
-        this.showFeedback(
-          'error',
-          'Erreur',
-          'Une erreur est survenue lors de la récupération de la plateforme.',
-        );
-      },
-    );
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((params) => {
+        this.platformId = Number(params.get('id'));
+        this.load();
+      });
   }
 
-  updatePlatform() {
-    let platform = new Platform();
-    platform.id = this.platformId;
-
-    if (this.updatePlatformForm.controls['name'].value != null) {
-      platform.name = this.updatePlatformForm.controls['name'].value;
+  load(): void {
+    if (!Number.isInteger(this.platformId) || this.platformId <= 0) {
+      this.state = 'missing';
+      return;
     }
-
-    if (
-      platform.id != 0 &&
-      platform.name != null &&
-      platform.name != 'UNKNOWN' &&
-      this.loading == false
-    ) {
-      this.loading = true;
-      this.adminService.updatePlatform(platform).subscribe(
-        (data) => {
-          this.loading = false;
-          this.showFeedback(
-            'success',
-            'Plateforme mise à jour',
-            'Les informations de la plateforme ont été enregistrées avec succès.',
-            () => this.router.navigate(['/admin/general/platforms']),
-          );
+    this.state = 'loading';
+    this.saveError = '';
+    this.saveMessage = '';
+    this.platformService
+      .getById(this.platformId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (platform) => {
+          if (!platform) {
+            this.state = 'missing';
+            return;
+          }
+          this.platform = platform;
+          this.name.reset(platform.name);
+          this.state = 'ready';
         },
-        (err) => {
+        error: (err: HttpErrorResponse) => {
+          this.state =
+            err.status === 404 || err.status === 400 ? 'missing' : 'error';
           console.error(err);
-          this.loading = false;
-          this.showFeedback(
-            'error',
-            'Erreur',
-            'Une erreur est survenue lors de la mise à jour de la plateforme.',
-          );
         },
-      );
-    } else {
-      this.showFeedback(
-        'error',
-        'Informations manquantes',
-        'Certaines informations obligatoires sont manquantes.',
-      );
-    }
+      });
   }
 
-  showFeedback(
-    type: 'success' | 'error',
-    title: string,
-    message: string,
-    action: (() => void) | null = null,
-  ) {
-    this.feedbackType = type;
-    this.feedbackTitle = title;
-    this.feedbackMessage = message;
-    this.feedbackAction = action;
-    this.feedbackOpen = true;
+  get nameInvalid(): boolean {
+    return this.name.touched && this.name.invalid;
   }
 
-  closeFeedback() {
-    this.feedbackOpen = false;
-    const action = this.feedbackAction;
-    this.feedbackAction = null;
-
-    if (action != null) {
-      action();
+  save(): void {
+    this.name.markAsTouched();
+    this.saveError = '';
+    this.saveMessage = '';
+    if (this.name.invalid || this.saving) {
+      this.saveError = 'Le nom est obligatoire (50 caractères au plus).';
+      return;
     }
+    const platform: Platform = {
+      id: this.platformId,
+      name: this.name.value.trim(),
+    };
+    this.saving = true;
+    this.adminService
+      .updatePlatform(platform)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.saving = false;
+          this.platform = platform;
+          this.name.reset(platform.name);
+          this.saveMessage = 'Plateforme renommée.';
+        },
+        error: (err) => {
+          this.saving = false;
+          this.saveError = "La plateforme n'a pas pu être renommée. Réessayez.";
+          console.error(err);
+        },
+      });
   }
 }

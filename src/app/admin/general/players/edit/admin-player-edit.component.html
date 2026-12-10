@@ -1,118 +1,206 @@
-<section id="admin-player-edit" class="px-4 pt-4">
-  @if (loading == true) {
-    <app-loading-spinner></app-loading-spinner>
-  }
+<a
+  routerLink="/admin/general/players"
+  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+>
+  <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
+  Joueurs
+</a>
 
-  @if (loading == false && player.id != 0) {
-    <div class="mb-4">
-      <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-        Joueur #{{ player.id }}
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Modifier le profil du joueur.
-      </p>
+@switch (state) {
+  @case ("loading") {
+    <div aria-busy="true" aria-label="Chargement du joueur">
+      <div class="flex items-center gap-4 pb-6">
+        <div class="bg-boardDot size-16 animate-pulse rounded"></div>
+        <div class="bg-boardDot h-7 w-48 animate-pulse rounded"></div>
+      </div>
+      <div class="border-boardLine space-y-4 border-t py-6">
+        <div class="bg-boardDot h-11 max-w-md animate-pulse rounded"></div>
+        <div class="bg-boardDot h-11 max-w-md animate-pulse rounded"></div>
+      </div>
     </div>
-
-    <form [formGroup]="updatePlayerForm" class="flex flex-col items-center">
-      <div
-        class="bg-bgLight dark:bg-bgDark w-full max-w-xl rounded-2xl p-6 shadow-sm"
+  }
+  @case ("missing") {
+    <section class="border-boardLine border-y py-10 text-center">
+      <h1 class="text-boardInk text-xl font-bold">Joueur introuvable</h1>
+      <p class="text-boardInk2 mt-2">Ce joueur n'existe pas.</p>
+    </section>
+  }
+  @case ("error") {
+    <section class="border-boardLine border-y py-10 text-center" role="alert">
+      <p class="text-boardInk2">Impossible de charger ce joueur.</p>
+      <button
+        type="button"
+        (click)="load()"
+        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Réessayer
+      </button>
+    </section>
+  }
+  @default {
+    @if (player; as player) {
+      <header class="flex flex-wrap items-center gap-x-5 gap-y-3 pb-6">
+        <span
+          class="bg-boardDot grid size-16 shrink-0 place-items-center overflow-hidden rounded"
         >
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="flex flex-col gap-1 sm:col-span-2">
-            <label
-              for="fullName"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Nom complet <span class="text-customRed">*</span></label
-              >
-            <input
-              type="text"
-              id="fullName"
-              formControlName="fullName"
-              maxlength="100"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
+          @if (hasPicture(player)) {
+            <img
+              [src]="apiUrl + '/player/' + player.id + '/pp'"
+              alt=""
+              class="h-full w-full object-cover"
+            />
+          } @else {
+            <span
+              class="font-led text-team1 text-lg font-black"
+              aria-hidden="true"
+              >{{ initials(player.nickname) }}</span
+            >
+          }
+        </span>
+        <div class="min-w-0">
+          <h1
+            class="text-boardInk break-words text-2xl font-bold tracking-tight lg:text-3xl"
+          >
+            {{ player.nickname }}
+          </h1>
+          <p
+            class="text-boardInk2 mt-1 flex flex-wrap gap-x-3 font-mono text-xs uppercase tracking-wider"
+          >
+            <span>n° {{ player.id }}</span>
+            @if (player.archived) {
+              <span class="text-team2">Archivé</span>
+            }
+            <a
+              [routerLink]="['/player', player.id]"
+              class="text-boardInk hover:text-team1 underline underline-offset-4"
+              >Fiche publique</a
+            >
+          </p>
+        </div>
+      </header>
 
-          <div class="flex flex-col gap-1">
+      <form
+        [formGroup]="form"
+        (ngSubmit)="save()"
+        novalidate
+        class="border-boardLine max-w-xl border-t pt-6"
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
             <label
-              for="nickname"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Pseudo <span class="text-customRed">*</span></label
-              >
+              for="admin-joueur-pseudo"
+              class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+              >Pseudo</label
+            >
             <input
+              id="admin-joueur-pseudo"
               type="text"
-              id="nickname"
               formControlName="nickname"
               maxlength="50"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
+              autocomplete="off"
+              [attr.aria-invalid]="invalid('nickname')"
+              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+            />
+            @if (invalid("nickname")) {
+              <p class="text-team2 mt-2 text-sm">Le pseudo est obligatoire.</p>
+            }
           </div>
-
-          <div class="flex flex-col gap-1">
+          <div>
             <label
-              for="keycloakId"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Keycloak ID</label
-              >
+              for="admin-joueur-nom"
+              class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+              >Nom complet</label
+            >
             <input
+              id="admin-joueur-nom"
               type="text"
-              id="keycloakId"
-              formControlName="keycloakId"
-              maxlength="50"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1 sm:col-span-2">
-            <label
-              for="profilePicUrl"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >URL de photo de profil
-              <span class="text-customRed">*</span></label
-              >
-            <input
-              type="text"
-              id="profilePicUrl"
-              formControlName="profilePicUrl"
-              maxlength="500"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1 sm:col-span-2">
-            <label
-              for="archived"
-              class="inline-flex cursor-pointer items-center gap-2"
-              >
-              <input
-                type="checkbox"
-                id="archived"
-                formControlName="archived"
-                class="accent-frenchRed h-4 w-4 cursor-pointer rounded"
-                />
-              <span class="text-primary dark:text-primaryDark text-sm"
-                >Joueur archivé</span
-                >
-            </label>
+              formControlName="fullName"
+              maxlength="100"
+              autocomplete="off"
+              [attr.aria-invalid]="invalid('fullName')"
+              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+            />
+            @if (invalid("fullName")) {
+              <p class="text-team2 mt-2 text-sm">
+                Le nom complet est obligatoire.
+              </p>
+            }
           </div>
         </div>
 
-        <button
-          type="button"
-          (click)="updatePlayer()"
-          class="bg-frenchRed mt-6 w-full cursor-pointer rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:opacity-90"
-          >
-          Mettre à jour
-        </button>
-      </div>
-    </form>
-  }
-</section>
+        <label
+          for="admin-joueur-keycloak"
+          class="text-boardInk2 mb-2 mt-5 block font-mono text-xs uppercase tracking-wider"
+          >Identifiant Keycloak</label
+        >
+        <input
+          id="admin-joueur-keycloak"
+          type="text"
+          formControlName="keycloakId"
+          maxlength="50"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Aucun compte relié"
+          aria-describedby="admin-joueur-keycloak-aide"
+          [attr.aria-invalid]="invalid('keycloakId')"
+          class="bg-board border-boardLine text-boardInk placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 font-mono text-sm transition-colors focus:outline-1"
+        />
+        <p
+          id="admin-joueur-keycloak-aide"
+          class="mt-2 text-sm"
+          [class.text-boardInk2]="!unlinking"
+          [class.text-team2]="unlinking"
+        >
+          @if (unlinking) {
+            Champ vide : le compte sera détaché de ce joueur à l'enregistrement.
+          } @else {
+            Le compte Keycloak qui se connecte en tant que ce joueur. Vide =
+            aucun compte.
+          }
+        </p>
 
-<app-feedback-modal
-  [open]="feedbackOpen"
-  [type]="feedbackType"
-  [title]="feedbackTitle"
-  [message]="feedbackMessage"
-  (closed)="closeFeedback()"
-></app-feedback-modal>
+        <label
+          class="hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-checked:border-team2 border-boardLine mt-5 flex min-h-11 cursor-pointer items-start gap-3 rounded border px-3 py-3 transition-colors"
+        >
+          <input
+            type="checkbox"
+            formControlName="archived"
+            class="peer sr-only"
+          />
+          <span
+            class="border-boardLine peer-checked:border-team2 peer-checked:[&>span]:bg-team2 mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors"
+            aria-hidden="true"
+            ><span
+              class="bg-boardDot size-2.5 rounded-full transition-colors"
+            ></span
+          ></span>
+          <span>
+            <span class="text-boardInk block font-semibold">Archivé</span>
+            <span class="text-boardInk2 block text-sm"
+              >Le joueur disparaît des listes (déclarer un match, inscription)
+              mais garde ses matchs et sa fiche.</span
+            >
+          </span>
+        </label>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <button
+            type="submit"
+            [disabled]="saving"
+            class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+          >
+            {{ saving ? "Enregistrement…" : "Enregistrer" }}
+          </button>
+          <div aria-live="polite" class="text-sm">
+            @if (saveError) {
+              <p class="text-team2" role="alert">{{ saveError }}</p>
+            }
+            @if (saveMessage) {
+              <p class="text-boardInk" role="status">{{ saveMessage }}</p>
+            }
+          </div>
+        </div>
+      </form>
+    }
+  }
+}

@@ -129,7 +129,19 @@ the stored offline tokens first), a ruled side navigation in mono capitals group
   `/admin/fifa` redirects to `fifa/games` (the former FIFA hub is merged into the dashboard),
 - `fifa/games` (search, edit a game's teams, scores and players), `fifa/highlights`,
   `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
-- `general/seasons`, `general/platforms`, `general/players` (rename, set the Keycloak id, archive).
+- `general/players` (redesigned in v9): active then archived players, a search on nickname, full
+  name or id, a row per player (LED initials or picture, "Sans compte" when no Keycloak id) opening
+  `general/players/edit/:id`: nickname, full name, Keycloak id and an "Archivé" LED switch, saved
+  with `PATCH /player`, which rewrites the Keycloak id as sent (an emptied field unlinks the
+  account; the page warns before saving),
+- `general/seasons` (redesigned in v9): read only, newest first, the current one (the API's
+  `CURRENT_SEASON`) marked "En cours",
+- `general/platforms` (redesigned in v9) and `general/platforms/edit/:id` (rename).
+- Admin pages follow the public vocabulary: a `pb-6` header (h1 + one line), ruled lists, the
+  profile page's form fields, a save button with its result next to it (`role="status"` /
+  `role="alert"`), loading skeletons, "Réessayer" and "… introuvable" states. A checkbox is drawn
+  as an LED (a `peer sr-only` input and a dot lit in `team2` or `team1`): the global stylesheet
+  removes native checkbox rendering.
 
 # Directory Layout
 
@@ -268,7 +280,7 @@ The redesign is applied **step by step**: the public layout, the home, the match
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
 (`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
 (`/fifa/tournaments`), the tournament page (`/fifa/tournaments/:id`) and the match declaration
-(`/fifa/create`) are done: every public page is redesigned; in the admin area, the shell and the dashboard are. A list of games uses the
+(`/fifa/create`) are done: every public page is redesigned; in the admin area, the shell, the dashboard, players, seasons and platforms are. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`

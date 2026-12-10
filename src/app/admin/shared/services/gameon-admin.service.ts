@@ -46,34 +46,24 @@ export class GameOnAdminService {
     );
   }
 
+  /**
+   * Rewrites a player's names, Keycloak id and archived flag. The API stores
+   * the Keycloak id as sent: null unlinks the account.
+   */
   updatePlayer(
     id: number,
-    fullName: any,
-    nickname: any,
-    profilePicUrl: any,
-    keycloakId?: string,
-    archived?: boolean,
+    fullName: string,
+    nickname: string,
+    keycloakId: string | null,
+    archived: boolean,
   ): Observable<Player> {
-    let body: any = {
+    return this.client.patch<Player>(environment.gameOnApiUrl + '/player', {
+      Id: id,
       FullName: fullName,
       Nickname: nickname,
-      Id: id,
-    };
-
-    if (keycloakId != null) {
-      body.KeycloakId = keycloakId;
-    }
-
-    if (archived != null) {
-      body.Archived = archived;
-    } else {
-      body.Archived = false;
-    }
-
-    return this.client.patch<Player>(
-      environment.gameOnApiUrl + '/player',
-      body,
-    );
+      KeycloakId: keycloakId,
+      Archived: archived,
+    });
   }
 
   createTournament(

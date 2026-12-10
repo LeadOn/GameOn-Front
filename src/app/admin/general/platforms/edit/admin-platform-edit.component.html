@@ -1,56 +1,86 @@
-<section id="admin-platform-edit" class="px-4 pt-4">
-  @if (loading == true) {
-    <app-loading-spinner></app-loading-spinner>
-  }
+<a
+  routerLink="/admin/general/platforms"
+  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+>
+  <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
+  Plateformes
+</a>
 
-  @if (loading == false && platform.id != 0) {
-    <div class="mb-4">
-      <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-        Plateforme {{ platform.name }}
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Modifier le nom de la plateforme.
-      </p>
+@switch (state) {
+  @case ("loading") {
+    <div aria-busy="true" aria-label="Chargement de la plateforme">
+      <div class="bg-boardDot mb-6 h-8 w-48 animate-pulse rounded"></div>
+      <div class="bg-boardDot h-11 max-w-md animate-pulse rounded"></div>
     </div>
+  }
+  @case ("missing") {
+    <section class="border-boardLine border-y py-10 text-center">
+      <h1 class="text-boardInk text-xl font-bold">Plateforme introuvable</h1>
+      <p class="text-boardInk2 mt-2">Cette plateforme n'existe pas.</p>
+    </section>
+  }
+  @case ("error") {
+    <section class="border-boardLine border-y py-10 text-center" role="alert">
+      <p class="text-boardInk2">Impossible de charger cette plateforme.</p>
+      <button
+        type="button"
+        (click)="load()"
+        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Réessayer
+      </button>
+    </section>
+  }
+  @default {
+    <header class="pb-6">
+      <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+        {{ platform?.name }}
+      </h1>
+      <p class="text-boardInk2 mt-1 font-mono text-xs uppercase tracking-wider">
+        n° {{ platformId }}
+      </p>
+    </header>
 
     <form
-      [formGroup]="updatePlatformForm"
-      class="flex flex-col items-center"
+      (ngSubmit)="save()"
+      novalidate
+      class="border-boardLine max-w-md border-t pt-6"
+    >
+      <label
+        for="admin-plateforme-nom"
+        class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+        >Nom</label
       >
-      <div
-        class="bg-bgLight dark:bg-bgDark w-full max-w-xl rounded-2xl p-6 shadow-sm"
-        >
-        <div class="flex flex-col gap-1">
-          <label
-            for="name"
-            class="text-xs font-medium text-gray-500 dark:text-gray-400"
-            >Nom <span class="text-customRed">*</span></label
-            >
-          <input
-            type="text"
-            id="name"
-            formControlName="name"
-            maxlength="50"
-            class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-            />
-        </div>
+      <input
+        id="admin-plateforme-nom"
+        type="text"
+        [formControl]="name"
+        maxlength="50"
+        autocomplete="off"
+        [attr.aria-invalid]="nameInvalid"
+        class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+      />
+      <p class="text-boardInk2 mt-2 text-sm">
+        Le nouveau nom s'affiche sur tous les matchs de cette plateforme.
+      </p>
 
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
         <button
-          type="button"
-          (click)="updatePlatform()"
-          class="bg-frenchRed mt-6 w-full cursor-pointer rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:opacity-90"
-          >
-          Mettre à jour
+          type="submit"
+          [disabled]="saving"
+          class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+        >
+          {{ saving ? "Enregistrement…" : "Renommer" }}
         </button>
+        <div aria-live="polite" class="text-sm">
+          @if (saveError) {
+            <p class="text-team2" role="alert">{{ saveError }}</p>
+          }
+          @if (saveMessage) {
+            <p class="text-boardInk" role="status">{{ saveMessage }}</p>
+          }
+        </div>
       </div>
     </form>
   }
-</section>
-
-<app-feedback-modal
-  [open]="feedbackOpen"
-  [type]="feedbackType"
-  [title]="feedbackTitle"
-  [message]="feedbackMessage"
-  (closed)="closeFeedback()"
-></app-feedback-modal>
+}
