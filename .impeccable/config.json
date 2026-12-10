@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-10T09:31:48.701Z",
         "reason": "Claude: the logo, crest and avatar imgs get their src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/routes/fifa/create/fifa-create-game.component.html"
+        ],
+        "createdAt": "2026-12-10T09:42:27.297Z",
+        "reason": "Claude: the club crest imgs get their src through Angular's [src] binding, not a missing src"
       }
     ]
   }

@@ -1,195 +1,329 @@
-<section id="fifa-header" class="px-4 pt-4">
-  <app-common-page-header
-    [icon]="footballIcon"
-    [title]="'Création match'"
-  ></app-common-page-header>
-</section>
+<!-- One board: the scoreboard, the two sides, then where and when. -->
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
+  <a
+    routerLink="/fifa"
+    class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+  >
+    <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
+    Matchs
+  </a>
 
-<section id="top-card" class="mt-4 px-4">
-  @if (isLoading == true) {
-    <app-loading-spinner></app-loading-spinner>
-  }
-</section>
+  <header class="pb-6">
+    <h1 class="text-boardInk text-2xl font-bold tracking-tight lg:text-3xl">
+      Déclarer un match
+    </h1>
+    <p class="text-boardInk2 mt-2">
+      Un match déjà joué. Il compte dans la saison en cours dès qu'il est
+      enregistré.
+    </p>
+  </header>
 
-@if (isLoading == false) {
-  <form
-    [formGroup]="createGameForm"
-    class="flex flex-col"
-    >
-    <div class="mt-4 flex px-4">
-      <span class="text-lg font-semibold text-primary dark:text-primaryDark"
-        >Équipe #1</span
-        >
-      </div>
-      <div
-        class="m-4 flex flex-col space-y-4 rounded-lg bg-bgLight p-4 drop-shadow-lg dark:bg-bgDark"
-        >
-        <div class="group relative z-0 mb-6 mt-2 flex w-full flex-row">
-          <div class="w-full">
-            <input
-              type="text"
-              id="fifaTeam1"
-              class="peer block w-full appearance-none border-0 border-b-2 border-gray-500 bg-transparent px-0 py-2.5 text-sm text-primary focus:border-secondary focus:outline-none focus:ring-0 dark:text-primaryDark"
-              formControlName="teamFifa1"
-              list="fifaTeam1List"
-              />
-            <datalist id="fifaTeam1List">
-              @for (team of fifaTeams; track team) {
-                <option
-                  value="{{ team.name }}"
-                ></option>
-              }
-            </datalist>
-            <label
-              for="fifaTeam1"
-              class="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium peer-focus:text-secondary dark:text-gray-300"
-              >
-              Équipe <span class="text-customRed">*</span>
-            </label>
-          </div>
-        </div>
-        <div class="flex flex-col">
-          <div class="group relative z-0 mb-6 w-full">
-            <input
-              type="number"
-              id="teamScore1"
-              min="0"
-              class="peer block w-full appearance-none border-0 border-b-2 border-gray-500 bg-transparent px-0 py-2.5 text-sm text-primary focus:border-secondary focus:outline-none focus:ring-0 dark:text-primaryDark"
-              formControlName="teamScore1"
-              required
-              />
-            <label
-              for="teamScore1"
-              class="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium peer-focus:text-secondary dark:text-gray-300"
-              >
-              Score
-              <span class="text-customRed">*</span>
-            </label>
-          </div>
-        </div>
-        <div class="group relative z-0 mb-6 w-full">
-          <label
-            for="team1"
-            class="mb-2 block text-sm font-medium text-primary dark:text-primaryDark"
-            >
-            Joueurs <span class="text-customRed">*</span>
-          </label>
-          <select
-            multiple
-            id="team1"
-            formControlName="team1"
-            class="block w-full rounded-lg border border-secondary p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-bgDarkDarker dark:text-primaryDark"
-            >
-            @for (player of players; track player) {
-              <option value="{{ player.id }}">
-                {{ player.fullName }}
-              </option>
-            }
-          </select>
-        </div>
-      </div>
-      <div class="mt-4 flex px-4">
-        <span class="text-lg font-semibold text-primary dark:text-primaryDark"
-          >Équipe #2</span
-          >
-        </div>
+  @switch (state) {
+    @case ("loading") {
+      <div aria-busy="true" aria-label="Chargement du formulaire">
         <div
-          class="m-4 flex flex-col space-y-4 rounded-lg bg-bgLight p-4 drop-shadow-lg dark:bg-bgDark"
-          >
-          <div class="group relative z-0 mb-6 mt-2 flex w-full flex-row">
-            <div class="w-full">
-              <input
-                type="text"
-                id="fifaTeam2"
-                class="peer block w-full appearance-none border-0 border-b-2 border-gray-500 bg-transparent px-0 py-2.5 text-sm text-primary focus:border-secondary focus:outline-none focus:ring-0 dark:text-primaryDark"
-                formControlName="teamFifa2"
-                list="fifaTeam2List"
-                />
-              <datalist id="fifaTeam2List">
-                @for (team of fifaTeams; track team) {
-                  <option
-                    value="{{ team.name }}"
-                  ></option>
-                }
-              </datalist>
-              <label
-                for="fifaTeam2"
-                class="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium peer-focus:text-secondary dark:text-gray-300"
-                >
-                Équipe <span class="text-customRed">*</span>
-              </label>
-            </div>
-          </div>
-          <div class="flex flex-col">
-            <div class="group relative z-0 mb-6 w-full">
-              <input
-                type="number"
-                id="teamScore2"
-                min="0"
-                class="peer block w-full appearance-none border-0 border-b-2 border-gray-500 bg-transparent px-0 py-2.5 text-sm text-primary focus:border-secondary focus:outline-none focus:ring-0 dark:text-primaryDark"
-                formControlName="teamScore1"
-                required
-                />
-              <label
-                for="teamScore2"
-                class="absolute top-3 -z-10 origin-[0] -translate-y-6 scale-75 transform text-sm text-gray-500 duration-300 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:scale-100 peer-focus:left-0 peer-focus:-translate-y-6 peer-focus:scale-75 peer-focus:font-medium peer-focus:text-secondary dark:text-gray-300"
-                >
-                Score
-                <span class="text-customRed">*</span>
-              </label>
-            </div>
-          </div>
-          <div class="group relative z-0 mb-6 w-full">
-            <label
-              for="team2"
-              class="mb-2 block text-sm font-medium text-primary dark:text-primaryDark"
-              >
-              Joueurs <span class="text-customRed">*</span>
-            </label>
-            <select
-              multiple
-              id="team2"
-              formControlName="team2"
-              class="block w-full rounded-lg border border-secondary p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-bgDarkDarker dark:text-primaryDark"
-              >
-              @for (player of players; track player) {
-                <option value="{{ player.id }}">
-                  {{ player.fullName }}
-                </option>
-              }
-            </select>
-          </div>
+          class="border-boardLine flex items-center justify-center gap-4 border-y py-8"
+        >
+          <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-16 w-20 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-4 w-24 animate-pulse rounded"></div>
         </div>
-        <div class="mt-4 flex px-4">
-          <span class="text-lg font-semibold text-primary dark:text-primaryDark"
-            >Plateforme</span
-            >
-          </div>
-          <div
-            class="mx-4 mt-4 rounded-lg bg-bgLight p-4 drop-shadow-lg dark:bg-bgDark"
-            >
-            <select
-              id="platform"
-              formControlName="platform"
-              class="block w-full rounded-lg border border-secondary p-2.5 text-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-bgDarkDarker dark:text-primaryDark"
-              >
-              @for (platform of platforms; track platform) {
-                <option value="{{ platform.id }}">
-                  {{ platform.name }}
-                </option>
-              }
-            </select>
-          </div>
-        </form>
-      }
+        <div class="grid gap-6 py-6 lg:grid-cols-2">
+          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-48 animate-pulse rounded"></div>
+        </div>
+      </div>
+    }
 
-      @if (isLoading == false) {
-        <div class="mt-4 flex px-4">
-          <button
-            (click)="createGame()"
-            class="w-full rounded-lg bg-customGreen px-5 py-2.5 text-center text-sm font-medium text-white drop-shadow-lg hover:bg-green-800 focus:outline-none focus:ring-4 focus:ring-customGreen"
+    @case ("error") {
+      <section class="border-boardLine border-y py-10 text-center" role="alert">
+        <p class="text-boardInk2">
+          Impossible de charger les joueurs, les clubs et les plateformes.
+        </p>
+        <button
+          type="button"
+          (click)="load()"
+          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          Réessayer
+        </button>
+      </section>
+    }
+
+    @default {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <datalist id="match-clubs">
+          @for (team of fifaTeams; track team.id) {
+            <option [value]="team.name"></option>
+          }
+        </datalist>
+
+        <!-- Scoreboard -->
+        <fieldset
+          class="border-boardLine grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-y py-6 sm:gap-6"
+        >
+          <legend class="sr-only">Score</legend>
+          @for (side of sides; track side) {
+            @let known = club(side);
+            <div
+              class="flex min-w-0 items-center gap-3"
+              [class.justify-end]="side === 1"
+              [class.order-3]="side === 2"
             >
-            Créer le match
-          </button>
+              @if (known && side === 2) {
+                <img
+                  [src]="crest(known)"
+                  alt=""
+                  class="hidden size-10 shrink-0 object-contain sm:block"
+                />
+              }
+              <span
+                class="min-w-0 break-words font-mono text-xs font-bold uppercase tracking-wider sm:text-sm"
+                [class.text-right]="side === 1"
+                [class.text-team1]="side === 1"
+                [class.text-team2]="side === 2"
+                >{{ lineUpLabel(side) }}</span
+              >
+              @if (known && side === 1) {
+                <img
+                  [src]="crest(known)"
+                  alt=""
+                  class="hidden size-10 shrink-0 object-contain sm:block"
+                />
+              }
+            </div>
+          }
+          <div class="order-2 flex items-center gap-2">
+            @for (side of sides; track side) {
+              <label [for]="'match-score-' + side" class="sr-only"
+                >Score de l'équipe {{ side }}</label
+              >
+              <input
+                [id]="'match-score-' + side"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                max="99"
+                step="1"
+                placeholder="0"
+                [formControl]="scoreControl(side)"
+                [attr.aria-invalid]="scoreInvalid(side)"
+                class="bg-board border-boardLine text-boardInk placeholder:text-boardDot hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 font-led h-16 w-16 rounded border px-1 text-center text-4xl font-black transition-colors [appearance:textfield] focus:outline-1 sm:w-20 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              />
+              @if (side === 1) {
+                <span
+                  class="font-led text-boardInk3 text-3xl font-black"
+                  aria-hidden="true"
+                  >:</span
+                >
+              }
+            }
+          </div>
+        </fieldset>
+
+        <!-- The two sides -->
+        <div
+          class="border-boardLine divide-boardLine grid divide-y border-b lg:grid-cols-2 lg:divide-x lg:divide-y-0"
+        >
+          @for (side of sides; track side) {
+            @let known = club(side);
+            <section
+              class="py-6"
+              [class.lg:pr-6]="side === 1"
+              [class.lg:pl-6]="side === 2"
+              [attr.aria-labelledby]="'match-side-' + side"
+            >
+              <h2
+                [id]="'match-side-' + side"
+                class="border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+                [class.text-team1]="side === 1"
+                [class.text-team2]="side === 2"
+              >
+                Équipe {{ side }}
+              </h2>
+
+              <label
+                [for]="'match-club-' + side"
+                class="text-boardInk2 mb-2 mt-4 block font-mono text-xs uppercase tracking-wider"
+                >Club <span class="text-boardInk3">· facultatif</span></label
+              >
+              <div class="flex items-center gap-3">
+                <input
+                  [id]="'match-club-' + side"
+                  type="text"
+                  list="match-clubs"
+                  autocomplete="off"
+                  placeholder="Rechercher un club"
+                  [formControl]="
+                    side === 1 ? form.controls.club1 : form.controls.club2
+                  "
+                  [attr.aria-invalid]="clubUnknown(side)"
+                  [attr.aria-describedby]="
+                    clubUnknown(side) ? 'match-club-error-' + side : null
+                  "
+                  class="bg-board border-boardLine text-boardInk placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 min-w-0 flex-1 rounded border px-3 transition-colors focus:outline-1"
+                />
+                <span
+                  class="bg-boardDot grid size-11 shrink-0 place-items-center rounded"
+                >
+                  @if (known) {
+                    <img
+                      [src]="crest(known)"
+                      alt=""
+                      class="size-8 object-contain"
+                    />
+                  }
+                </span>
+              </div>
+              @if (clubUnknown(side)) {
+                <p
+                  [id]="'match-club-error-' + side"
+                  class="text-team2 mt-2 text-sm"
+                >
+                  Club inconnu : choisissez-le dans la liste.
+                </p>
+              }
+
+              <fieldset class="mt-5">
+                <legend
+                  class="text-boardInk2 mb-2 font-mono text-xs uppercase tracking-wider"
+                >
+                  Joueurs
+                  <span class="text-boardInk3"
+                    >· {{ lineUp[side].length }}</span
+                  >
+                </legend>
+                <div class="flex flex-wrap gap-2">
+                  @for (player of players; track player.id) {
+                    @let on = isIn(side, player.id);
+                    @let taken = isTaken(side, player.id);
+                    <button
+                      type="button"
+                      (click)="togglePlayer(side, player.id)"
+                      [attr.aria-pressed]="on"
+                      [disabled]="taken"
+                      [attr.title]="taken ? 'Dans l’autre équipe' : null"
+                      class="focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                      [ngClass]="{
+                        'border-boardLine text-boardInk2': !on,
+                        'hover:border-boardInk3 hover:text-boardInk':
+                          !on && !taken,
+                        'border-team1': on && side === 1,
+                        'border-team2': on && side === 2,
+                        'text-boardInk font-semibold': on,
+                      }"
+                    >
+                      <span
+                        class="size-2 shrink-0 rounded-full"
+                        [class.bg-boardDot]="!on"
+                        [class.bg-team1]="on && side === 1"
+                        [class.bg-team2]="on && side === 2"
+                        aria-hidden="true"
+                      ></span>
+                      {{ player.nickname }}
+                    </button>
+                  }
+                </div>
+                @if (submitted && lineUp[side].length === 0) {
+                  <p class="text-team2 mt-2 text-sm">
+                    Choisissez au moins un joueur.
+                  </p>
+                }
+              </fieldset>
+            </section>
+          }
         </div>
-      }
+
+        <!-- Where and when -->
+        <div
+          class="border-boardLine divide-boardLine grid divide-y border-b lg:grid-cols-2 lg:divide-x lg:divide-y-0"
+        >
+          <fieldset class="py-6 lg:pr-6">
+            <legend
+              class="text-boardInk2 float-left mb-2 w-full font-mono text-xs uppercase tracking-wider"
+            >
+              Plateforme
+            </legend>
+            <div class="clear-left flex flex-wrap gap-2">
+              @for (platform of platforms; track platform.id) {
+                <label
+                  class="has-checked:border-team1 has-checked:text-boardInk has-checked:font-semibold border-boardLine text-boardInk2 hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded border px-3 text-sm transition-colors"
+                >
+                  <input
+                    type="radio"
+                    name="match-platform"
+                    class="peer sr-only"
+                    [formControl]="form.controls.platform"
+                    [value]="platform.id"
+                  />
+                  <span
+                    class="bg-boardDot peer-checked:bg-team1 size-2 shrink-0 rounded-full"
+                    aria-hidden="true"
+                  ></span>
+                  {{ platform.name }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <div class="py-6 lg:pl-6">
+            <label
+              for="match-joue-le"
+              class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+              >Joué le</label
+            >
+            <input
+              id="match-joue-le"
+              type="datetime-local"
+              [max]="maxPlayedOn"
+              [formControl]="form.controls.playedOn"
+              [attr.aria-invalid]="playedOnInvalid"
+              class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 sm:w-auto dark:[color-scheme:dark]"
+            />
+            @if (playedOnInvalid) {
+              <p class="text-team2 mt-2 text-sm">
+                @if (playedOnInFuture) {
+                  La date ne peut pas être dans le futur.
+                } @else {
+                  Indiquez quand le match a été joué.
+                }
+              </p>
+            }
+          </div>
+        </div>
+
+        <!-- Send -->
+        <div class="flex flex-col gap-4 py-6 sm:flex-row sm:items-start">
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              [disabled]="saving"
+              class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+            >
+              {{ saving ? "Enregistrement…" : "Enregistrer le match" }}
+            </button>
+            <a
+              routerLink="/fifa"
+              class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Annuler
+            </a>
+          </div>
+          <div aria-live="polite" class="text-sm sm:pt-2.5">
+            @if (submitted && problems.length > 0) {
+              <ul class="text-team2 space-y-1" role="alert">
+                @for (problem of problems; track problem) {
+                  <li>{{ problem }}</li>
+                }
+              </ul>
+            }
+            @if (saveError) {
+              <p class="text-team2" role="alert">{{ saveError }}</p>
+            }
+          </div>
+        </div>
+      </form>
+    }
+  }
+</div>

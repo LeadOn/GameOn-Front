@@ -45,7 +45,7 @@ real design system. GameOn! has not, yet: the `features/modernizing` branch is w
 | --- | --- |
 | **Accueil** `/` | The crew's scoreboard: the last match in big LED digits, your games to play, the featured tournament's standings, your season (wins, draws, losses, goals, last 20 results as dots), the latest results and the latest release note. |
 | **Matchs** `/fifa` | The match feed as a scoreboard, grouped by day, filterable by number of games, platform and date range, with the crew's players beside it; a match page with the score, the players, the highlights and, for a planned game, the score declaration. |
-| **Déclarer un match** `/fifa/create` | Two teams, their players, the platform — any signed-in player can record a game. |
+| **Déclarer un match** `/fifa/create` | A scoreboard to fill: the score in LED digits, each side's club and players, the platform and when it was played — any signed-in player can record a game. |
 | **Tournois** `/fifa/tournaments` | Every tournament with its state (brouillon, planifié, qualifications, en cours, clôturé); a tournament page with its rules, sign-up with a club, the standings, my games to play, the planned and played games and the Challonge bracket of phase 2. |
 | **Stats globales** `/fifa/global-stats` | Games played, the best and the worst player. |
 | **Profils** `/player/:id`, `/player/me` | A player's FIFA record; on your own page, your nickname, full name and picture, your theme, the admin shortcuts and sign-out. |
@@ -168,6 +168,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
    - ~~Tournament page `/fifa/tournaments/:id`~~ (done): winner, rules, sign-up with inline
      errors and no reload, phase 1 standings, Challonge bracket restricted to `challonge.com`,
      games grouped by phase.
+   - ~~Declare a match `/fifa/create`~~ (done): LED score inputs, clubs checked against the list,
+     players picked per side, remembered platform, date of the game; fixes the second score
+     being bound to the first and the hidden required date.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

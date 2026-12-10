@@ -90,7 +90,16 @@ footer, tab bar with a central "declare a match" button on mobile):
   and the bracket fold, their state kept in `localStorage`
   (`gameon-tournament-show-{rules,bracket}`). States: loading, error with "Réessayer" (page and
   games apart), "Tournoi introuvable" for a 404 / 400 or a bad id.
-  Also `/fifa/create` (declare a match, `default-roles-gameon` required).
+  `/fifa/create` (`FifaCreateGameComponent`, redesigned in v9, `default-roles-gameon` required):
+  declare a game already played. A scoreboard row (each side's line-up and crest, two LED score
+  inputs), then each side's club (optional, typed against a shared `<datalist>` of `/fifa/fifateam`
+  and checked against it, crest preview) and players (toggle buttons with an LED dot, archived
+  players left out, a player on one side disabled on the other, the signed-in player preselected
+  in team 1), the platform (radio buttons, the last one used kept in `localStorage`
+  `gameon-create-platform`) and the date (`datetime-local`, now by default, not in the future).
+  Problems are listed next to the button after a first try; on success the page opens the new
+  match sheet. `POST /fifa/fifagame` takes player ids as strings, club ids (`0` for none) and
+  `CreatedOn` as local time without an offset.
 - `/player/:id` — a player's FIFA profile (`FifaPlayerDetailsComponent`, redesigned in v9, declared
   in `FifaModule` but routed from the root router, see "Known Gaps"). It follows the route param and
   shows the player (picture or LED initials, "Archivé", tournaments won linking to each tournament),
@@ -252,7 +261,8 @@ There is no design system yet. What exists is the accumulation of several passes
 The redesign is applied **step by step**: the public layout, the home, the match feed (`/fifa`),
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
 (`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
-(`/fifa/tournaments`) and the tournament page (`/fifa/tournaments/:id`) are done, the other pages are not. A list of games uses the
+(`/fifa/tournaments`), the tournament page (`/fifa/tournaments/:id`) and the match declaration
+(`/fifa/create`) are done, the other pages are not. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
