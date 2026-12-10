@@ -114,7 +114,12 @@ footer, tab bar with a central "declare a match" button on mobile):
   identity form (nickname, full name, picture with a local preview, saved picture first then
   names), theme choice (`ThemeService`), admin shortcuts for `gameon_admin` (admin area, copy the
   current access token) and sign-out (clears the stored offline tokens first).
-- `**` — any unknown path renders the home page inside the layout (no real 404).
+- `**` — any unknown address, including under `/fifa` and `/admin` (the router falls back to the
+  root wildcard when a lazy area's children do not match), renders `NotFoundComponent`
+  (`routes/not-found/`, declared in `AppModule`) inside the public layout: "404" in LED digits
+  (`team1` / `boardInk3` / `team2`), "Page introuvable", the address asked for (without its query
+  string), "Retour à l'accueil" and links to the matches, tournaments and stats. A missing record
+  on a real route keeps that page's own "… introuvable" state.
 
 Admin area (`/admin`, `AdminModule`, own `AdminLayoutComponent`, realm role `gameon_admin`). The
 shell is redesigned in v9 on the same board as the public site: a sticky header (compact LED logo,
@@ -181,6 +186,7 @@ src/
       home/ (+ components/)                landing page, eager
       fifa/ (create/, details/, global-stats/, player/, tournaments/)   lazy
       profile/                             /player/me
+      not-found/                           404 page for the root `**` route
     admin/                                 lazy, own layout, own services and DTOs (admin/shared/)
     shared/
       layouts/common-layout.component.*    public shell (ticker, header, footer, mobile tab bar; Tailwind only)
@@ -409,7 +415,6 @@ Found during the December 2026 audit (version 8.0.2). Fix them deliberately, one
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
-- **No real 404**: `**` renders the home page.
 - **No tests**, so `npm test` exits with an error.
 - **Node 23.6.1** in `.nvmrc` and an unpinned `node:alpine` in the Dockerfile; move both to the
   current LTS. The nginx image runs as root and has no `HEALTHCHECK`.

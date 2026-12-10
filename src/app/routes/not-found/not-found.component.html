@@ -1,0 +1,56 @@
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
+  <section
+    class="border-y border-boardLine py-12 text-center lg:py-16"
+    aria-labelledby="not-found-title"
+  >
+    <p
+      class="font-led text-7xl leading-none font-black sm:text-8xl"
+      aria-hidden="true"
+    >
+      <span class="text-team1">4</span><span class="text-boardInk3">0</span
+      ><span class="text-team2">4</span>
+    </p>
+    <h1 id="not-found-title" class="mt-6 text-xl font-bold text-boardInk">
+      Page introuvable
+    </h1>
+    <p class="mt-2 text-boardInk2">
+      Cette adresse ne correspond à aucune page du site.
+    </p>
+    <p
+      class="mx-auto mt-3 max-w-full font-mono text-xs break-all text-boardInk3"
+    >
+      {{ path }}
+    </p>
+
+    <a
+      routerLink="/"
+      class="mt-6 inline-flex min-h-11 items-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+    >
+      Retour à l'accueil
+    </a>
+
+    <nav
+      class="mt-4 flex flex-wrap items-center justify-center gap-x-6"
+      aria-label="Autres pages"
+    >
+      <a
+        routerLink="/fifa"
+        class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-team1"
+      >
+        Matchs
+      </a>
+      <a
+        routerLink="/fifa/tournaments"
+        class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-team1"
+      >
+        Tournois
+      </a>
+      <a
+        routerLink="/fifa/global-stats"
+        class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-team1"
+      >
+        Stats
+      </a>
+    </nav>
+  </section>
+</div>

@@ -5,6 +5,7 @@ import { canActivateAuthRole } from './core/guards/auth.guard';
 import { HomeComponent } from './routes/home/home.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
 import { FifaPlayerDetailsComponent } from './routes/fifa/player/fifa-player-details.component';
+import { NotFoundComponent } from './routes/not-found/not-found.component';
 
 export const routes: Routes = [
   {
@@ -47,7 +48,7 @@ export const routes: Routes = [
     children: [
       {
         path: '**',
-        component: HomeComponent,
+        component: NotFoundComponent,
       },
     ],
   },

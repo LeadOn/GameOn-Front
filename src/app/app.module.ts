@@ -38,6 +38,7 @@ import { HomeToPlayComponent } from './routes/home/components/to-play/home-to-pl
 import { HomeStandingsComponent } from './routes/home/components/standings/home-standings.component';
 import { HomeSeasonComponent } from './routes/home/components/season/home-season.component';
 import { HomeResultsComponent } from './routes/home/components/results/home-results.component';
+import { NotFoundComponent } from './routes/not-found/not-found.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
 import { readStoredKeycloakTokens } from './core/keycloak/keycloak-offline-tokens';
 import { provideServiceWorker } from '@angular/service-worker';
@@ -68,6 +69,7 @@ const prodCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     HomeStandingsComponent,
     HomeSeasonComponent,
     HomeResultsComponent,
+    NotFoundComponent,
   ],
   imports: [
     BrowserModule,

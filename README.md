@@ -133,7 +133,7 @@ opened the modernisation found, in order of impact:
 | --- | --- |
 | Bundle | ~~`AdminModule` is imported eagerly in `AppModule`, so the admin area ships in the initial bundle (942 kB raw / 216 kB transferred; the lazy admin chunk is 94 bytes).~~ Fixed in v9: the admin area is lazy again (initial 819 kB raw / 193 kB transferred, admin chunk 123 kB). |
 | Security | The `offline_access` refresh token is kept in `localStorage`, readable by any script on the origin; nginx sends no Content-Security-Policy. |
-| Correctness | Unknown URLs render the home page instead of a 404. |
+| Correctness | ~~Unknown URLs render the home page instead of a 404.~~ Fixed in v9: a "Page introuvable" page in the scoreboard style. |
 | UX | ~~Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts.~~ Fixed in v9: every page reports errors inline and confirms on the page; none of `alert()`, `confirm()` or a modal is left. |
 | Design | ~~No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin.~~ Fixed in v9: every page uses the v9 tokens only; the legacy tokens and classes, the Chillax, Space Grotesk and Instrument Sans fonts and the Flowbite plugin (with `tailwind.config.js`) are gone. |
 | Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
@@ -188,7 +188,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      tokens, the old card and skeleton classes and three unused font families are gone.
    - ~~Flowbite~~ (done): the plugin and `tailwind.config.js` are gone (stylesheet 85 → 45 kB);
      `styles.css` keeps a small base block for form controls (no native chrome, select chevron).
-   - Next: a real 404.
+   - ~~Real 404~~ (done): any unknown address, under `/fifa` and `/admin` too, shows a
+     "Page introuvable" page with the address asked for and links back.
+   - Next: the remaining known gaps (player page in the root router, tests, Node LTS, CSP).
 
 ## ⚙️ Configuration
 
