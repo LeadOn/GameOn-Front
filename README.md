@@ -177,6 +177,9 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      explicit warning before unlinking an account, current season marked, platform rename.
    - ~~Admin games, highlights~~ (done): filtered game list, game editor with LED scores, clubs
      checked against the list and an inline delete confirmation; read-only highlights.
+   - ~~Admin tournaments~~ (done): list, short creation form, one page per tournament with its
+     settings, logo, players and phase 1 actions, inline confirmations; saving no longer erases
+     the logo.
    - ~~Unboxed board~~ (done): the redesigned pages drop their bordered cards and frosted bars;
      sections sit on one board, split by 1 px rules.
 

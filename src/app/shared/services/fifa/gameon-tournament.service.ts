@@ -55,29 +55,4 @@ export class GameOnTournamentService {
       null,
     );
   }
-
-  getStates(): any[] {
-    return [
-      {
-        value: 0,
-        label: 'Brouillon',
-      },
-      {
-        value: 1,
-        label: 'Planifié',
-      },
-      {
-        value: 2,
-        label: 'Qualifications',
-      },
-      {
-        value: 3,
-        label: 'Tournoi en cours',
-      },
-      {
-        value: 4,
-        label: 'Clôturé',
-      },
-    ];
-  }
 }

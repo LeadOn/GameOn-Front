@@ -83,6 +83,24 @@
         ],
         "createdAt": "2026-12-10T09:57:44.691Z",
         "reason": "Claude: the club crest img gets its src through Angular's [src] binding, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/fifa/tournaments/admin-tournaments.component.html"
+        ],
+        "createdAt": "2026-12-10T10:05:37.339Z",
+        "reason": "Claude: tournament logos and club crests get their src through Angular [src] bindings, not a missing src"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/app/admin/fifa/tournaments/edit/admin-edit-tournament.component.html"
+        ],
+        "createdAt": "2026-12-10T10:05:37.384Z",
+        "reason": "Claude: tournament logos and club crests get their src through Angular [src] bindings, not a missing src"
       }
     ]
   }

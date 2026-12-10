@@ -1,358 +1,715 @@
-<section id="admin-edit-tournament" class="px-4 pt-4">
-  <div class="mb-4 flex items-center gap-3">
-    <div>
-      <h1 class="text-primary dark:text-primaryDark text-xl font-bold">
-        {{ tournament?.name ?? "Tournoi" }}
-      </h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">
-        Modifier les informations du tournoi.
-      </p>
-    </div>
-    @if (loading == true) {
-      <app-loading-spinner-tiny></app-loading-spinner-tiny>
-    }
-  </div>
+<a
+  routerLink="/admin/fifa/tournaments"
+  class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+>
+  <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
+  Tournois
+</a>
 
-  @if (tournament != null) {
-    <form
-      [formGroup]="editTournamentForm"
-      class="flex flex-col gap-4"
-      >
-      <div class="bg-bgLight dark:bg-bgDark rounded-2xl p-6 shadow-sm">
-        <h2 class="text-primary dark:text-primaryDark mb-4 font-semibold">
-          Informations générales
-        </h2>
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="flex flex-col gap-1 sm:col-span-2">
-            <label
-              for="name"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Nom <span class="text-customRed">*</span></label
-              >
-            <input
-              type="text"
-              id="name"
-              formControlName="name"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1 sm:col-span-2">
-            <label
-              for="description"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Description</label
-              >
-            <textarea
-              id="description"
-              formControlName="description"
-              maxlength="5000"
-              rows="3"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-            ></textarea>
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="state"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >État</label
-              >
-            <select
-              id="state"
-              formControlName="state"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              >
-              @for (state of states; track state.value) {
-                <option [ngValue]="state.value">{{ state.label }}</option>
-              }
-            </select>
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="winnerId"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Identifiant du gagnant</label
-              >
-            <input
-              type="number"
-              min="0"
-              id="winnerId"
-              formControlName="winnerId"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="plannedFrom"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Planifié du <span class="text-customRed">*</span></label
-              >
-            <input
-              type="date"
-              id="plannedFrom"
-              formControlName="plannedFrom"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="plannedTo"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Au <span class="text-customRed">*</span></label
-              >
-            <input
-              type="date"
-              id="plannedTo"
-              formControlName="plannedTo"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex items-center gap-2">
-            <input
-              type="checkbox"
-              id="featured"
-              formControlName="featured"
-              class="accent-frenchRed h-4 w-4 cursor-pointer rounded"
-              />
-            <label
-              for="featured"
-              class="text-primary dark:text-primaryDark cursor-pointer text-sm"
-              >Mis en avant</label
-              >
-          </div>
-
-          <div class="flex items-center gap-2">
-            <input
-              type="checkbox"
-              id="phaseOneDoubleRound"
-              formControlName="phaseOneDoubleRound"
-              class="accent-frenchRed h-4 w-4 cursor-pointer rounded"
-              />
-            <label
-              for="phaseOneDoubleRound"
-              class="text-primary dark:text-primaryDark cursor-pointer text-sm"
-              >Matchs aller-retour en phase de poules</label
-              >
-          </div>
+@switch (state) {
+  @case ("loading") {
+    <div aria-busy="true" aria-label="Chargement du tournoi">
+      <div class="flex items-center gap-4 pb-6">
+        <div class="bg-boardDot size-14 animate-pulse rounded"></div>
+        <div class="space-y-2">
+          <div class="bg-boardDot h-7 w-64 animate-pulse rounded"></div>
+          <div class="bg-boardDot h-3 w-40 animate-pulse rounded"></div>
         </div>
       </div>
-
-      <div class="bg-bgLight dark:bg-bgDark rounded-2xl p-6 shadow-sm">
-        <h2 class="text-primary dark:text-primaryDark mb-4 font-semibold">
-          Barème de points
-        </h2>
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div class="flex flex-col gap-1">
-            <label
-              for="winPoints"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Victoire <span class="text-customRed">*</span></label
-              >
-            <input
-              type="number"
-              min="-100"
-              id="winPoints"
-              formControlName="winPoints"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="drawPoints"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Nul <span class="text-customRed">*</span></label
-              >
-            <input
-              type="number"
-              min="-100"
-              id="drawPoints"
-              formControlName="drawPoints"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="loosePoints"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Défaite <span class="text-customRed">*</span></label
-              >
-            <input
-              type="number"
-              min="-100"
-              id="loosePoints"
-              formControlName="loosePoints"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-        </div>
+      <div class="border-boardLine space-y-5 border-t pt-6">
+        <div
+          class="bg-boardDot h-11 w-full max-w-xl animate-pulse rounded"
+        ></div>
+        <div
+          class="bg-boardDot h-11 w-full max-w-xl animate-pulse rounded"
+        ></div>
+        <div
+          class="bg-boardDot h-24 w-full max-w-xl animate-pulse rounded"
+        ></div>
       </div>
-
-      <div class="bg-bgLight dark:bg-bgDark rounded-2xl p-6 shadow-sm">
-        <h2 class="text-primary dark:text-primaryDark mb-4 font-semibold">
-          Phase 2 &amp; règles
-        </h2>
-
-        <div class="flex flex-col gap-4">
-          <div class="flex flex-col gap-1">
-            <label
-              for="phase2ChallongeUrl"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >URL du Challonge (Phase 2)</label
-              >
-            <input
-              type="text"
-              id="phase2ChallongeUrl"
-              formControlName="phase2ChallongeUrl"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-              />
-          </div>
-
-          <div class="flex flex-col gap-1">
-            <label
-              for="rules"
-              class="text-xs font-medium text-gray-500 dark:text-gray-400"
-              >Règles (HTML) <span class="text-customRed">*</span></label
-              >
-            <textarea
-              id="rules"
-              formControlName="rules"
-              maxlength="5000"
-              rows="4"
-              class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark focus:ring-secondary rounded-lg border-0 px-3 py-2 text-sm focus:ring-2"
-            ></textarea>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap justify-end gap-2">
-        @if (tournament.state < 2) {
-          <button
-            type="button"
-            (click)="goToPhase1(tournamentId)"
-            class="bg-customGreen cursor-pointer rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:opacity-90"
-            >
-            Passer en phase 1
-          </button>
-        }
-        <button
-          type="button"
-          (click)="editTournament()"
-          class="bg-frenchRed cursor-pointer rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:opacity-90"
-          >
-          Modifier
-        </button>
-      </div>
-    </form>
-
-    <div class="bg-bgLight dark:bg-bgDark mt-4 rounded-2xl p-6 shadow-sm">
-      <h2 class="text-primary dark:text-primaryDark mb-4 font-semibold">
-        Logo du tournoi
-      </h2>
-
-      <div class="flex flex-col gap-1">
-        <label
-          for="file_input"
-          class="text-xs font-medium text-gray-500 dark:text-gray-400"
-          >Photo de profil</label
-          >
-        <input
-          id="file_input"
-          type="file"
-          aria-describedby="file_input_help"
-          (change)="uploadProfilePicture($event)"
-          class="bg-bgLightDarker dark:bg-bgDarkDarker text-primary dark:text-primaryDark block w-full cursor-pointer rounded-lg px-3 py-2 text-sm"
-          />
-        <p
-          id="file_input_help"
-          class="text-xs text-gray-500 dark:text-gray-400"
-          >
-          Formats PNG, JPG, WebP ou GIF autorisés.
-        </p>
-      </div>
-
-      <button
-        type="button"
-        (click)="updateTournamentLogo()"
-        class="bg-frenchRed mt-4 w-full cursor-pointer rounded-lg px-5 py-2.5 text-center text-sm font-medium text-white hover:opacity-90"
-        >
-        Mettre à jour le logo
-      </button>
-    </div>
-
-    <div class="bg-bgLight dark:bg-bgDark mt-4 rounded-2xl p-4 shadow-sm">
-      <h2 class="text-primary dark:text-primaryDark mb-3 font-semibold">
-        Participants
-      </h2>
-
-      @if (tournament.players.length == 0) {
-        <p class="text-sm text-gray-500 dark:text-gray-400">
-          Aucun participant pour ce tournoi.
-        </p>
-      }
-
-      @if (tournament.players.length > 0) {
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead>
-              <tr
-                class="border-bgLightDarker dark:border-bgDarkDarker border-b text-xs font-semibold tracking-wider text-gray-400 uppercase dark:text-gray-500"
-                >
-                <th scope="col" class="px-3 py-2">#</th>
-                <th scope="col" class="px-3 py-2">Nom</th>
-                <th scope="col" class="px-3 py-2">Pseudo</th>
-                <th scope="col" class="px-3 py-2">Équipe</th>
-                <th scope="col" class="px-3 py-2 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (player of tournament.players; track player.player.id) {
-                <tr
-                  class="border-bgLightDarker dark:border-bgDarkDarker hover:bg-bgLightDarker dark:hover:bg-bgDarkDarker border-b last:border-0"
-                  >
-                  <td class="px-3 py-3 text-gray-500 dark:text-gray-400">
-                    {{ player.player.id }}
-                  </td>
-                  <td
-                    class="text-primary dark:text-primaryDark px-3 py-3 font-medium"
-                    >
-                    {{ player.player.fullName }}
-                  </td>
-                  <td class="px-3 py-3 text-gray-500 dark:text-gray-400">
-                    {{ player.player.nickname }}
-                  </td>
-                  <td class="px-3 py-3 text-gray-500 dark:text-gray-400">
-                    {{ player.team.name }}
-                  </td>
-                  <td class="px-3 py-3 text-right">
-                    <fa-icon
-                      [icon]="trashIcon"
-                      class="text-frenchRed cursor-pointer"
-                      (click)="deleteUser(player.player.id)"
-                    ></fa-icon>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      }
     </div>
   }
-</section>
+  @case ("missing") {
+    <section class="border-boardLine border-y py-10 text-center">
+      <h1 class="text-boardInk text-xl font-bold">Tournoi introuvable</h1>
+      <p class="text-boardInk2 mt-2">
+        Ce tournoi n'existe pas ou a été supprimé.
+      </p>
+    </section>
+  }
+  @case ("error") {
+    <section class="border-boardLine border-y py-10 text-center" role="alert">
+      <p class="text-boardInk2">Impossible de charger ce tournoi.</p>
+      <button
+        type="button"
+        (click)="load()"
+        class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Réessayer
+      </button>
+    </section>
+  }
+  @default {
+    @if (tournament; as tournament) {
+      <header
+        class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-6"
+      >
+        <div class="flex min-w-0 items-center gap-4">
+          <span
+            class="bg-boardDot grid size-14 shrink-0 place-items-center overflow-hidden rounded"
+          >
+            @if (!logoBroken) {
+              <img
+                [src]="logoUrl"
+                alt=""
+                (error)="logoBroken = true"
+                class="size-full object-contain"
+              />
+            }
+          </span>
+          <div class="min-w-0">
+            <h1
+              class="text-boardInk break-words text-2xl font-bold tracking-tight lg:text-3xl"
+            >
+              {{ tournament.name }}
+            </h1>
+            <p
+              class="mt-1 flex flex-wrap gap-x-3 font-mono text-xs uppercase tracking-wider"
+            >
+              <span class="text-boardInk2">N° {{ tournament.id }}</span>
+              <span [class]="stateClass(tournament.state)">{{
+                stateLabel(tournament.state)
+              }}</span>
+              @if (tournament.featured) {
+                <span class="text-team2">À la une</span>
+              }
+            </p>
+          </div>
+        </div>
+        <a
+          [routerLink]="['/fifa/tournaments', tournament.id]"
+          class="text-boardInk hover:text-team1 focus-visible:outline-team1 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+          >Page publique</a
+        >
+      </header>
 
-<app-feedback-modal
-  [open]="feedbackOpen"
-  [type]="feedbackType"
-  [title]="feedbackTitle"
-  [message]="feedbackMessage"
-  (closed)="closeFeedback()"
-></app-feedback-modal>
+      <div
+        class="border-boardLine divide-boardLine grid border-t lg:grid-cols-[minmax(0,1fr)_22rem] lg:divide-x"
+      >
+        <!-- Settings -->
+        <form
+          [formGroup]="form"
+          (ngSubmit)="save()"
+          novalidate
+          aria-labelledby="tournoi-reglages"
+          class="py-6 lg:pr-8"
+        >
+          <h2
+            id="tournoi-reglages"
+            class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+          >
+            Réglages
+          </h2>
+
+          <div class="space-y-5 pt-5">
+            <div>
+              <label
+                for="tournoi-nom"
+                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                >Nom</label
+              >
+              <input
+                id="tournoi-nom"
+                type="text"
+                formControlName="name"
+                maxlength="100"
+                autocomplete="off"
+                [attr.aria-invalid]="invalid('name')"
+                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+              />
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-3">
+              <div>
+                <label
+                  for="tournoi-debut"
+                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  >Début</label
+                >
+                <input
+                  id="tournoi-debut"
+                  type="date"
+                  formControlName="plannedFrom"
+                  [attr.aria-invalid]="invalid('plannedFrom') || rangeInvalid"
+                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+                />
+              </div>
+              <div>
+                <label
+                  for="tournoi-fin"
+                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  >Fin</label
+                >
+                <input
+                  id="tournoi-fin"
+                  type="date"
+                  formControlName="plannedTo"
+                  [attr.aria-invalid]="invalid('plannedTo') || rangeInvalid"
+                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 transition-colors focus:outline-1 dark:[color-scheme:dark]"
+                />
+              </div>
+              <div>
+                <label
+                  for="tournoi-etat"
+                  class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                  >État</label
+                >
+                <select
+                  id="tournoi-etat"
+                  formControlName="state"
+                  class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1"
+                >
+                  @for (option of states; track option) {
+                    <option [ngValue]="option">{{ stateLabel(option) }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <label
+              class="hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-checked:border-team1 border-boardLine flex min-h-11 cursor-pointer items-start gap-3 rounded border px-3 py-3 transition-colors"
+            >
+              <input
+                type="checkbox"
+                formControlName="featured"
+                class="peer sr-only"
+              />
+              <span
+                class="border-boardLine peer-checked:border-team1 peer-checked:[&>span]:bg-team1 mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors"
+                aria-hidden="true"
+                ><span
+                  class="bg-boardDot size-2.5 rounded-full transition-colors"
+                ></span
+              ></span>
+              <span>
+                <span class="text-boardInk block font-semibold">À la une</span>
+                <span class="text-boardInk2 block text-sm"
+                  >Son classement s'affiche sur l'accueil (le premier tournoi à
+                  la une seulement).</span
+                >
+              </span>
+            </label>
+
+            <div>
+              <label
+                for="tournoi-presentation"
+                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                >Présentation</label
+              >
+              <textarea
+                id="tournoi-presentation"
+                formControlName="description"
+                rows="3"
+                maxlength="5000"
+                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 w-full rounded border px-3 py-2.5 transition-colors focus:outline-1"
+              ></textarea>
+            </div>
+
+            <fieldset>
+              <legend
+                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+              >
+                Points de la phase 1
+              </legend>
+              <div class="grid grid-cols-3 gap-3 sm:max-w-sm">
+                @for (field of pointFields; track field.name) {
+                  <div>
+                    <label
+                      [for]="'tournoi-' + field.name"
+                      class="text-boardInk2 mb-1 block text-sm"
+                      >{{ field.label }}</label
+                    >
+                    <input
+                      [id]="'tournoi-' + field.name"
+                      type="number"
+                      inputmode="numeric"
+                      min="0"
+                      max="99"
+                      step="1"
+                      [formControlName]="field.name"
+                      [attr.aria-invalid]="invalid(field.name)"
+                      class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 font-led h-11 w-full rounded border px-3 text-center text-xl font-black transition-colors focus:outline-1"
+                    />
+                  </div>
+                }
+              </div>
+            </fieldset>
+
+            <label
+              class="hover:border-boardInk3 has-focus-visible:outline-team1 has-focus-visible:outline-2 has-checked:border-team1 border-boardLine flex min-h-11 cursor-pointer items-start gap-3 rounded border px-3 py-3 transition-colors"
+            >
+              <input
+                type="checkbox"
+                formControlName="phaseOneDoubleRound"
+                class="peer sr-only"
+              />
+              <span
+                class="border-boardLine peer-checked:border-team1 peer-checked:[&>span]:bg-team1 mt-0.5 grid size-5 shrink-0 place-items-center rounded border transition-colors"
+                aria-hidden="true"
+                ><span
+                  class="bg-boardDot size-2.5 rounded-full transition-colors"
+                ></span
+              ></span>
+              <span>
+                <span class="text-boardInk block font-semibold"
+                  >Phase 1 en aller-retour</span
+                >
+                <span class="text-boardInk2 block text-sm"
+                  >Chaque paire de joueurs se rencontre deux fois. Compte au
+                  lancement de la phase 1 seulement.</span
+                >
+              </span>
+            </label>
+
+            <div>
+              <label
+                for="tournoi-challonge"
+                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                >Tableau de la phase 2</label
+              >
+              <input
+                id="tournoi-challonge"
+                type="url"
+                formControlName="challonge"
+                placeholder="https://challonge.com/…"
+                autocomplete="off"
+                [attr.aria-invalid]="challongeInvalid"
+                aria-describedby="tournoi-challonge-aide"
+                class="bg-board border-boardLine text-boardInk placeholder:text-boardInk3 hover:border-boardInk3 focus:border-team1 focus:outline-team1 aria-invalid:border-team2 h-11 w-full rounded border px-3 font-mono text-sm transition-colors focus:outline-1"
+              />
+              <p
+                id="tournoi-challonge-aide"
+                class="text-boardInk2 mt-2 text-sm"
+              >
+                Seule une adresse challonge.com est intégrée à la page publique.
+              </p>
+            </div>
+
+            <div>
+              <label
+                for="tournoi-vainqueur"
+                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                >Vainqueur</label
+              >
+              <select
+                id="tournoi-vainqueur"
+                formControlName="winnerId"
+                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 h-11 w-full rounded border px-3 transition-colors focus:outline-1 sm:max-w-sm"
+              >
+                <option [ngValue]="null">Aucun pour l'instant</option>
+                @for (entry of players; track entry.player.id) {
+                  <option [ngValue]="entry.player.id">
+                    {{ entry.player.nickname }}
+                  </option>
+                }
+                @if (winnerOutside; as id) {
+                  <option [ngValue]="id">
+                    {{ tournament.winner?.nickname ?? "Joueur n° " + id }}
+                    (plus inscrit)
+                  </option>
+                }
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="tournoi-regles"
+                class="text-boardInk2 mb-2 block font-mono text-xs uppercase tracking-wider"
+                >Règles</label
+              >
+              <textarea
+                id="tournoi-regles"
+                formControlName="rules"
+                rows="8"
+                maxlength="5000"
+                spellcheck="false"
+                aria-describedby="tournoi-regles-aide"
+                class="bg-board border-boardLine text-boardInk hover:border-boardInk3 focus:border-team1 focus:outline-team1 w-full rounded border px-3 py-2.5 font-mono text-sm transition-colors focus:outline-1"
+              ></textarea>
+              <p id="tournoi-regles-aide" class="text-boardInk2 mt-2 text-sm">
+                En HTML, affiché tel quel (après nettoyage d'Angular) sur la
+                page publique.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4 pt-6 sm:flex-row sm:items-start">
+            <button
+              type="submit"
+              [disabled]="saving"
+              class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center self-start rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+            >
+              {{ saving ? "Enregistrement…" : "Enregistrer" }}
+            </button>
+            <div aria-live="polite" class="text-sm sm:pt-2.5">
+              @if (submitted && problems.length > 0) {
+                <ul class="text-team2 space-y-1" role="alert">
+                  @for (problem of problems; track problem) {
+                    <li>{{ problem }}</li>
+                  }
+                </ul>
+              }
+              @if (saveError) {
+                <p class="text-team2" role="alert">{{ saveError }}</p>
+              }
+              @if (saveMessage) {
+                <p class="text-boardInk" role="status">{{ saveMessage }}</p>
+              }
+            </div>
+          </div>
+        </form>
+
+        <div
+          class="divide-boardLine border-boardLine divide-y border-t lg:border-t-0 lg:pl-8"
+        >
+          <!-- Logo -->
+          <section aria-labelledby="tournoi-logo" class="py-6">
+            <h2
+              id="tournoi-logo"
+              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+            >
+              Logo
+            </h2>
+            <div class="mt-4 flex items-center gap-4">
+              <span
+                class="bg-boardDot grid size-20 shrink-0 place-items-center overflow-hidden rounded"
+              >
+                @if (logoPreview) {
+                  <img
+                    [src]="logoPreview"
+                    alt="Aperçu du nouveau logo"
+                    class="size-full object-contain"
+                  />
+                } @else if (!logoBroken) {
+                  <img
+                    [src]="logoUrl"
+                    alt="Logo actuel"
+                    class="size-full object-contain"
+                  />
+                }
+              </span>
+              <div class="min-w-0">
+                <label
+                  for="tournoi-logo-fichier"
+                  class="border-boardLine text-boardInk hover:border-boardInk2 has-focus-visible:outline-team1 has-focus-visible:outline-2 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors"
+                  >Choisir une image
+                  <input
+                    #logoInput
+                    id="tournoi-logo-fichier"
+                    type="file"
+                    [accept]="logoTypes"
+                    (change)="pickLogo($event)"
+                    class="sr-only"
+                /></label>
+                <p class="text-boardInk2 mt-2 text-sm">
+                  JPEG, PNG, GIF ou WebP.
+                </p>
+              </div>
+            </div>
+            @if (logoFile) {
+              <button
+                type="button"
+                (click)="uploadLogo(logoInput)"
+                [disabled]="uploading"
+                class="bg-team1 text-onTeam1 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center justify-center rounded px-5 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+              >
+                {{ uploading ? "Envoi…" : "Envoyer le logo" }}
+              </button>
+            }
+            <div aria-live="polite" class="text-sm">
+              @if (logoError) {
+                <p class="text-team2 mt-3" role="alert">{{ logoError }}</p>
+              }
+              @if (logoMessage) {
+                <p class="text-boardInk mt-3" role="status">
+                  {{ logoMessage }}
+                </p>
+              }
+            </div>
+          </section>
+
+          <!-- Players -->
+          <section aria-labelledby="tournoi-inscrits" class="py-6">
+            <h2
+              id="tournoi-inscrits"
+              class="text-boardInk border-boardLine border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
+            >
+              Inscrits
+              <span class="text-boardInk2">· {{ players.length }}</span>
+            </h2>
+            @if (players.length === 0) {
+              <p class="text-boardInk2 pt-4 text-sm">
+                Personne n'est encore inscrit.
+              </p>
+            } @else {
+              <ul class="divide-boardLine divide-y">
+                @for (entry of players; track entry.player.id) {
+                  <li class="py-3">
+                    <div class="flex items-center gap-3">
+                      <img
+                        [src]="crest(entry)"
+                        alt=""
+                        class="size-7 shrink-0 object-contain"
+                      />
+                      <div class="min-w-0 flex-1">
+                        <a
+                          [routerLink]="[
+                            '/admin/general/players/edit',
+                            entry.player.id,
+                          ]"
+                          class="text-boardInk hover:text-team1 block truncate font-semibold transition-colors"
+                          >{{ entry.player.nickname }}</a
+                        >
+                        <span class="text-boardInk2 block truncate text-sm">{{
+                          entry.team.name
+                        }}</span>
+                      </div>
+                      @if (confirmRemove !== entry.player.id) {
+                        <button
+                          type="button"
+                          (click)="
+                            confirmRemove = entry.player.id;
+                            playersError = '';
+                            playersMessage = ''
+                          "
+                          class="text-boardInk2 hover:text-team2 focus-visible:outline-team1 inline-flex min-h-11 shrink-0 cursor-pointer items-center font-mono text-xs uppercase tracking-wider underline underline-offset-4 transition-colors focus-visible:outline-2"
+                        >
+                          Retirer
+                          <span class="sr-only">{{
+                            entry.player.nickname
+                          }}</span>
+                        </button>
+                      }
+                    </div>
+                    @if (confirmRemove === entry.player.id) {
+                      <div
+                        class="mt-2 flex flex-wrap items-center gap-2"
+                        role="group"
+                        [attr.aria-label]="
+                          'Retirer ' + entry.player.nickname + ' du tournoi'
+                        "
+                      >
+                        <button
+                          type="button"
+                          (click)="removePlayer(entry.player.id)"
+                          [disabled]="removing !== null"
+                          class="border-team2 text-team2 focus-visible:outline-team2 hover:bg-boardPanel inline-flex min-h-11 cursor-pointer items-center rounded border px-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 disabled:cursor-wait disabled:opacity-60"
+                        >
+                          {{
+                            removing === entry.player.id
+                              ? "Retrait…"
+                              : "Oui, retirer"
+                          }}
+                        </button>
+                        <button
+                          type="button"
+                          (click)="confirmRemove = null"
+                          [disabled]="removing !== null"
+                          class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-3 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+                        >
+                          Annuler
+                        </button>
+                      </div>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+            <div aria-live="polite" class="text-sm">
+              @if (playersError) {
+                <p class="text-team2 mt-3" role="alert">{{ playersError }}</p>
+              }
+              @if (playersMessage) {
+                <p class="text-boardInk mt-3" role="status">
+                  {{ playersMessage }}
+                </p>
+              }
+            </div>
+          </section>
+
+          <!-- Phase 1 -->
+          <section aria-labelledby="tournoi-phase1" class="py-6">
+            <h2
+              id="tournoi-phase1"
+              class="text-boardInk font-mono text-sm font-bold uppercase tracking-wider"
+            >
+              Phase 1
+            </h2>
+            @if (beforePhase1) {
+              <p class="text-boardInk2 mt-2 text-sm">
+                Crée un match par paire d'inscrits{{
+                  tournament.phaseOneDoubleRound ? " (aller et retour)" : ""
+                }}, soit {{ phase1Games }} matchs, et passe le tournoi en
+                Qualifications. Une seule fois : relancer créerait les matchs en
+                double.
+              </p>
+              @if (players.length < 2) {
+                <p class="text-boardInk2 mt-2 text-sm">
+                  Il faut au moins deux inscrits.
+                </p>
+              } @else if (doubleRoundUnsaved) {
+                <p class="text-team2 mt-2 text-sm">
+                  Enregistrez d'abord les réglages : la génération lit
+                  l'aller-retour enregistré.
+                </p>
+              }
+              @if (confirming !== "phase1") {
+                <button
+                  type="button"
+                  (click)="ask('phase1')"
+                  [disabled]="!canStartPhase1"
+                  class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 disabled:text-boardInk3 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed"
+                >
+                  Lancer la phase 1…
+                </button>
+              } @else {
+                <div
+                  class="mt-4 flex flex-wrap items-center gap-2"
+                  role="group"
+                  aria-label="Confirmer le lancement de la phase 1"
+                >
+                  <button
+                    type="button"
+                    (click)="startPhase1()"
+                    [disabled]="running"
+                    class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                  >
+                    {{
+                      running ? "Création…" : "Créer " + phase1Games + " matchs"
+                    }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="confirming = null"
+                    [disabled]="running"
+                    class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    Annuler
+                  </button>
+                </div>
+              }
+            } @else {
+              <p class="text-boardInk2 mt-2 text-sm">
+                Les matchs sont créés. Tant que les points ne sont pas figés, le
+                classement est recalculé avec les points du tournoi. Les figer
+                les enregistre une fois pour toutes, à 3 / 1 / 0 (calcul de
+                l'API), à refaire après chaque score corrigé.
+              </p>
+              @if (confirming !== "score") {
+                <button
+                  type="button"
+                  (click)="ask('score')"
+                  class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                  Figer les points…
+                </button>
+              } @else {
+                <div
+                  class="mt-4 flex flex-wrap items-center gap-2"
+                  role="group"
+                  aria-label="Confirmer le calcul des points"
+                >
+                  <button
+                    type="button"
+                    (click)="savePhase1Score()"
+                    [disabled]="running"
+                    class="bg-team1 text-onTeam1 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                  >
+                    {{ running ? "Calcul…" : "Figer les points" }}
+                  </button>
+                  <button
+                    type="button"
+                    (click)="confirming = null"
+                    [disabled]="running"
+                    class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    Annuler
+                  </button>
+                </div>
+              }
+            }
+            @if (confirming !== "delete") {
+              <div aria-live="polite" class="text-sm">
+                @if (actionError) {
+                  <p class="text-team2 mt-3" role="alert">{{ actionError }}</p>
+                }
+                @if (actionMessage) {
+                  <p class="text-boardInk mt-3" role="status">
+                    {{ actionMessage }}
+                  </p>
+                }
+              </div>
+            }
+          </section>
+        </div>
+      </div>
+
+      <!-- Danger zone -->
+      <section
+        aria-labelledby="tournoi-suppression"
+        class="border-boardLine border-t pt-6"
+      >
+        <h2
+          id="tournoi-suppression"
+          class="text-team2 font-mono text-sm font-bold uppercase tracking-wider"
+        >
+          Supprimer le tournoi
+        </h2>
+        <p class="text-boardInk2 mt-2 max-w-prose text-sm">
+          Les inscriptions disparaissent ; les matchs restent, comptés comme des
+          matchs amicaux. On ne peut pas revenir en arrière.
+        </p>
+        @if (confirming !== "delete") {
+          <button
+            type="button"
+            (click)="ask('delete')"
+            class="border-team2 text-team2 focus-visible:outline-team2 hover:bg-boardPanel mt-4 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Supprimer…
+          </button>
+        } @else {
+          <div
+            class="mt-4 flex flex-wrap items-center gap-3"
+            role="group"
+            aria-label="Confirmer la suppression"
+          >
+            <span class="text-boardInk text-sm font-semibold"
+              >Supprimer « {{ tournament.name }} » ?</span
+            >
+            <button
+              type="button"
+              (click)="deleteTournament()"
+              [disabled]="running"
+              class="border-team2 text-team2 focus-visible:outline-team2 hover:bg-boardPanel inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] font-bold uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+            >
+              {{ running ? "Suppression…" : "Oui, supprimer" }}
+            </button>
+            <button
+              type="button"
+              (click)="confirming = null"
+              [disabled]="running"
+              class="border-boardLine text-boardInk hover:border-boardInk2 focus-visible:outline-team1 inline-flex min-h-11 cursor-pointer items-center rounded border px-4 font-mono text-[13px] uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              Annuler
+            </button>
+          </div>
+          @if (actionError) {
+            <p class="text-team2 mt-3 text-sm" role="alert">
+              {{ actionError }}
+            </p>
+          }
+        }
+      </section>
+    }
+  }
+}

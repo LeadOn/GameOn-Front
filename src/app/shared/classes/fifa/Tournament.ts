@@ -6,6 +6,8 @@ export class Tournament {
   name: string = 'UNKNOWN';
   description: string = 'UNKNOWN';
   state: number = 0;
+  /** File name of the logo in the API's storage, null when none. */
+  logoUrl?: string | null;
   phase2ChallongeUrl?: string;
   plannedFrom: Date = new Date();
   plannedTo: Date = new Date();

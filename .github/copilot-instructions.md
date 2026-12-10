@@ -138,7 +138,19 @@ the stored offline tokens first), a ruled side navigation in mono capitals group
   confirmation (it also deletes the game's highlights), then back to the list,
 - `fifa/highlights` (redesigned in v9): read only, newest first, each with its match and its
   link (only `http(s)` links are rendered),
-- `fifa/tournaments` (create, edit, generate phase 1, score phase 1, remove a player, upload a logo),
+- `fifa/tournaments` (redesigned in v9): open tournaments then closed ones, newest first, each
+  with its logo, dates, state and "À la une"; `fifa/tournaments/create` asks only the name, dates,
+  state (draft or planned) and presentation, then opens the new tournament's page.
+  `fifa/tournaments/edit/:id`: the settings form (name, dates, state, "À la une", presentation,
+  phase 1 points, round trip, Challonge URL checked against `https://challonge.com/`, winner among
+  the players, rules in HTML), saved with `PATCH /fifa/tournament/{id}`, which rewrites every
+  field as sent: the page sends the stored `logoUrl` back, or the logo is lost (the former form
+  did lose it). Beside it: the logo (JPEG / PNG / GIF / WebP, local preview, then upload), the
+  players with an inline "Retirer", and phase 1: "Lancer la phase 1" (only before it, with at
+  least two players and the round-trip setting saved, since the API is not idempotent and
+  reads the stored setting) or "Figer les points" (the API stores 3 / 1 / 0 whatever the
+  tournament's points; until then the standings are computed live with them). Delete with an
+  inline confirmation: the players' sign-ups go, the games stay without a tournament.
 - `general/players` (redesigned in v9): active then archived players, a search on nickname, full
   name or id, a row per player (LED initials or picture, "Sans compte" when no Keycloak id) opening
   `general/players/edit/:id`: nickname, full name, Keycloak id and an "Archivé" LED switch, saved
@@ -290,7 +302,7 @@ The redesign is applied **step by step**: the public layout, the home, the match
 the match sheet (`/fifa/details/:id`), the profile page (`/player/me`), the player page
 (`/player/:id`), the global stats (`/fifa/global-stats`), the tournaments list
 (`/fifa/tournaments`), the tournament page (`/fifa/tournaments/:id`) and the match declaration
-(`/fifa/create`) are done: every public page is redesigned; in the admin area, everything but the tournaments is. A list of games uses the
+(`/fifa/create`) are done: every public page is redesigned; the admin area is too. A list of games uses the
 shared `app-game-row` (`shared/components/game-row/`) inside a `<ul class="divide-boardLine divide-y">`. New or
 redesigned UI uses the v9 `board*` / `team*` tokens below, **Tailwind utilities only** (no
 component stylesheet, no new `@layer components` class). Pages not yet redesigned keep the `mp*`
