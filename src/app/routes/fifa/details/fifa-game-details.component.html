@@ -1,7 +1,8 @@
-<div class="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 lg:space-y-6 lg:py-8">
+<!-- One board: the parts are split by 1 px rules, never boxed. -->
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-8">
   <a
     routerLink="/fifa"
-    class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
+    class="text-boardInk2 hover:text-boardInk focus-visible:outline-team1 -ml-1 mb-3 inline-flex min-h-11 items-center gap-2 rounded px-1 font-mono text-xs uppercase tracking-wider transition-colors focus-visible:outline-2"
   >
     <fa-icon [icon]="backIcon" aria-hidden="true"></fa-icon>
     Fil des matchs
@@ -10,7 +11,7 @@
   @switch (state) {
     @case ("loading") {
       <div
-        class="bg-boardPanel border-boardLine rounded-md border px-5 py-5 lg:px-8"
+        class="border-boardLine border-y py-5"
         aria-busy="true"
         aria-label="Chargement du match"
       >
@@ -25,20 +26,14 @@
           <div class="bg-boardDot h-8 w-28 animate-pulse rounded"></div>
         </div>
       </div>
-      <div class="grid gap-4 lg:grid-cols-2 lg:gap-6">
-        <div
-          class="bg-boardPanel border-boardLine h-48 rounded-md border"
-        ></div>
-        <div
-          class="bg-boardPanel border-boardLine h-48 rounded-md border"
-        ></div>
+      <div class="grid gap-6 py-6 lg:grid-cols-2">
+        <div class="bg-boardDot h-48 animate-pulse rounded"></div>
+        <div class="bg-boardDot h-48 animate-pulse rounded"></div>
       </div>
     }
 
     @case ("missing") {
-      <section
-        class="bg-boardPanel border-boardLine rounded-md border px-5 py-12 text-center"
-      >
+      <section class="border-boardLine border-y py-12 text-center">
         <p
           class="font-led text-boardInk3 text-6xl font-black"
           aria-hidden="true"
@@ -59,10 +54,7 @@
     }
 
     @case ("error") {
-      <section
-        class="bg-boardPanel border-boardLine rounded-md border px-5 py-10 text-center"
-        role="alert"
-      >
+      <section class="border-boardLine border-y py-10 text-center" role="alert">
         <h1 class="text-boardInk text-xl font-bold">Feuille de match</h1>
         <p class="text-boardInk2 mt-2">Impossible de charger ce match.</p>
         <button
@@ -80,22 +72,13 @@
         <!-- Scoreboard -->
         <section
           aria-labelledby="match-titre"
-          class="bg-boardPanel border-boardLine rounded-md border px-5 py-5 lg:px-8 lg:py-6"
+          class="border-boardLine border-y py-5 lg:py-6"
         >
           <div
             class="text-boardInk2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 font-mono text-xs uppercase tracking-wider"
           >
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <h1
-                id="match-titre"
-                class="text-boardInk flex items-center gap-2 font-bold"
-              >
-                <span
-                  class="size-2 rounded-full"
-                  [class.bg-team2]="game.isPlayed"
-                  [class.bg-boardInk3]="!game.isPlayed"
-                  aria-hidden="true"
-                ></span>
+              <h1 id="match-titre" class="text-boardInk font-bold">
                 Feuille de match
               </h1>
               <p class="whitespace-nowrap">
@@ -218,18 +201,18 @@
         @if (canDeclareScore) {
           <section
             aria-labelledby="match-declarer"
-            class="bg-boardPanel border-boardLine rounded-md border"
+            class="border-boardLine border-b py-6"
           >
             <h2
               id="match-declarer"
-              class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
             >
               Déclarer le score
             </h2>
             <form
               [formGroup]="scoreForm"
               (ngSubmit)="askScoreConfirmation()"
-              class="p-5"
+              class="pt-5"
               novalidate
             >
               <div
@@ -334,15 +317,17 @@
           </section>
         }
 
-        <div class="grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
+        <div
+          class="border-boardLine divide-boardLine grid items-start divide-y border-b lg:grid-cols-2 lg:divide-x lg:divide-y-0"
+        >
           <!-- Line-ups -->
           <section
             aria-labelledby="match-equipes"
-            class="bg-boardPanel border-boardLine rounded-md border"
+            class="py-6 lg:min-w-0 lg:pr-6"
           >
             <h2
               id="match-equipes"
-              class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
             >
               Équipes
             </h2>
@@ -350,9 +335,9 @@
               class="divide-boardLine grid divide-y sm:grid-cols-2 sm:divide-x sm:divide-y-0"
             >
               @for (side of [game.team1, game.team2]; track $index) {
-                <div class="p-2">
+                <div class="py-2 sm:first:pr-4 sm:last:pl-4">
                   <h3
-                    class="flex items-center gap-2 px-3 py-2 font-mono text-xs font-bold uppercase tracking-wider"
+                    class="flex items-center gap-2 py-2 font-mono text-xs font-bold uppercase tracking-wider"
                     [class.text-team1]="$first"
                     [class.text-team2]="!$first"
                   >
@@ -368,10 +353,10 @@
                       <li>
                         <a
                           [routerLink]="['/player', player.id]"
-                          class="hover:bg-board focus-visible:outline-team1 flex min-h-12 items-center gap-3 rounded px-3 py-1.5 transition-colors focus-visible:outline-2"
+                          class="hover:bg-boardPanel focus-visible:outline-team1 -mx-2 flex min-h-12 items-center gap-3 rounded px-2 py-1.5 transition-colors focus-visible:outline-2"
                         >
                           <span
-                            class="border-boardLine bg-board grid size-9 shrink-0 place-items-center overflow-hidden rounded border"
+                            class="bg-boardDot grid size-9 shrink-0 place-items-center overflow-hidden rounded"
                           >
                             @if (hasPicture(player)) {
                               <img
@@ -402,9 +387,7 @@
                         </a>
                       </li>
                     } @empty {
-                      <li class="text-boardInk2 px-3 py-2 text-sm">
-                        Aucun joueur.
-                      </li>
+                      <li class="text-boardInk2 py-2 text-sm">Aucun joueur.</li>
                     }
                   </ul>
                 </div>
@@ -415,10 +398,10 @@
           <!-- Highlights -->
           <section
             aria-labelledby="match-temps-forts"
-            class="bg-boardPanel border-boardLine rounded-md border"
+            class="py-6 lg:min-w-0 lg:pl-6"
           >
             <div
-              class="border-boardLine flex min-h-14 items-center justify-between gap-4 border-b px-5 py-2"
+              class="border-boardLine flex items-center justify-between gap-4 border-b pb-2"
             >
               <h2
                 id="match-temps-forts"
@@ -454,7 +437,7 @@
                 id="match-temps-fort-form"
                 [formGroup]="highlightForm"
                 (ngSubmit)="createHighlight()"
-                class="border-boardLine space-y-4 border-b p-5"
+                class="border-boardLine space-y-4 border-b py-5"
                 novalidate
               >
                 <div>
@@ -565,7 +548,7 @@
 
             @if (highlightMessage) {
               <p
-                class="text-boardInk2 border-boardLine border-b px-5 py-3 text-sm"
+                class="text-boardInk2 border-boardLine border-b py-3 text-sm"
                 role="status"
               >
                 {{ highlightMessage }}
@@ -573,7 +556,7 @@
             }
 
             @if (game.highlights.length === 0) {
-              <p class="text-boardInk2 px-5 py-6 text-sm">
+              <p class="text-boardInk2 py-6 text-sm">
                 Aucun temps fort pour ce match.
                 @if (!isLoggedIn) {
                   Connectez-vous pour en ajouter un.
@@ -582,7 +565,7 @@
             } @else {
               <ul class="divide-boardLine divide-y">
                 @for (highlight of game.highlights; track highlight.id) {
-                  <li class="px-5 py-4">
+                  <li class="py-4">
                     <p class="text-boardInk font-semibold">
                       {{ highlight.name }}
                     </p>
@@ -619,16 +602,16 @@
         @if (isAdmin) {
           <section
             aria-labelledby="match-admin"
-            class="bg-boardPanel border-boardLine rounded-md border"
+            class="border-boardLine border-b py-6"
           >
             <h2
               id="match-admin"
-              class="border-boardLine text-boardInk border-b px-5 py-4 font-mono text-sm font-bold uppercase tracking-wider"
+              class="border-boardLine text-boardInk border-b pb-3 font-mono text-sm font-bold uppercase tracking-wider"
             >
               Administration
             </h2>
             <div
-              class="flex flex-wrap items-center gap-3 p-5"
+              class="flex flex-wrap items-center gap-3 pt-5"
               aria-live="polite"
             >
               @if (deleteConfirming) {
