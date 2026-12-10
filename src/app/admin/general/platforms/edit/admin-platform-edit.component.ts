@@ -28,7 +28,6 @@ export class AdminPlatformEditComponent implements OnInit {
   private readonly adminService = inject(GameOnAdminService);
   private readonly destroyRef = inject(DestroyRef);
 
-
   platformId = 0;
   state: PageState = 'loading';
   platform?: Platform;

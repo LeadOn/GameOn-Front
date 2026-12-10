@@ -1,7 +1,7 @@
 FROM node:26.15.0-alpine AS gameon-front-build
 WORKDIR /app
 COPY . .
-RUN npm ci --legacy-peer-deps && npm run build
+RUN npm ci && npm run build
 
 FROM nginx:1.30-alpine
 

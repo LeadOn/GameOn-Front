@@ -23,7 +23,7 @@
 
 <p align="center">
   <img alt="Version" src="https://img.shields.io/badge/version-8.0.2-1fa8e6" />
-  <img alt="Angular" src="https://img.shields.io/badge/Angular-22.2-DD0031?logo=angular&logoColor=white" />
+  <img alt="Angular" src="https://img.shields.io/badge/Angular-22.3-DD0031?logo=angular&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white" />
   <img alt="Keycloak" src="https://img.shields.io/badge/auth-Keycloak-4D4D4D?logo=keycloak&logoColor=white" />
@@ -78,7 +78,7 @@ flowchart LR
 
 ## 🚀 Technology Stack
 
-- **Framework:** Angular 22.2, NgModule-based (`standalone: false`), built with `@angular/build`
+- **Framework:** Angular 22.3, NgModule-based (`standalone: false`), built with `@angular/build`
   (esbuild); `fifa` and `admin` are lazy-loaded
 - **Language:** TypeScript ~6.0, `strict`
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`), `tailwindcss-animated`, tokens in
@@ -228,7 +228,7 @@ docker build -t gameon-front .
 docker run --rm -p 8080:80 gameon-front
 ```
 
-The image builds with `npm ci --legacy-peer-deps && npm run build` and serves
+The image builds with `npm ci && npm run build` and serves
 `dist/gameon-front/browser` with nginx: SPA fallback to `index.html`, no cache on `index.html` and
 the service worker files, and the right MIME type for the web manifest.
 

@@ -13,8 +13,9 @@ Valorant code here: link out to the sister sites instead.
 
 # Technology Stack
 
-- Angular 22.2 (`@angular/build:application`, esbuild), **NgModule-based** (not standalone)
-- TypeScript ~6.0, `strict` on, `experimentalDecorators` on
+- Angular 22.3 (`@angular/build:application`, esbuild), **NgModule-based** (not standalone)
+- TypeScript ~6.0, `strict` on, `experimentalDecorators` on (TypeScript 7 is out, but Angular 22.3
+  accepts `>=6.0 <6.1` only)
 - Tailwind CSS v4 through `@tailwindcss/postcss`, configured in CSS only (`@theme` in
   `src/styles.css`, no `tailwind.config.js`, no plugin; Flowbite was removed in v9)
 - `tailwindcss-animated` for the `animate-fade` / `animate-*` utilities
@@ -404,7 +405,7 @@ The logo already follows it:
 There is no CI. Before calling a change done:
 
 ```bash
-npm ci                     # install (the Dockerfile adds --legacy-peer-deps)
+npm ci                     # install (no peer conflict left: no --legacy-peer-deps)
 npm run build              # production build, must succeed; budget warnings are tracked below
 npm audit --omit=dev       # 0 vulnerabilities at the time of writing
 npm run sync:rules:check   # generated instruction files still match their source
@@ -419,7 +420,7 @@ the golden path and the edge cases (empty, loading, error, signed out, mobile wi
 Type-checking and building prove nothing about what renders. Playwright artefacts land in
 `.playwright-mcp/`, which is git-ignored.
 
-Docker: `Dockerfile` builds on `node:26.15.0-alpine` with `npm ci --legacy-peer-deps && npm run build` and
+Docker: `Dockerfile` builds on `node:26.15.0-alpine` with `npm ci && npm run build` and
 serves `dist/gameon-front/browser` with nginx (`nginx.conf`, port 80, SPA fallback, no-cache on the
 service worker files and `index.html`, a MIME type for `site.webmanifest`).
 
