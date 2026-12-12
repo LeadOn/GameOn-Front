@@ -104,7 +104,7 @@ export class AdminLayoutComponent {
 
   /** Group, section and, on a create or edit page, the step within it. */
   private crumbsFor(url: string): AdminCrumb[] {
-    const path = url.split(/[?#]/)[0];
+    const path = url.split(/[?#]/)[0] ?? '';
     let match: { group: AdminNavGroup; item: AdminNavItem } | null = null;
     for (const group of this.navGroups) {
       for (const item of group.items) {

@@ -135,15 +135,14 @@ export class FifaPlayerDetailsComponent implements OnInit {
       .subscribe({
         next: (stats) => {
           const global = stats.statsPerPlatform[0];
-          const older =
-            this.seasons.findIndex((x) => x.id === this.seasonId) + 1;
+          const index = this.seasons.findIndex((x) => x.id === this.seasonId);
+          const olderSeason = index >= 0 ? this.seasons[index + 1] : undefined;
           if (
             stepBack &&
             (!global || this.played(global) === 0) &&
-            older > 0 &&
-            older < this.seasons.length
+            olderSeason
           ) {
-            this.seasonId = this.seasons[older].id;
+            this.seasonId = olderSeason.id;
             this.loadStats(true);
             return;
           }
