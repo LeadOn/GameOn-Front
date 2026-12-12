@@ -6,7 +6,11 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "changelog:check": "node tools/changelog/changelog.mjs check",
+    "changelog:release": "node tools/changelog/changelog.mjs release",
+    "changelog:notes": "node tools/changelog/changelog.mjs notes",
+    "version": "node tools/changelog/changelog.mjs release && git add changelog.json CHANGELOG.md .changes"
   },
   "private": true,
   "dependencies": {
