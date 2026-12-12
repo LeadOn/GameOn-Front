@@ -94,9 +94,12 @@ export class AdminLayoutComponent {
     // Without this, the tokens kept for offline sessions would sign the
     // admin back in on the next visit.
     clearStoredKeycloakTokens();
-    window.location.replace(
-      environment.keycloak.url + 'realms/gameon/protocol/openid-connect/logout',
-    );
+    // keycloak-js builds the end-session URL from its own config and sends
+    // id_token_hint and post_logout_redirect_uri: no confirmation page, and
+    // the admin lands back on the public site.
+    this.keycloak
+      .logout({ redirectUri: window.location.origin })
+      .catch((err) => console.error(err));
   }
 
   /** Group, section and, on a create or edit page, the step within it. */
