@@ -1,0 +1,14 @@
+# Every text file is stored and checked out with LF, whatever core.autocrlf
+# says. Without this, a Windows checkout gets CRLF files: Prettier flags every
+# file and `npm run sync:rules:check` always fails (it compares bytes).
+* text=auto eol=lf
+
+# Binary assets: never touch their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
