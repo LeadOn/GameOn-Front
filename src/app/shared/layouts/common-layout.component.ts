@@ -22,6 +22,7 @@ import { FifaTeamDto } from '../classes/fifa/FifaTeamDto';
 import { GameOnGameService } from '../services/fifa/gameon-game.service';
 import Keycloak from 'keycloak-js';
 import { environment } from '../../../environments/environment';
+import { ChangelogService } from '../../core/changelog/changelog.service';
 
 /** Number of games shown in the score ticker above the header. */
 const TICKER_GAMES = 6;
@@ -36,6 +37,9 @@ export class CommonLayoutComponent implements OnInit {
   private readonly keycloak = inject(Keycloak);
   private readonly gameService = inject(GameOnGameService);
   private readonly destroyRef = inject(DestroyRef);
+
+  /** Lights the footer's "Nouveautés" link until this version is seen. */
+  readonly hasUnseenChangelog = inject(ChangelogService).hasUnseen;
 
   player$: Observable<Player>;
   apiUrl = environment.gameOnApiUrl;

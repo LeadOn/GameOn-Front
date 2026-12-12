@@ -40,6 +40,9 @@ import { HomeSeasonComponent } from './routes/home/components/season/home-season
 import { HomeResultsComponent } from './routes/home/components/results/home-results.component';
 import { NotFoundComponent } from './routes/not-found/not-found.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
+import { ChangelogPageComponent } from './routes/changelog/changelog.component';
+import { ChangelogReleaseComponent } from './routes/changelog/components/changelog-release/changelog-release.component';
+import { WhatsNewDialogComponent } from './routes/changelog/components/whats-new/whats-new-dialog.component';
 import { readStoredKeycloakTokens } from './core/keycloak/keycloak-offline-tokens';
 import { provideServiceWorker } from '@angular/service-worker';
 
@@ -70,6 +73,9 @@ const prodCondition = createInterceptorCondition<IncludeBearerTokenCondition>({
     HomeSeasonComponent,
     HomeResultsComponent,
     NotFoundComponent,
+    ChangelogPageComponent,
+    ChangelogReleaseComponent,
+    WhatsNewDialogComponent,
   ],
   imports: [
     BrowserModule,

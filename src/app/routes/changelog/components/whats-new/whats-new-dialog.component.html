@@ -1,0 +1,55 @@
+<dialog
+  #dialog
+  aria-modal="true"
+  aria-labelledby="whats-new-title"
+  (close)="onClosed()"
+  (click)="onClick($event)"
+  class="m-auto max-h-[min(44rem,calc(100dvh-2rem))] w-[calc(100%-2rem)] max-w-xl flex-col rounded-md border border-boardLine bg-board p-0 font-ui text-boardInk backdrop:bg-board/80 open:flex"
+>
+  <div class="border-b border-boardLine px-5 pt-5 pb-4">
+    <p class="font-mono text-xs tracking-wider text-team1 uppercase">
+      Nouvelle version
+    </p>
+    <h2 id="whats-new-title" class="mt-1 text-xl font-bold tracking-tight">
+      Quoi de neuf sur GameOn!
+    </h2>
+  </div>
+
+  <div
+    role="region"
+    aria-label="Notes de version"
+    tabindex="0"
+    class="min-h-0 flex-1 overflow-y-auto px-5 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-team1"
+  >
+    <ol class="divide-y divide-boardLine">
+      @for (release of releases; track release.version) {
+        <li class="py-5">
+          <app-changelog-release
+            [release]="release"
+            [level]="3"
+          ></app-changelog-release>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div
+    class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-boardLine px-5 py-4"
+  >
+    <a
+      routerLink="/changelog"
+      (click)="close()"
+      class="inline-flex min-h-11 items-center font-mono text-xs tracking-wider text-boardInk2 uppercase underline underline-offset-4 transition-colors hover:text-team1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+    >
+      Tout l'historique
+    </a>
+    <button
+      type="button"
+      autofocus
+      (click)="close()"
+      class="inline-flex min-h-11 cursor-pointer items-center rounded bg-team1 px-5 font-mono text-[13px] font-bold tracking-wider text-onTeam1 uppercase transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-team1"
+    >
+      C'est noté
+    </button>
+  </div>
+</dialog>

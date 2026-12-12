@@ -1,0 +1,44 @@
+<article>
+  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+    <p role="heading" [attr.aria-level]="level()">
+      <span class="sr-only">Version </span>
+      <span class="font-led text-3xl leading-none font-black text-team1">{{
+        release().version
+      }}</span>
+    </p>
+    <time
+      [attr.datetime]="release().date"
+      class="font-mono text-xs tracking-wider text-boardInk3 uppercase"
+      >{{ release().date | date: "longDate" }}</time
+    >
+  </div>
+  @if (release().title) {
+    <p class="mt-2 text-lg font-bold text-boardInk">{{ release().title }}</p>
+  }
+
+  @for (group of groups(); track group.kind) {
+    <p
+      role="heading"
+      [attr.aria-level]="level() + 1"
+      class="mt-5 border-b border-boardLine pb-3 font-mono text-sm font-bold tracking-wider text-boardInk uppercase"
+    >
+      {{ group.label }}
+    </p>
+    <ul class="divide-y divide-boardLine">
+      @for (entry of group.entries; track $index) {
+        <li class="flex flex-col gap-2 py-3 sm:flex-row sm:items-baseline">
+          @if (entry.scope) {
+            <span
+              class="w-fit shrink-0 rounded border border-boardLine px-1.5 py-0.5 font-mono text-[11px] tracking-wider text-boardInk2 uppercase"
+              >{{ entry.scope }}</span
+            >
+          }
+          <div
+            class="min-w-0 text-boardInk2 [&_a]:text-team1 [&_a]:underline [&_a]:underline-offset-4 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-boardInk [&_p+p]:mt-2 [&_strong]:font-bold [&_strong]:text-boardInk"
+            [innerHTML]="entry.html"
+          ></div>
+        </li>
+      }
+    </ul>
+  }
+</article>

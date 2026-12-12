@@ -5,6 +5,7 @@ import { canActivateAuthRole } from './core/guards/auth.guard';
 import { HomeComponent } from './routes/home/home.component';
 import { ProfilePageComponent } from './routes/profile/profile.component';
 import { NotFoundComponent } from './routes/not-found/not-found.component';
+import { ChangelogPageComponent } from './routes/changelog/changelog.component';
 
 export const routes: Routes = [
   {
@@ -24,6 +25,10 @@ export const routes: Routes = [
         component: ProfilePageComponent,
         canActivate: [canActivateAuthRole],
         data: { role: 'default-roles-gameon' },
+      },
+      {
+        path: 'changelog',
+        component: ChangelogPageComponent,
       },
     ],
   },

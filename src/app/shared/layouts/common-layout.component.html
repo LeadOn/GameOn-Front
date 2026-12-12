@@ -178,6 +178,21 @@
           >Stats</a
         >
         <a
+          routerLink="/changelog"
+          routerLinkActive="text-boardInk"
+          ariaCurrentWhenActive="page"
+          class="inline-flex items-center gap-2 py-2 transition-colors hover:text-boardInk"
+        >
+          Nouveautés
+          @if (hasUnseenChangelog()) {
+            <span
+              class="size-2 rounded-full bg-team1"
+              aria-hidden="true"
+            ></span>
+            <span class="sr-only">(nouvelle version)</span>
+          }
+        </a>
+        <a
           href="https://junglediff.fr"
           target="_blank"
           rel="noopener noreferrer"

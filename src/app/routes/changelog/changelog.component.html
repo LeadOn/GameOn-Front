@@ -1,0 +1,33 @@
+<div class="mx-auto w-full max-w-6xl px-4 py-6 lg:py-10">
+  <header>
+    <p class="font-mono text-xs tracking-wider text-boardInk3 uppercase">
+      Changelog
+    </p>
+    <h1
+      class="mt-1 text-2xl font-bold tracking-tight text-boardInk lg:text-3xl"
+    >
+      Nouveautés
+    </h1>
+    <p class="mt-2 text-boardInk2">
+      Ce qui a changé sur GameOn!, version par version.
+    </p>
+  </header>
+
+  @if (releases.length === 0) {
+    <p
+      class="mt-6 border-y border-boardLine py-12 text-center text-boardInk2 lg:mt-8"
+    >
+      Aucune nouveauté publiée pour l'instant.
+    </p>
+  } @else {
+    <ol
+      class="mt-6 max-w-3xl divide-y divide-boardLine border-y border-boardLine lg:mt-8"
+    >
+      @for (release of releases; track release.version) {
+        <li class="py-6 lg:py-8">
+          <app-changelog-release [release]="release"></app-changelog-release>
+        </li>
+      }
+    </ol>
+  }
+</div>
