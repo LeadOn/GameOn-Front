@@ -291,8 +291,15 @@ stays out of the bundle.
 
 - **Every pull request a player can notice adds a fragment** in `.changes/` (format in
   `.changes/README.md`: `kind` feature / improvement / fix, optional `scope` slug, one to three
-  sentences in French written for a player, 1,000 characters at most). Several fragments are fine;
-  none when nothing changes for the players (tick "aucun impact joueur" in the pull request).
+  sentences, 1,000 characters at most). Several fragments are fine; none when nothing changes for
+  the players (tick "aucun impact joueur" in the pull request).
+- **Fragments are written for ordinary players, never for developers.** French, "vous" like the
+  rest of the site, saying what the player sees or can now do, and a fix told as the problem the
+  player had. No technical term (component, API, refacto, dependency, cache, file or library name),
+  no code, no route. A purely technical change (refactoring, dependencies, tests, unnoticeable
+  speed-up) gets no fragment. The `scope` is a section of the site as a player names it
+  (`accueil`, `matchs`, `tournois`, `stats`, `profil`), or none for the whole site.
+  `changelog:check` refuses code and the most common technical terms; proofread anyway.
 - **A change made in the API that players notice is written here**, in the front that shows it: the
   API has no changelog.
 - `npm run changelog:check` validates the fragments; `-- --base main` also requires the branch to add

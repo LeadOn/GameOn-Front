@@ -156,7 +156,10 @@ Any change to the interface is also checked in a real browser with the Playwrigh
 
 What changes for the players is written as the work lands, one Markdown fragment per change in
 [`.changes/`](.changes/README.md), and ships with the front: no API, no database. The API has no
-changelog any more, so a change made there that players notice is written here too.
+changelog any more, so a change made there that players notice is written here too. Fragments are
+written for ordinary players, never for developers: what they see or can now do, in plain French,
+with no technical term and no code (`changelog:check` refuses the most common ones); a purely
+technical change gets none. The rules and examples are in [`.changes/README.md`](.changes/README.md).
 
 ```markdown
 ---
