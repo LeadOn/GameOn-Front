@@ -33,6 +33,79 @@ const SECTION_TITLES = {
 const SCOPE_PATTERN = /^[a-z0-9-]{1,40}$/;
 const FILE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.md$/;
 const MAX_TEXT_LENGTH = 1000;
+// The changelog is read by players, not developers: the most common
+// technical terms are refused (see "Écrire pour un joueur" in .changes/README.md).
+// A safety net, not a substitute for proofreading.
+const JARGON = [
+  "refacto",
+  "refactor(?:ing|isation|isé|isée)?",
+  "composants?",
+  "components?",
+  "api",
+  "endpoints?",
+  "back-?end",
+  "front-?end",
+  "angular",
+  "typescript",
+  "javascript",
+  "tailwind",
+  "keycloak",
+  "ngrx",
+  "npm",
+  "bundle",
+  "commits?",
+  "merge",
+  "pull request",
+  "pr",
+  "dépendances?",
+  "dependenc(?:y|ies)",
+  "packages?",
+  "css",
+  "html",
+  "json",
+  "localstorage",
+  "service worker",
+  "dto",
+  "regex",
+  "null",
+  "undefined",
+  "logs?",
+  "lint",
+  "build",
+  "deploy",
+  "hotfix",
+  "fix",
+  "debug",
+  "ids?",
+  "urls?",
+  "params?",
+];
+const JARGON_PATTERN = new RegExp(
+  `(?<![\\p{L}\\p{N}_])(?:${JARGON.join("|")})(?![\\p{L}\\p{N}_])`,
+  "giu",
+);
+
+/** Problems that make a text unreadable for a player: code and technical terms. */
+function jargonProblems(text) {
+  const problems = [];
+  // Link targets are addresses, not prose.
+  const prose = text.replace(/\]\([^)]*\)/g, "]");
+  if (prose.includes("`"))
+    problems.push(
+      "code (`…`) : décrivez ce que le joueur voit, pas le code (voir « Écrire pour un joueur » dans .changes/README.md)",
+    );
+  const terms = [
+    ...new Set(
+      [...prose.matchAll(JARGON_PATTERN)].map((m) => m[0].toLowerCase()),
+    ),
+  ];
+  if (terms.length > 0)
+    problems.push(
+      `terme(s) technique(s) : ${terms.map((term) => `« ${term} »`).join(", ")} : écrivez pour un joueur, sans jargon (voir « Écrire pour un joueur » dans .changes/README.md)`,
+    );
+  return problems;
+}
+
 // semver.org's reference pattern.
 const SEMVER_PATTERN =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
@@ -144,6 +217,7 @@ function parseFragment(fileName) {
     errors.push(
       `texte trop long : ${text.length} caractères (${MAX_TEXT_LENGTH} au plus)`,
     );
+  errors.push(...jargonProblems(text));
 
   return errors.length > 0
     ? { errors }
@@ -302,6 +376,9 @@ function release({ positional, flags }) {
       "Aucun fragment dans .changes/ : rien à publier (--allow-empty pour une release sans changement visible).",
     );
   }
+  const titleProblems = flags.title ? jargonProblems(flags.title) : [];
+  if (titleProblems.length > 0)
+    throw new Error(`Titre refusé, ${titleProblems.join(" ; ")}`);
   const fragments = readFragments();
 
   const entry = {
