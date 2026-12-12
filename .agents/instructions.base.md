@@ -12,7 +12,7 @@ Valorant code here: link out to the sister sites instead.
 # Technology Stack
 
 - Angular 22.3 (`@angular/build:application`, esbuild), **NgModule-based** (not standalone)
-- TypeScript ~6.0, `strict` on, `experimentalDecorators` on (TypeScript 7 is out, but Angular 22.3
+- TypeScript ~6.0, `strict` and `noUncheckedIndexedAccess` on, `experimentalDecorators` on (TypeScript 7 is out, but Angular 22.3
   accepts `>=6.0 <6.1` only)
 - Tailwind CSS v4 through `@tailwindcss/postcss`, configured in CSS only (`@theme` in
   `src/styles.css`, no `tailwind.config.js`, no plugin; Flowbite was removed in v9)
@@ -22,7 +22,7 @@ Valorant code here: link out to the sister sites instead.
 - `@fortawesome/angular-fontawesome` (solid icons only)
 - `@angular/service-worker` (PWA, production builds only)
 - `@angular/cdk` (clipboard only)
-- Vitest through `@angular/build:unit-test` (jsdom) — **no spec file exists yet**
+- Vitest through `@angular/build:unit-test` (jsdom); one spec so far (the route guard)
 - Node 26.15.0 (LTS "Lithium"), pinned by `.nvmrc` and by the Dockerfile's `node:26.15.0-alpine`;
   keep the two in step
 
@@ -115,7 +115,9 @@ footer, tab bar with a central "declare a match" button on mobile):
 - `/player/me` — the signed-in player's own page (`ProfilePageComponent`, redesigned in v9):
   identity form (nickname, full name, picture with a local preview, saved picture first then
   names), theme choice (`ThemeService`), admin shortcuts for `gameon_admin` (admin area, copy the
-  current access token) and sign-out (clears the stored offline tokens first).
+  current access token) and sign-out (clears the stored offline tokens first, then
+  `keycloak.logout({ redirectUri: origin })`, which sends `id_token_hint` and
+  `post_logout_redirect_uri`: never build the end-session URL by hand).
 - `**` — any unknown address, including under `/fifa` and `/admin` (the router falls back to the
   root wildcard when a lazy area's children do not match), renders `NotFoundComponent`
   (`routes/not-found/`, declared in `AppModule`) inside the public layout: "404" in LED digits
@@ -251,6 +253,13 @@ migration; leave it unless you rewrite the expression.
 - Role gating: `canActivate: [canActivateAuthRole]` with `data: { role: '<realm role>' }`.
   `default-roles-gameon` means "any signed-in player", `gameon_admin` means admin. A route without
   `data.role` is refused outright by the guard. A refused visitor is sent to `/` (not to sign-in).
+  The guard compares whole role names (`grantedRoles.realmRoles.includes(role)`); its spec
+  (`auth.guard.spec.ts`) keeps a role that merely contains the name from passing.
+- `RouterModule.forRoot` sets `scrollPositionRestoration: 'enabled'`: a new page opens at the top,
+  back / forward restore the position.
+- Both layouts open with a skip link to `<main id="contenu" tabindex="-1">`. It moves the focus
+  with a click handler: with `<base href="/">`, a bare `href="#…"` resolves to `/#…` and reloads
+  the app on the home page, so never rely on a plain fragment link.
 
 ## Auth and API calls
 
@@ -393,9 +402,13 @@ The logo already follows it:
   `delete<any>` return types).
 - Prefer `inject()` for new dependencies (both `inject()` and constructor injection coexist today).
 - New subscriptions that can outlive their component (route params, intervals, store selects
-  subscribed manually) must be torn down (`takeUntilDestroyed()` or the `async` pipe). Nothing in
-  the codebase does this yet.
-- Never call `bypassSecurityTrust*` on a value that is not checked against an allowlist.
+  subscribed manually) must be torn down (`takeUntilDestroyed()` or the `async` pipe), as the
+  redesigned components do; only `AppComponent`, which lives as long as the app, skips it.
+- `noUncheckedIndexedAccess` is on: an indexed read (`list[0]`, `record[key]`) may be `undefined`;
+  handle it (`?? fallback`, a guard) rather than asserting it away with `!`.
+- Never call `bypassSecurityTrust*` on a value that is not checked against an allowlist. An
+  embedded third-party page (the Challonge bracket) also carries a `sandbox` (scripts, its own
+  origin, popups) and a `referrerpolicy`.
 - Keep user-facing strings French and code English.
 
 # Build, Checks & Tests
@@ -406,11 +419,17 @@ There is no CI. Before calling a change done:
 npm ci                     # install (no peer conflict left: no --legacy-peer-deps)
 npm run build              # production build, must succeed; budget warnings are tracked below
 npm audit --omit=dev       # 0 vulnerabilities at the time of writing
+npm test -- --watch=false  # Vitest specs
+npx prettier --check "src/**/*.{ts,html,css}"
 npm run sync:rules:check   # generated instruction files still match their source
 ```
 
-`npm test` currently fails with "No tests found" because no `*.spec.ts` exists; add specs next to
-the code they test (`tsconfig.spec.json` is ready).
+Add specs next to the code they test (`*.spec.ts`, Vitest globals, `TestBed` for injection
+contexts); there is one so far, `core/guards/auth.guard.spec.ts`.
+
+Line endings: `.gitattributes` checks every text file out with LF, whatever `core.autocrlf`
+says. Without it a Windows checkout got CRLF files, Prettier flagged every file and
+`sync:rules:check` (a byte comparison) always failed. Keep it.
 
 **UI changes must be verified in a real browser** with the Playwright MCP tools (`.mcp.json`
 registers `@playwright/mcp`): start `npm start` (port 4200), navigate to the affected pages, exercise
@@ -430,7 +449,8 @@ deliberately, one change at a time.
 - **Refresh tokens in `localStorage`.** The `offline_access` refresh token is readable by any script
   running on the origin; an XSS would steal a long-lived session. JungleDiff moved OIDC server-side
   for this reason. There is also no Content-Security-Policy in `nginx.conf`.
-- **No tests**, so `npm test` exits with an error.
+- **Few tests**: only the route guard has a spec; the utils (`fifa-games.ts`, `tournaments.ts`),
+  the token persistence and the admin breadcrumb are the next candidates.
 - **nginx image** (`nginx:1.30-alpine`, the stable line) runs as root and has no `HEALTHCHECK`.
 - **Fonts**: Archivo, JetBrains Mono and Doto come from Google Fonts, a third-party request;
   self-host them along with the Content-Security-Policy work.

@@ -80,7 +80,7 @@ flowchart LR
 
 - **Framework:** Angular 22.3, NgModule-based (`standalone: false`), built with `@angular/build`
   (esbuild); `fifa` and `admin` are lazy-loaded
-- **Language:** TypeScript ~6.0, `strict`
+- **Language:** TypeScript ~6.0, `strict` and `noUncheckedIndexedAccess`
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`), `tailwindcss-animated`, tokens in
   `src/styles.css` (no `tailwind.config.js`), classes sorted by `prettier-plugin-tailwindcss`
 - **State:** `@ngrx/store` for the signed-in player and their stats; everything else is component state
@@ -88,7 +88,8 @@ flowchart LR
 - **Icons:** Font Awesome (solid)
 - **PWA:** `@angular/service-worker` (production builds), web manifest under `public/assets/favicon/`
 - **Brand:** the LED shield logo (v9) in `public/assets/img/brand/`, see [Branding](#branding)
-- **Tests:** Vitest via `@angular/build:unit-test` (no spec yet), UI checks with the Playwright MCP
+- **Tests:** Vitest via `@angular/build:unit-test` (one spec so far: the route guard), UI checks
+  with the Playwright MCP
 - **Container:** Node 26.15.0 (build) + nginx 1.30 (serve), port 80
 
 ## 📂 Architecture
@@ -137,7 +138,7 @@ fixes most of what it found. In order of impact:
 | Correctness | ~~Unknown URLs render the home page instead of a 404.~~ Fixed in v9: a "Page introuvable" page in the scoreboard style. |
 | UX | ~~Errors are reported with `alert()` (35) and `confirm()` (7) outside the redesigned pages; no shared error handling or toasts.~~ Fixed in v9: every page reports errors inline and confirms on the page; none of `alert()`, `confirm()` or a modal is left. |
 | Design | ~~No design system yet: two legacy token families (`bgDark`, `customGreen`… and `mp*`) still used by the pages, a mis-declared self-hosted font, an unused Flowbite plugin.~~ Fixed in v9: every page uses the v9 tokens only; the legacy tokens and classes, the Chillax, Space Grotesk and Instrument Sans fonts and the Flowbite plugin (with `tailwind.config.js`) are gone. |
-| Quality | No unit test (`npm test` fails with "No tests found"), 65 `any`, no subscription teardown. |
+| Quality | ~~No unit test, no subscription teardown.~~ The redesigned pages tear their subscriptions down and the route guard has a spec; still open: few tests, 23 `any`. |
 | Ops | ~~`.nvmrc` pins Node 23 (end-of-life), the Dockerfile uses an unpinned `node:alpine`,~~ Fixed in v9: Node 26.15.0 LTS in both, nginx pinned to the stable 1.30 line. Still open: the nginx image runs as root and has no health check. |
 
 The details and the agreed way to fix each one are in the "Known Gaps" section of the instructions.
@@ -196,7 +197,14 @@ The details and the agreed way to fix each one are in the "Known Gaps" section o
      breadcrumb above each page and a status bar naming the API the admin writes to.
    - ~~Quick wins~~ (done): the unused images are gone, and the player page loads lazily in its
      own chunk (initial bundle 769 → 749 kB raw).
-   - Next: the remaining known gaps (tests, CSP and self-hosted fonts, server-side sign-in).
+   - ~~Audit fixes, batch 1~~ (done): the route guard matches whole role names (a role merely
+     containing `gameon_admin` opened the admin area) and has the first spec; sign-out goes
+     through `keycloak.logout()` (no more broken URL or Keycloak confirmation page); no
+     undefined stats in the store; `noUncheckedIndexedAccess`; the Challonge iframe is
+     sandboxed; a new page opens at the top; the skip link no longer reloads the app; LF line
+     endings enforced by `.gitattributes`.
+   - Next: the remaining known gaps (tests, CSP and self-hosted fonts, server-side sign-in), the
+     nginx and Docker hardening, then the move to standalone components, signals and zoneless.
 
 ## ⚙️ Configuration
 
