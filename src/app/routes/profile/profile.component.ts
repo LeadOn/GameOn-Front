@@ -222,9 +222,12 @@ export class ProfilePageComponent implements OnDestroy {
     // Without this, the tokens kept for offline sessions would sign the
     // player back in on the next visit.
     clearStoredKeycloakTokens();
-    window.location.replace(
-      environment.keycloak.url + 'realms/gameon/protocol/openid-connect/logout',
-    );
+    // keycloak-js builds the end-session URL from its own config and sends
+    // id_token_hint and post_logout_redirect_uri, so Keycloak signs the player
+    // out without a confirmation page and sends them back to the site.
+    this.keycloak
+      .logout({ redirectUri: window.location.origin })
+      .catch((err) => console.error(err));
   }
 
   private clearPreview(): void {

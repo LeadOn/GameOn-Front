@@ -8,7 +8,7 @@ import {
 import { inject } from '@angular/core';
 import { AuthGuardData, createAuthGuard } from 'keycloak-angular';
 
-const isAccessAllowed = async (
+export const isAccessAllowed = async (
   route: ActivatedRouteSnapshot,
   _: RouterStateSnapshot,
   authData: AuthGuardData,
@@ -20,12 +20,10 @@ const isAccessAllowed = async (
     return false;
   }
 
-  const hasRequiredRole = (role: string): boolean =>
-    Object.values(grantedRoles.realmRoles).some((roles) => {
-      return roles.includes(role);
-    });
-
-  if (authenticated && hasRequiredRole(requiredRole)) {
+  // realmRoles is a string[]: compare whole role names. Iterating it and
+  // calling includes() on each name matched substrings, so a role such as
+  // "gameon_admin_readonly" opened the admin area.
+  if (authenticated && grantedRoles.realmRoles.includes(requiredRole)) {
     return true;
   }
 

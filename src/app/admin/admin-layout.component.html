@@ -7,8 +7,11 @@
 <div
   class="flex min-h-dvh flex-col bg-board font-ui text-boardInk selection:bg-team2 selection:text-board"
 >
+  <!-- With <base href="/">, a bare href="#contenu" points to "/#contenu" and
+       reloads the app on the home page: move the focus to <main> instead. -->
   <a
     href="#contenu"
+    (click)="$event.preventDefault(); contenu.focus()"
     class="sr-only z-60 rounded bg-team1 px-4 py-2 font-mono text-xs font-bold text-onTeam1 uppercase focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
     >Aller au contenu</a
   >
@@ -113,7 +116,12 @@
     </nav>
 
     <div class="flex min-w-0 flex-1 flex-col">
-      <main id="contenu" class="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+      <main
+        id="contenu"
+        #contenu
+        tabindex="-1"
+        class="flex-1 px-4 py-6 outline-none lg:px-8 lg:py-8"
+      >
         @if (crumbs().length) {
           <nav aria-label="Fil d'Ariane" class="pb-2">
             <ol

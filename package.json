@@ -6,9 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "sync:rules": "node update_rules.mjs",
-    "sync:rules:check": "node update_rules.mjs --check"
+    "test": "ng test"
   },
   "private": true,
   "dependencies": {
