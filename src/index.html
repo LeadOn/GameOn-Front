@@ -7,8 +7,8 @@
       // the wrong theme (Angular bootstrap/ThemeService run too late for this).
       (function () {
         try {
-          var theme = localStorage.getItem('gameon-theme');
-          document.documentElement.classList.toggle('dark', theme !== 'light');
+          var theme = localStorage.getItem("gameon-theme");
+          document.documentElement.classList.toggle("dark", theme !== "light");
         } catch (e) {}
       })();
     </script>
