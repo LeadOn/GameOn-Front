@@ -50,6 +50,7 @@ scoreboard.
 | **Tournois** `/fifa/tournaments` | Every tournament with its state (brouillon, planifié, qualifications, en cours, clôturé); a tournament page with its rules, sign-up with a club, the standings, my games to play, the planned and played games and the Challonge bracket of phase 2. |
 | **Stats globales** `/fifa/global-stats` | Games played, the best and the worst player. |
 | **Profils** `/player/:id`, `/player/me` | A player's FIFA record; on your own page, your nickname, full name and picture, your theme, the admin shortcuts and sign-out. |
+| **Nouveautés** `/changelog` | The player changelog: a "Quoi de neuf" window on the first load of a new version, and the whole history on its page, linked from the footer. |
 | **Admin** `/admin` | For `gameon_admin` holders: platforms, players, seasons, FIFA games, highlights, tournaments (phase 1 generation and scoring, logos). |
 
 The site is in French, dark by default with a light theme, and installable as a PWA.
@@ -89,8 +90,8 @@ flowchart LR
 - **Icons:** Font Awesome (solid)
 - **PWA:** `@angular/service-worker` (production builds), web manifest under `public/assets/favicon/`
 - **Brand:** the LED shield logo (v9) in `public/assets/img/brand/`, see [Branding](#branding)
-- **Tests:** Vitest via `@angular/build:unit-test` (one spec so far: the route guard), UI checks
-  with the Playwright MCP
+- **Tests:** Vitest via `@angular/build:unit-test` (specs: the route guard, the changelog
+  utilities), UI checks with the Playwright MCP
 - **Container:** Node 26.15.0 (build) + nginx 1.30 (serve), port 80
 
 ## 📂 Architecture
@@ -145,10 +146,41 @@ npm run build
 npm test -- --watch=false
 npx prettier --check "src/**/*.{ts,html,css}"
 npm audit --omit=dev
+npm run changelog:check -- --base main
 ```
 
 Any change to the interface is also checked in a real browser with the Playwright MCP
 (`.mcp.json`) against `npm start`.
+
+## 📝 Player changelog
+
+What changes for the players is written as the work lands, one Markdown fragment per change in
+[`.changes/`](.changes/README.md), and ships with the front: no API, no database. The API has no
+changelog any more, so a change made there that players notice is written here too.
+
+```markdown
+---
+kind: feature        # feature, improvement or fix
+scope: stats         # optional
+---
+Les statistiques se filtrent maintenant par saison.
+```
+
+`tools/changelog/changelog.mjs` (no dependency) has three commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm run changelog:check` | Validates every fragment; `-- --base main` also requires the branch to add one (`--allow-empty` when nothing changes for the players). |
+| `npm run changelog:release` | Turns the fragments into a release (the `package.json` version, or `-- <version>`; `--title "…"`) at the top of `changelog.json` and `CHANGELOG.md`, then deletes them. |
+| `npm run changelog:notes -- <version>` | Prints that release's Markdown, for `gh release create <version> --notes-file -`. |
+
+A release: `npm version <version> --no-git-tag-version` bumps the version and runs
+`changelog:release` through the `version` hook; then the README badge, a `chore: release <version>`
+commit, the merge, and the tag with its GitHub release. The steps are in [`AGENTS.md`](AGENTS.md).
+
+`changelog.json` is bundled with the app. On the first load of a new version a "Quoi de neuf" dialog
+shows what the player has not seen yet (`localStorage` key `gameon.changelog.lastSeenVersion`), and
+`/changelog` keeps the whole history.
 
 ## 🐳 Container
 

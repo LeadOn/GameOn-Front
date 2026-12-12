@@ -9,8 +9,9 @@ front for the [GameOn API](https://github.com/LeadOn/GameOn-API) (Swagger:
 League of Legends and Valorant moved out in 8.0.0 to their own sites, **JungleDiff**
 (`https://junglediff.fr`) and **PeekDiff** (`https://val.junglediff.fr`). Never bring LoL or Valorant
 code back here: link out to them. The API still serves those domains; this front only calls
-`/common`, `/player`, `/platform`, `/highlight`, `/fifa/*` and `/admin/dashboard`. The release
-notes (`/changelog`) are decommissioned: no page, panel or editor for them.
+`/common`, `/player`, `/platform`, `/highlight`, `/fifa/*` and `/admin/dashboard`. The API has
+no changelog any more (no `/changelog` route, no `latestChangelog` in `/common/home`): the player
+changelog lives in this repository and ships in the bundle (see [Player changelog](#player-changelog)).
 
 This file is the only instruction file. `CLAUDE.md` just imports it; edit this one.
 
@@ -23,9 +24,11 @@ npm run build                      # production build into dist/gameon-front
 npm test -- --watch=false          # Vitest specs (jsdom)
 npx prettier --check "src/**/*.{ts,html,css}"   # or --write; also sorts Tailwind classes
 npm audit --omit=dev               # 0 vulnerabilities expected
+npm run changelog:check            # validate the .changes/ fragments (-- --base main: and require one)
 ```
 
-There is no CI and no linter yet: run the build, the tests and Prettier before calling a change done.
+There is no CI and no linter yet: run the build, the tests, Prettier and `changelog:check` before
+calling a change done.
 
 ## Stack
 
@@ -49,7 +52,8 @@ src/
     app.module.ts               Keycloak, bearer interceptor, NgRx, French locale, service worker
     app-routing.module.ts
     core/                       guards/ (role guard + spec), keycloak/ (offline tokens),
-                                pipes/safe.pipe.ts, store/ (player + globalStats)
+                                pipes/safe.pipe.ts, store/ (player + globalStats),
+                                changelog/ (bundled releases, last version seen)
     routes/
       home/ (+ components/)     landing page, eager, declared in AppModule
       fifa/                     lazy FifaModule: feed, details/:id, create, global-stats,
@@ -57,15 +61,20 @@ src/
       fifa/player/              lazy PlayerModule for /player/:id
       profile/                  /player/me
       not-found/                404 for the root `**` route
+      changelog/ (+ components/) /changelog page, release block, "Quoi de neuf" dialog
     admin/                      lazy AdminModule, own layout, services and DTOs (admin/shared/)
     shared/
       layouts/                  CommonLayoutComponent (ticker, header, footer, mobile tab bar)
       components/               game-row, theme-toggle (SharedModule)
       services/{common,fifa}/   GameOn<Domain>Service, one per API controller
-      utils/                    fifa-games.ts (labels, crests, results, dates), tournaments.ts
+      utils/                    fifa-games.ts (labels, crests, results, dates), tournaments.ts,
+                                changelog.ts (+ spec: semver, releases to show, Markdown)
       classes/{common,fifa}/    DTO classes mirroring the API
 public/assets/                  favicons + manifest, brand SVGs, fifa/teams/{id}.png (~870 crests)
 tools/brand/generate_logo.py    draws every logo SVG and icon
+tools/changelog/changelog.mjs   check / release / notes of the player changelog (no dependency)
+.changes/                       one Markdown fragment per player-visible change (README.md: format)
+changelog.json, CHANGELOG.md    released player changelog (written by changelog:release only)
 docs/design/                    approved v9 mockups (reference for any new screen)
 ```
 
@@ -140,7 +149,8 @@ and number pipes format the French way.
 - No shared API client, error interceptor or notification service: each page reports errors
   inline (a French message in a `role="status"` / `role="alert"` element next to the action, plus
   `console.error`) and confirms destructive actions on the page with a second button. No
-  `alert()`, `confirm()` or modal, ever. Never leave an error unhandled.
+  `alert()`, `confirm()` or modal, ever (the "Quoi de neuf" dialog is the one exception). Never
+  leave an error unhandled.
 - DTO classes (`shared/classes`, `admin/shared/classes`) mirror the API JSON field for field
   (camelCase). `get<T>()` only casts: check a payload against the `GameOn-API` source before
   editing a class.
@@ -267,8 +277,37 @@ hand: change `tools/brand/generate_logo.py` and run `python3 tools/brand/generat
 | `/fifa/tournaments`, `/:id` | `TournamentsHome/DetailsComponent`    | Sign-up with a club, standings, Challonge bracket, games by phase; folds in `gameon-tournament-show-*`    |
 | `/player/:id`               | `FifaPlayerDetailsComponent` (Player) | Season record, season and platform switches, last 20 games; an empty season steps back                    |
 | `/player/me`                | `ProfilePageComponent` (App)          | Identity and picture, theme, admin shortcuts, sign-out                                                    |
+| `/changelog`                | `ChangelogPageComponent` (App)        | Every deployed release, newest first; linked from the footer ("Nouveautés", lit until seen)               |
 | `/admin/**`                 | `Admin*Component` (Admin)             | Dashboard, games, highlights, tournaments (settings, logo, players, phase 1), players, seasons, platforms |
 | `**`                        | `NotFoundComponent` (App)             | "404" in LED digits, the address asked for, links back                                                    |
+
+## Player changelog
+
+What changes **for the players**, written as the work lands and shipped with the front: no API, no
+database. `changelog.json` is imported statically (`core/changelog/changelog.service.ts`), never
+served from `public/`, so a cached file can never announce a version that is not deployed. The
+current version is `package.json`'s, imported by name (`import { version }`) so the rest of the file
+stays out of the bundle.
+
+- **Every pull request a player can notice adds a fragment** in `.changes/` (format in
+  `.changes/README.md`: `kind` feature / improvement / fix, optional `scope` slug, one to three
+  sentences in French written for a player, 1,000 characters at most). Several fragments are fine;
+  none when nothing changes for the players (tick "aucun impact joueur" in the pull request).
+- **A change made in the API that players notice is written here**, in the front that shows it: the
+  API has no changelog.
+- `npm run changelog:check` validates the fragments; `-- --base main` also requires the branch to add
+  one (`--allow-empty` for a branch with no player impact).
+- Never edit `changelog.json` or `CHANGELOG.md` by hand: `changelog:release` writes them.
+- "Quoi de neuf" (`WhatsNewDialogComponent`, in `AppComponent`): on load, reads
+  `localStorage['gameon.changelog.lastSeenVersion']`. Absent: the latest release alone; older than the
+  current version: the releases after it, up to the current one, 5 at most, newest first; otherwise
+  nothing, and nothing when `changelog.json` is empty. Closing it (button, Escape, click outside)
+  stores the current version; opening `/changelog` does too. The choice and the semver order are
+  pure functions in `shared/utils/changelog.ts`, with their spec.
+- Entry texts are simple Markdown (paragraphs, bold, italic, code, `http(s)` links) rendered by
+  `renderChangelogMarkdown()`, which escapes everything else, then bound with `[innerHTML]`
+  (Angular sanitizes it again). The dialog is a native modal `<dialog>`: the page behind is inert,
+  Escape closes it, `aria-modal` and `aria-labelledby` are set, the focus goes back on close.
 
 ## Verification
 
@@ -292,7 +331,19 @@ the service worker files, a MIME type for `site.webmanifest`). The service worke
   `perf`, `chore`).
 - `.gitattributes` forces LF line endings (a Windows checkout with `core.autocrlf` otherwise gets
   CRLF and Prettier flags every file). Keep it.
-- Bump `package.json`'s `version` with each release.
+- `.gitignore` is a broad template: it ignores any folder named `release/` (and `build/`, `bin/`,
+  `obj/`…). Check `git status --untracked-files=all` after adding a folder: an ignored one is neither
+  committed nor scanned by Tailwind.
+- **Release** (no CI: by hand, on a `chore: release <version>` branch):
+  1. `npm version <version> --no-git-tag-version` bumps `package.json` and the lockfile, then its
+     `version` hook runs `changelog:release`: the fragments become a release at the top of
+     `changelog.json` and `CHANGELOG.md`, are deleted, and the three paths are staged. If the hook
+     fails (no fragment, an invalid one), `package.json` is already bumped: fix the fragments and run
+     `npm run changelog:release` (`-- --allow-empty` for a release with nothing visible,
+     `-- --title "…"` to give it a title).
+  2. Update the README's version badge, commit `chore: release <version>`, merge into `main`.
+  3. Tag the merge commit and publish the notes: tags carry no `v` (`9.0.0`), so
+     `npm run --silent changelog:notes -- <version> | gh release create <version> --title "…" --notes-file -`.
 - A change to the stack, the architecture, a convention or a feature updates this file and the
   README in the same pull request.
 
@@ -306,8 +357,8 @@ Fix them deliberately, one change at a time.
 - **nginx**: no gzip, no long cache for hashed files, no security headers, runs as root, no
   `HEALTHCHECK`; no `.dockerignore`, so the build context carries `node_modules` and `.git`.
 - **Fonts** come from Google Fonts; self-host them with the CSP work.
-- **Tests**: only the route guard has a spec. Next: `shared/utils`, the token persistence, the
-  admin breadcrumb.
+- **Tests**: only the route guard and `shared/utils/changelog.ts` have specs. Next: the rest of
+  `shared/utils`, the token persistence, the admin breadcrumb.
 - **Deprecated packages**: `@angular/animations` (imported, unused) and
   `@angular/platform-browser-dynamic` (replace with `platformBrowser()`).
 - **Modernization path**, in this order: `inject()` everywhere, signals and signal inputs, then
