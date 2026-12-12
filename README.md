@@ -37,7 +37,8 @@ and signs players in with Keycloak.
 
 League of Legends and Valorant used to live here too. Since version 8.0.0 they have their own sites,
 [JungleDiff](https://junglediff.fr) and [PeekDiff](https://val.junglediff.fr), which have grown a
-real design system. GameOn! has not, yet: the `features/modernizing` branch is where it catches up.
+real design system. Since version 9.0.0 GameOn! has its own: "Tableau d'affichage", the stadium LED
+scoreboard.
 
 ## ⚽ What it does
 
@@ -111,8 +112,7 @@ src/app/
     classes/             DTO classes mirroring the API payloads
 ```
 
-The full set of rules for contributors and AI agents lives in
-[`.agents/instructions.base.md`](.agents/instructions.base.md).
+The full set of rules for contributors and AI agents lives in [`AGENTS.md`](AGENTS.md).
 
 ## 🔑 Authentication
 
@@ -142,8 +142,9 @@ There is no CI pipeline; run these before a deploy:
 
 ```bash
 npm run build
+npm test -- --watch=false
+npx prettier --check "src/**/*.{ts,html,css}"
 npm audit --omit=dev
-npm run sync:rules:check
 ```
 
 Any change to the interface is also checked in a real browser with the Playwright MCP
@@ -198,19 +199,11 @@ Its reference mockups:
 
 The design system sheet (tokens, type, components) is `docs/design/systeme.png`.
 
-## 🤖 AI Instructions Synchronization
+## 🤖 AI Instructions
 
-`.agents/instructions.base.md` is the **single source of truth**. `CLAUDE.md`, `.cursorrules`,
-`.windsurfrules`, `.github/copilot-instructions.md` and `.agents/AGENTS.md` are generated from it and
-are never edited by hand:
-
-```bash
-npm run sync:rules         # regenerate
-npm run sync:rules:check   # fail if a generated file has drifted
-```
-
-Any major change to the architecture, the stack or the features updates the source and this README
-together.
+[`AGENTS.md`](AGENTS.md) is the only instruction file, read by Codex, Cursor, Copilot, Windsurf
+and most other agents; `CLAUDE.md` only imports it (`@AGENTS.md`) for Claude Code. Any change to the
+stack, the architecture, a convention or a feature updates `AGENTS.md` and this README together.
 
 ## Development
 
