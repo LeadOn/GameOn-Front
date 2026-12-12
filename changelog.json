@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "version": "9.1.0",
+    "date": "2026-12-12T21:20:48.111Z",
+    "title": null,
+    "entries": [
+      {
+        "kind": "feature",
+        "scope": null,
+        "text": "Quand le site change, une fenêtre « Quoi de neuf » vous présente les nouveautés à votre prochaine\nvisite. Vous retrouvez tout l'historique dans **Nouveautés**, en bas de chaque page."
+      }
+    ]
+  }
+]
