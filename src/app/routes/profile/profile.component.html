@@ -104,7 +104,7 @@
                   type="text"
                   formControlName="nickname"
                   autocomplete="nickname"
-                  maxlength="100"
+                  maxlength="50"
                   aria-describedby="profil-pseudo-aide"
                   class="h-11 w-full rounded border border-boardLine bg-board px-3 text-boardInk transition-colors hover:border-boardInk3 focus:border-team1 focus:outline-1 focus:outline-team1 aria-invalid:border-team2"
                   [attr.aria-invalid]="
@@ -211,8 +211,8 @@
                 </p>
               } @else {
                 <p id="profil-photo-aide" class="mt-2 text-sm text-boardInk3">
-                  PNG, JPG, WebP ou GIF. Image carrée de préférence : elle est
-                  recadrée au centre.
+                  PNG, JPG, WebP ou GIF, 5 Mo au plus. Image carrée de
+                  préférence : elle est recadrée au centre.
                 </p>
               }
             </div>

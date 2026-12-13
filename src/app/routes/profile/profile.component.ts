@@ -29,6 +29,12 @@ import {
 import { Player } from '../../shared/classes/common/Player';
 import { setPlayer } from '../../core/store/actions/player.actions';
 import { clearStoredKeycloakTokens } from '../../core/keycloak/keycloak-offline-tokens';
+import {
+  badRequestReason,
+  isPayloadTooLarge,
+  PICTURE_MAX_BYTES,
+  PICTURE_TOO_LARGE,
+} from '../../shared/utils/api-errors';
 
 /** Picture formats the API accepts, also used by the file picker. */
 const PICTURE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
@@ -67,7 +73,7 @@ export class ProfilePageComponent implements OnDestroy {
   readonly form = new FormGroup({
     nickname: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(100)],
+      validators: [Validators.required, Validators.maxLength(50)],
     }),
     fullName: new FormControl('', {
       nonNullable: true,
@@ -146,6 +152,13 @@ export class ProfilePageComponent implements OnDestroy {
       return;
     }
 
+    if (file.size > PICTURE_MAX_BYTES) {
+      this.pictureError =
+        PICTURE_TOO_LARGE + ' Choisissez une image plus légère.';
+      input.value = '';
+      return;
+    }
+
     this.clearPreview();
     this.pictureFile = file;
     this.picturePreview = URL.createObjectURL(file);
@@ -197,13 +210,23 @@ export class ProfilePageComponent implements OnDestroy {
             : 'Profil enregistré.';
         },
         error: (err) => {
-          this.saveError =
-            failedStep === 'picture'
-              ? "La photo n'a pas pu être envoyée, rien n'a été enregistré. Essayez une image plus légère ou réessayez."
-              : "Le profil n'a pas pu être enregistré. Réessayez dans un instant.";
+          this.saveError = this.saveFailure(failedStep, err);
           console.error(err);
         },
       });
+  }
+
+  /** A refused input says why; anything else invites a retry. */
+  private saveFailure(step: 'picture' | 'profile', err: unknown): string {
+    if (step === 'picture') {
+      return isPayloadTooLarge(err)
+        ? PICTURE_TOO_LARGE + " Rien n'a été enregistré."
+        : "La photo n'a pas pu être envoyée, rien n'a été enregistré. Essayez une image plus légère ou réessayez.";
+    }
+    const reason = badRequestReason(err);
+    return reason
+      ? "Le profil n'a pas été enregistré : " + reason
+      : "Le profil n'a pas pu être enregistré. Réessayez dans un instant.";
   }
 
   setTheme(theme: Theme): void {

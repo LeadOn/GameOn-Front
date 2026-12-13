@@ -24,6 +24,7 @@ import { FifaGamePlayed } from '../../../shared/classes/fifa/FifaGamePlayed';
 import { FifaTeamDto } from '../../../shared/classes/fifa/FifaTeamDto';
 import { GameOnHighlightService } from '../../../shared/services/common/gameon-highlight.service';
 import { GameOnGameService } from '../../../shared/services/fifa/gameon-game.service';
+import { badRequestReason } from '../../../shared/utils/api-errors';
 import {
   crestSrc,
   gameContext,
@@ -255,8 +256,10 @@ export class FifaGameDetailsComponent implements OnInit {
         },
         error: (err) => {
           this.highlightSaving = false;
-          this.highlightError =
-            "Le temps fort n'a pas pu être ajouté. Réessayez.";
+          const reason = badRequestReason(err);
+          this.highlightError = reason
+            ? "Le temps fort n'a pas été ajouté : " + reason
+            : "Le temps fort n'a pas pu être ajouté. Réessayez.";
           console.error(err);
         },
       });

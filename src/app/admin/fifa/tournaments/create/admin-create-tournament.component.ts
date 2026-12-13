@@ -7,6 +7,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { badRequestReason } from '../../../../shared/utils/api-errors';
 import {
   TournamentState,
   tournamentStateLabel,
@@ -113,7 +114,10 @@ export class AdminCreateTournamentComponent {
           ),
         error: (err) => {
           this.saving = false;
-          this.saveError = "Le tournoi n'a pas pu être créé. Réessayez.";
+          const reason = badRequestReason(err);
+          this.saveError = reason
+            ? "Le tournoi n'a pas été créé : " + reason
+            : "Le tournoi n'a pas pu être créé. Réessayez.";
           console.error(err);
         },
       });

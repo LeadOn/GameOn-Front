@@ -64,7 +64,7 @@ export class AdminPlayersComponent implements OnInit {
     const match = (p: Player) =>
       !q ||
       p.nickname.toLocaleLowerCase('fr').includes(q) ||
-      p.fullName.toLocaleLowerCase('fr').includes(q) ||
+      (p.fullName ?? '').toLocaleLowerCase('fr').includes(q) ||
       String(p.id) === q;
     return [
       { label: 'Actifs', players: this.active.filter(match) },

@@ -11,6 +11,7 @@ import { FormControl, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Platform } from '../../../../shared/classes/common/Platform';
 import { GameOnPlatformService } from '../../../../shared/services/common/gameon-platform.service';
+import { badRequestReason } from '../../../../shared/utils/api-errors';
 import { GameOnAdminService } from '../../../shared/services/gameon-admin.service';
 
 type PageState = 'loading' | 'ready' | 'error' | 'missing';
@@ -108,7 +109,10 @@ export class AdminPlatformEditComponent implements OnInit {
         },
         error: (err) => {
           this.saving = false;
-          this.saveError = "La plateforme n'a pas pu être renommée. Réessayez.";
+          const reason = badRequestReason(err);
+          this.saveError = reason
+            ? "La plateforme n'a pas été renommée : " + reason
+            : "La plateforme n'a pas pu être renommée. Réessayez.";
           console.error(err);
         },
       });

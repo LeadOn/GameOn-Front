@@ -12,6 +12,10 @@ import { ActivatedRoute } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
 import { Player } from '../../../../shared/classes/common/Player';
 import { GameOnPlayerService } from '../../../../shared/services/common/gameon-player.service';
+import {
+  badRequestReason,
+  hasKeycloakId,
+} from '../../../../shared/utils/api-errors';
 import { GameOnAdminService } from '../../../shared/services/gameon-admin.service';
 
 type PageState = 'loading' | 'ready' | 'error' | 'missing';
@@ -118,7 +122,17 @@ export class AdminPlayerEditComponent implements OnInit {
     this.form.markAllAsTouched();
     this.saveError = '';
     this.saveMessage = '';
-    if (this.form.invalid || this.saving) {
+    if (this.saving) {
+      return;
+    }
+    // Read without an admin session, the player has no account id: saving
+    // would send none and unlink the account.
+    if (this.player && !hasKeycloakId(this.player)) {
+      this.saveError =
+        "Le compte de ce joueur n'a pas pu être lu, votre session a probablement expiré. Rechargez la page avant d'enregistrer.";
+      return;
+    }
+    if (this.form.invalid) {
       this.saveError = 'Corrigez les champs en rouge.';
       return;
     }
@@ -141,7 +155,10 @@ export class AdminPlayerEditComponent implements OnInit {
         },
         error: (err) => {
           this.saving = false;
-          this.saveError = "Le joueur n'a pas pu être enregistré. Réessayez.";
+          const reason = badRequestReason(err);
+          this.saveError = reason
+            ? "Le joueur n'a pas été enregistré : " + reason
+            : "Le joueur n'a pas pu être enregistré. Réessayez.";
           console.error(err);
         },
       });
