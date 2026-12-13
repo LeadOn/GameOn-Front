@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-9.1.0-1fa8e6" />
+  <img alt="Version" src="https://img.shields.io/badge/version-9.2.0-1fa8e6" />
   <img alt="Angular" src="https://img.shields.io/badge/Angular-22.3-DD0031?logo=angular&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" />
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white" />
