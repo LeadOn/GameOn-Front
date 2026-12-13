@@ -16,6 +16,12 @@ import { Tournament } from '../../../../shared/classes/fifa/Tournament';
 import { TournamentPlayerDto } from '../../../../shared/classes/fifa/TournamentPlayerDto';
 import { GameOnTournamentService } from '../../../../shared/services/fifa/gameon-tournament.service';
 import {
+  badRequestReason,
+  isPayloadTooLarge,
+  PICTURE_MAX_BYTES,
+  PICTURE_TOO_LARGE,
+} from '../../../../shared/utils/api-errors';
+import {
   TournamentState,
   tournamentStateClass,
   tournamentStateLabel,
@@ -302,8 +308,10 @@ export class AdminEditTournamentComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           this.saving = false;
-          this.saveError =
-            "Le tournoi n'a pas pu être enregistré. Vérifiez les valeurs et réessayez.";
+          const reason = badRequestReason(err);
+          this.saveError = reason
+            ? "Le tournoi n'a pas été enregistré : " + reason
+            : "Le tournoi n'a pas pu être enregistré. Vérifiez les valeurs et réessayez.";
           console.error(err);
         },
       });
@@ -332,6 +340,11 @@ export class AdminEditTournamentComponent implements OnInit, OnDestroy {
     }
     if (!LOGO_TYPES.includes(file.type)) {
       this.logoError = 'Choisissez une image JPEG, PNG, GIF ou WebP.';
+      input.value = '';
+      return;
+    }
+    if (file.size > PICTURE_MAX_BYTES) {
+      this.logoError = PICTURE_TOO_LARGE + ' Choisissez une image plus légère.';
       input.value = '';
       return;
     }
@@ -370,7 +383,9 @@ export class AdminEditTournamentComponent implements OnInit, OnDestroy {
         },
         error: (err) => {
           this.uploading = false;
-          this.logoError = "Le logo n'a pas pu être envoyé. Réessayez.";
+          this.logoError = isPayloadTooLarge(err)
+            ? PICTURE_TOO_LARGE
+            : "Le logo n'a pas pu être envoyé. Réessayez.";
           console.error(err);
         },
       });

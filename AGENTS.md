@@ -68,7 +68,8 @@ src/
       components/               game-row, theme-toggle (SharedModule)
       services/{common,fifa}/   GameOn<Domain>Service, one per API controller
       utils/                    fifa-games.ts (labels, crests, results, dates), tournaments.ts,
-                                changelog.ts (+ spec: semver, releases to show, Markdown)
+                                changelog.ts (+ spec: semver, releases to show, Markdown),
+                                api-errors.ts (+ spec: 400 reason, 413, picture limit)
       classes/{common,fifa}/    DTO classes mirroring the API
 public/assets/                  favicons + manifest, brand SVGs, fifa/teams/{id}.png (~870 crests)
 tools/brand/generate_logo.py    draws every logo SVG and icon
@@ -175,6 +176,15 @@ and number pipes format the French way.
   its games, without a tournament.
 - **`PATCH /player`** rewrites the Keycloak id as sent: an empty one unlinks the account (the page
   warns first).
+- **Player identity**: the API writes `keycloakId` for admin tokens only (`null` for a player who
+  never signed in) and `fullName` for signed-in users only; otherwise the fields are _absent_. The
+  admin player page refuses to save a player read without `keycloakId` (`hasKeycloakId()`), which
+  would unlink the account. Never assume `fullName` is there.
+- **Refused inputs**: a text too long or empty answers 400 with the reason as a plain (English)
+  string (nickname 50 characters, full name 100). `badRequestReason()` (`shared/utils/api-errors.ts`)
+  translates its two shapes (too long, required) into French and forms show it after their own
+  sentence; any other sentence is never shown, the form keeps its generic message. Pictures (profile, tournament logo) over
+  5 MB answer 413: pickers refuse them before sending (`PICTURE_MAX_BYTES`).
 - **Global stats** rank the current season by win and loss rate with no minimum of games; when
   nobody has played, the API returns the same player twice at 0 % (shown as "Pas encore de
   classement").
@@ -364,7 +374,8 @@ Fix them deliberately, one change at a time.
 - **nginx**: no gzip, no long cache for hashed files, no security headers, runs as root, no
   `HEALTHCHECK`; no `.dockerignore`, so the build context carries `node_modules` and `.git`.
 - **Fonts** come from Google Fonts; self-host them with the CSP work.
-- **Tests**: only the route guard and `shared/utils/changelog.ts` have specs. Next: the rest of
+- **Tests**: only the route guard, `shared/utils/changelog.ts` and `shared/utils/api-errors.ts`
+  have specs. Next: the rest of
   `shared/utils`, the token persistence, the admin breadcrumb.
 - **Deprecated packages**: `@angular/animations` (imported, unused) and
   `@angular/platform-browser-dynamic` (replace with `platformBrowser()`).
